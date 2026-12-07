@@ -138,6 +138,16 @@ jobs:
       - name: Build release application
         run: cargo build --release --locked -p styrhous
 
+      # cargo-packager makes its AppRun executable for the owner only, which appimagetool rejects.
+      # It keeps a file that already exists, so download the same one with the right mode.
+      - name: Download AppRun
+        run: |
+          app_run="$HOME/.cache/.cargo-packager/AppImage/AppRun-${{ matrix.arch }}"
+          mkdir -p "$(dirname "$app_run")"
+          curl --fail --location --silent --show-error --retry 3 --output "$app_run" \
+            "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-${{ matrix.arch }}"
+          chmod 0755 "$app_run"
+
       - name: Package AppImage
         env:
           CARGO_PACKAGER_SIGN_PRIVATE_KEY: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY }}
