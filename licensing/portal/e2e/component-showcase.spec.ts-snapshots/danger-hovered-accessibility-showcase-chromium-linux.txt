@@ -1,3 +1,0 @@
-- paragraph: "Danger: Default vs Hovered"
-- button "Default"
-- button "Hovered"

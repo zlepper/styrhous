@@ -1,0 +1,56 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - navigation "Portal":
+    - link "Billing":
+      - /url: /billing
+    - link "Organizations":
+      - /url: /organizations
+    - link "Devices":
+      - /url: /devices
+  - button "Account menu for owner@example.com": owner@example.com
+- main:
+  - heading "Devices" [level=1]
+  - paragraph: Computers signed in with your seats.
+  - region "Personal seat":
+    - heading "Personal seat" [level=2]
+    - paragraph:
+      - text: 1 of 3 devices in use · Valid until
+      - time: 1 Oct 2026
+    - text: Active subscription
+    - list:
+      - listitem:
+        - heading "Laptop" [level=3]
+        - paragraph: macOS · arm64 · Styrhous 0.8.0
+        - paragraph:
+          - text: Last seen
+          - time: 4 Sep 2026, 07:45 UTC
+        - button "Remove device Laptop": Remove
+  - region "Northstar Platform":
+    - heading "Northstar Platform" [level=2]
+    - paragraph: Devices regain licensed access once you have a seat.
+    - text: No seat assigned
+    - list:
+      - listitem:
+        - heading "Workstation 14" [level=3]
+        - paragraph: Linux · x86_64 · Styrhous 0.8.0
+        - paragraph:
+          - text: Last seen
+          - time: 4 Sep 2026, 08:05 UTC
+        - button "Remove device Workstation 14": Remove
+- contentinfo:
+  - text: © 2026 Styrhous
+  - navigation "Legal":
+    - link "Terms":
+      - /url: /terms
+    - link "Privacy":
+      - /url: /privacy
+    - link "License":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+    - link "Contact":
+      - /url: mailto:styrhous@zlepper.dk

@@ -1,0 +1,36 @@
+/* Generated files: scripts/design-oracles/web-fonts.sh */
+@font-face {
+  font-family: Figtree;
+  src: url('../fonts/figtree/Figtree-wght.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../fonts/bricolagegrotesque/BricolageGrotesque-Bold-opsz.woff2') format('woff2');
+  /* One bold cut serves every heading weight, so browsers never synthesise bold. */
+  font-weight: 500 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/ibmplexmono/IBMPlexMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/ibmplexmono/IBMPlexMono-Medium.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Condensed';
+  src: url('../fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}

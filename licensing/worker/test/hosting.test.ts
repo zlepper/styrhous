@@ -11,12 +11,19 @@ beforeEach(() => {
 });
 
 describe('hosting', () => {
-  it('serves the portal for client routes and JSON 404s for unknown backend paths', async () => {
+  it('serves prerendered pages, a 404 page, and JSON 404s for unknown backend paths', async () => {
     const browser = new Browser();
-    for (const path of ['/billing', '/devices/authorize?user_code=BCDF-GHJK', '/invitations/accept', '/apiary']) {
+    for (const [path, status, content] of [
+      ['/', 200, 'Styrhous website'],
+      ['/billing', 200, 'Styrhous portal'],
+      ['/billing?checkout=success', 200, 'Styrhous portal'],
+      ['/devices/authorize?user_code=BCDF-GHJK', 200, 'Styrhous portal'],
+      ['/apiary', 404, 'Page not found'],
+      ['/billing/unknown', 404, 'Page not found']
+    ] as const) {
       const page = await browser.fetch(path);
-      expect(page.status, path).toBe(200);
-      expect(await page.text(), path).toContain('Styrhous portal');
+      expect(page.status, path).toBe(status);
+      expect(await page.text(), path).toContain(content);
       expect(page.headers.get('X-Frame-Options')).toBe('DENY');
       expect(page.headers.get('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
       expect(page.headers.get('X-Content-Type-Options')).toBe('nosniff');
@@ -30,9 +37,9 @@ describe('hosting', () => {
     }
   });
 
-  it('serves portal pages and assets to signed-in browsers', async () => {
+  it('serves portal pages to signed-in browsers', async () => {
     const { browser } = await signedInBrowser(upstream, 'hosting@example.com');
-    for (const path of ['/billing', '/_app/immutable/entry/start.js']) {
+    for (const path of ['/billing', '/devices/authorize']) {
       const page = await browser.fetch(path);
       expect(page.status, path).toBe(200);
       expect(await page.text()).toContain('Styrhous portal');

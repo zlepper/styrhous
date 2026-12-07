@@ -63,6 +63,7 @@ async function eligibleSeats(db: Database, userId: string, installationId: strin
       name: row.organizationName ?? 'Personal',
       entitlementState: entitlement.state,
       entitlementReasonCode: entitlement.reasonCode,
+      validUntil: entitlement.validUntil,
       deviceLimit: row.deviceLimit,
       canActivate: planActivation(activeDevices, installationId, row.deviceLimit, now).kind !== 'limit_reached',
       activeDevices
@@ -81,6 +82,7 @@ deviceApprovalRoutes.get('/:userCode', async (c) => {
   return c.json({
     reasonCode: 'device_authorization_awaiting_approval',
     installation: installationOf(authorization),
+    requestedAt: authorization.createdAt,
     eligibleSeats: seatsForApproval,
     selectedSeatId: (alreadyActive ?? seatsForApproval.find((seat) => seat.canActivate))?.seatId ?? null
   });

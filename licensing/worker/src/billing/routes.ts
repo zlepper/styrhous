@@ -25,6 +25,7 @@ import {
   cadences,
   fromUnix,
   licenseItem,
+  priceCadence,
   priceId,
   storeSubscription,
   stripeClient,
@@ -146,6 +147,7 @@ billingRoutes.get('/billing-accounts', async (c) => {
         subscription: subscription && {
           subscriptionId: subscription.id,
           status: subscription.status,
+          cadence: priceCadence(c.env, subscription.stripePriceId),
           seatQuantity: subscription.seatQuantity,
           cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
           currentPeriodStartedAt: subscription.currentPeriodStart,

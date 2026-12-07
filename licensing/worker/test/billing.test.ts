@@ -23,7 +23,7 @@ type Account = {
   canStartCheckout: boolean;
   entitlement: { state: string; reasonCode: string };
   trial: { isActive: boolean; terminatedAt: string | null } | null;
-  subscription: { seatQuantity: number; status: string } | null;
+  subscription: { seatQuantity: number; status: string; cadence: string | null } | null;
 };
 
 async function deliver(event: Record<string, unknown>) {
@@ -115,7 +115,7 @@ describe('personal billing', () => {
     expect(await personalAccount(browser)).toMatchObject({
       canStartCheckout: false,
       entitlement: { state: 'commercial', reasonCode: 'active_subscription' },
-      subscription: { seatQuantity: 1, status: 'active' },
+      subscription: { seatQuantity: 1, status: 'active', cadence: 'monthly' },
       trial: null
     });
     expect((await startCheckout(browser, account.billingAccountId)).body).toEqual({ reasonCode: 'subscription_already_exists' });
@@ -230,6 +230,22 @@ describe('personal billing', () => {
 });
 
 describe('organization billing', () => {
+  it('reports the purchased seats and billing period of a subscribed organization', async () => {
+    const { browser } = await signedInBrowser(upstream, 'org-period-owner@example.com');
+    const { billingAccountId } = await createOrganization(browser);
+    await subscribe(browser, billingAccountId, 7, { priceId: env.STRIPE_ANNUAL_PRICE_ID });
+
+    const { body } = await browser.json<{ organizations: { seatCapacity: number | null }[] }>('/api/organizations');
+    expect(body.organizations).toEqual([expect.objectContaining({ seatCapacity: 7 })]);
+    expect((await billingAccount(browser, billingAccountId)).subscription).toMatchObject({ cadence: 'annual' });
+
+    // A price that is no longer sold has no known billing period.
+    await env.DB.prepare("UPDATE subscriptions SET stripe_price_id = 'price_retired' WHERE billing_account_id = ?")
+      .bind(billingAccountId)
+      .run();
+    expect((await billingAccount(browser, billingAccountId)).subscription).toMatchObject({ cadence: null });
+  });
+
   it("ends the organization's trial once its subscription is live", async () => {
     const owner = await signedInBrowser(upstream, 'org-trial-owner@example.com');
     const organization = await createOrganization(owner.browser);

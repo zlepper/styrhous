@@ -32,7 +32,9 @@ import {
 const stateLifetimeMs = 10 * minuteMs;
 /** Binds an OAuth round trip to the browser that started it, preventing login CSRF. */
 const stateCookie = '__Host-styrhous-oauth';
-const invalidOperation = '/?authenticationError=authentication_operation_invalid';
+/** Where a completed sign-in goes when its return URL is missing or unsafe. */
+const defaultReturnUrl = '/billing';
+const invalidOperation = '/sign-in?authenticationError=authentication_operation_invalid';
 
 export const authRoutes = new Hono<AppEnv>();
 
@@ -159,9 +161,9 @@ const ambiguousUrlCharacters = /[\u0000-\u001f\u007f\\]/;
 
 /** Only paths on the portal's own origin are accepted as post-authentication destinations. */
 function safeReturnUrl(value: string | undefined, origin: string): string {
-  if (!value?.startsWith('/') || ambiguousUrlCharacters.test(value)) return '/';
+  if (!value?.startsWith('/') || ambiguousUrlCharacters.test(value)) return defaultReturnUrl;
   const url = new URL(value, origin);
-  return url.origin === origin ? `${url.pathname}${url.search}${url.hash}` : '/';
+  return url.origin === origin ? `${url.pathname}${url.search}${url.hash}` : defaultReturnUrl;
 }
 
 function withQuery(path: string, key: string, value: string): string {

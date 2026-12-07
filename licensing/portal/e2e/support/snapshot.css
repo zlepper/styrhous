@@ -1,0 +1,4 @@
+/* Hides app screenshots, so changing the app's UI does not break the website's images. */
+[data-app-screenshot] {
+  visibility: hidden !important;
+}

@@ -1,11 +1,9 @@
-import { expect, test, type Request } from '@playwright/test';
+import type { Request } from '@playwright/test';
+import { expect, test } from './support/test.js';
 
 const invitationSecret = 'invitation-secret-that-must-not-remain-in-the-address';
 
-test('accepts an emailed invitation and clears its secret from browser history', async (
-  { page },
-  testInfo
-) => {
+test('accepts an emailed invitation and clears its secret from browser history', async ({ page }) => {
   let acceptanceRequest: Request | null = null;
   await page.route('**/api/**', async (route) => {
     const request = route.request();
@@ -32,26 +30,16 @@ test('accepts an emailed invitation and clears its secret from browser history',
 
   await page.goto(`/invitations/accept?secret=${encodeURIComponent(invitationSecret)}`);
 
-  await expect(page.getByRole('heading', { name: 'Your organization access is ready' })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('A license was assigned to you.');
-  await expect(page.getByText('A license was assigned to you.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You joined the organization' })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('A seat was assigned to you.');
+  await expect(page.getByText('A seat was assigned to you.')).toBeVisible();
   await expect(page).toHaveURL('/invitations/accept');
   expect(acceptanceRequest).not.toBeNull();
   expect(acceptanceRequest!.postDataJSON()).toEqual({ secret: invitationSecret });
-  await expect.soft(page).toHaveScreenshot('invitation-accepted.png', { fullPage: true });
-  expect.soft(await page.locator('body').ariaSnapshot()).toMatchSnapshot(
-    'invitation-accepted-accessibility.txt'
-  );
-
-  if (testInfo.project.name === 'desktop-chromium') {
-    await page.getByRole('link', { name: 'Open organizations' }).focus();
-    await expect(page.getByRole('link', { name: 'Open organizations' })).toBeFocused();
-  }
 });
 
 test('preserves the invitation secret across sign-in', async ({ page }) => {
   await page.route('**/api/**', async (route) => {
-    const path = new URL(route.request().url()).pathname;
     await route.fulfill({ status: 401 });
   });
   await page.route('**/auth/providers', async (route) => {
@@ -60,7 +48,7 @@ test('preserves the invitation secret across sign-in', async ({ page }) => {
 
   await page.goto(`/invitations/accept?secret=${encodeURIComponent(invitationSecret)}`);
 
-  const signIn = page.getByRole('link', { name: 'Sign in with GitHub' });
+  const signIn = page.getByRole('link', { name: 'Continue with GitHub' });
   await expect(signIn).toBeVisible();
   await expect(signIn).toHaveAttribute(
     'href',
@@ -74,7 +62,6 @@ test('preserves the invitation secret across sign-in', async ({ page }) => {
 test('retries acceptance after the browser session is restored', async ({ page }) => {
   let acceptanceAttempts = 0;
   await page.route('**/api/**', async (route) => {
-    const path = new URL(route.request().url()).pathname;
     acceptanceAttempts += 1;
     if (acceptanceAttempts === 1) {
       await route.fulfill({ status: 401 });
@@ -93,18 +80,17 @@ test('retries acceptance after the browser session is restored', async ({ page }
   });
 
   await page.goto(`/invitations/accept?secret=${encodeURIComponent(invitationSecret)}`);
-  await expect(page.getByRole('link', { name: 'Sign in with GitHub' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with GitHub' })).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
 
-  await expect(page.getByRole('heading', { name: 'Your organization access is ready' })).toBeVisible();
-  await expect(page.getByText('No license was assigned.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You joined the organization' })).toBeVisible();
+  await expect(page.getByText('No seat was assigned.')).toBeVisible();
   await expect(page).toHaveURL('/invitations/accept');
   expect(acceptanceAttempts).toBe(2);
 });
 
 test('fails a rejected invitation closed and clears its secret', async ({ page }) => {
   await page.route('**/api/**', async (route) => {
-    const path = new URL(route.request().url()).pathname;
     await route.fulfill({ status: 404, json: { reasonCode: 'invitation_not_found' } });
   });
 

@@ -29,8 +29,9 @@ export function priceId(env: Env, cadence: Cadence): string {
   return cadence === 'monthly' ? env.STRIPE_MONTHLY_PRICE_ID : env.STRIPE_ANNUAL_PRICE_ID;
 }
 
-function isKnownPrice(env: Env, id: string): boolean {
-  return id === env.STRIPE_MONTHLY_PRICE_ID || id === env.STRIPE_ANNUAL_PRICE_ID;
+/** The cadence a price bills at, or null for a price that is no longer configured. */
+export function priceCadence(env: Env, id: string): Cadence | null {
+  return cadences.find((cadence) => priceId(env, cadence) === id) ?? null;
 }
 
 export function fromUnix(seconds: number): string {
@@ -63,7 +64,7 @@ export async function withStripe<T>(
 /** The single licensed item of a Styrhous subscription. */
 export function licenseItem(env: Env, subscription: Stripe.Subscription): Stripe.SubscriptionItem | null {
   const items = subscription.items.data;
-  return items.length === 1 && isKnownPrice(env, items[0]!.price.id) ? items[0]! : null;
+  return items.length === 1 && priceCadence(env, items[0]!.price.id) ? items[0]! : null;
 }
 
 /**

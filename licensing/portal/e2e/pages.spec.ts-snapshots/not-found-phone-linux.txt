@@ -1,0 +1,44 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - link "Download":
+    - /url: /#download
+  - button "Menu"
+- main:
+  - heading "Page not found" [level=1]
+  - paragraph: The page may have moved, or the link is wrong.
+  - link "Go to the front page":
+    - /url: /
+- contentinfo:
+  - text: Styrhous
+  - paragraph: Kubernetes desktop app. Made in Denmark.
+  - navigation "Product":
+    - heading "Product" [level=2]
+    - link "Features":
+      - /url: /#features
+    - link "Pricing":
+      - /url: /pricing
+    - link "Download":
+      - /url: /#download
+    - link "Sign in":
+      - /url: /sign-in
+  - navigation "Legal":
+    - heading "Legal" [level=2]
+    - link "Terms of service":
+      - /url: /terms
+    - link "Privacy policy":
+      - /url: /privacy
+    - link "Source license":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+  - navigation "Contact":
+    - heading "Contact" [level=2]
+    - link "styrhous@zlepper.dk":
+      - /url: mailto:styrhous@zlepper.dk
+    - link "GitHub":
+      - /url: https://github.com/zlepper/styrhous
+  - paragraph: © 2026 Styrhous

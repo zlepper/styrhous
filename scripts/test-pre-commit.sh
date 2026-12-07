@@ -125,6 +125,23 @@ assert_log \
   "cargo|$test_repository|nextest run --workspace"
 
 reset_scenario
+stage_change "crates/styrhous/tests/snapshots/boards/board.png"
+run_hook
+assert_log \
+  "cargo|$test_repository|fmt --check" \
+  "cargo|$test_repository|clippy --workspace --all-targets --all-features -- -D warnings" \
+  "cargo|$test_repository|nextest run --workspace" \
+  "npm|$test_repository/licensing/portal|ci" \
+  "npm|$test_repository/licensing/portal|test"
+
+reset_scenario
+stage_change "legal/PRIVACY_POLICY.md"
+run_hook
+assert_log \
+  "npm|$test_repository/licensing/portal|ci" \
+  "npm|$test_repository/licensing/portal|test"
+
+reset_scenario
 stage_change "licensing/protocol-fixtures/lease.json"
 run_hook
 assert_log \

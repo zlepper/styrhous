@@ -1,0 +1,91 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - navigation "Portal":
+    - link "Billing":
+      - /url: /billing
+    - link "Organizations":
+      - /url: /organizations
+    - link "Devices":
+      - /url: /devices
+  - button "Account menu for owner@example.com": owner@example.com
+- main:
+  - heading "Organizations" [level=1]
+  - paragraph: Share seats with your team.
+  - text: Organization
+  - combobox "Organization":
+    - option "Northstar Platform" [selected]
+  - button "New organization"
+  - term: Your role
+  - definition: Owner
+  - term: Seats assigned
+  - definition: 1 of 5
+  - term: Members
+  - definition: "2"
+  - region "Members":
+    - heading "Members" [level=2]
+    - form "Invite a member":
+      - text: Invite by email
+      - textbox "Invite by email":
+        - /placeholder: name@company.com
+      - text: Role
+      - combobox "Role":
+        - option "Member" [selected]
+        - option "Admin"
+      - checkbox "Include a seat" [checked]
+      - text: Include a seat
+      - button "Send invitation"
+    - table "Members":
+      - rowgroup:
+        - row "Member Role Seat Actions":
+          - columnheader "Member"
+          - columnheader "Role"
+          - columnheader "Seat"
+          - columnheader "Actions"
+      - rowgroup:
+        - row "owner@example.com (you) Joined 1 Sep 2026 Owner Assigned Actions for owner@example.com":
+          - cell "owner@example.com (you) Joined 1 Sep 2026":
+            - strong: owner@example.com (you)
+            - text: Joined
+            - time: 1 Sep 2026
+          - cell "Owner"
+          - cell "Assigned"
+          - cell "Actions for owner@example.com":
+            - button "Actions for owner@example.com"
+        - row "member@example.com Joined 2 Sep 2026 Member Assign seat to member@example.com Actions for member@example.com":
+          - cell "member@example.com Joined 2 Sep 2026":
+            - strong: member@example.com
+            - text: Joined
+            - time: 2 Sep 2026
+          - cell "Member"
+          - cell "Assign seat to member@example.com":
+            - button "Assign seat to member@example.com": Assign seat
+          - cell "Actions for member@example.com":
+            - button "Actions for member@example.com"
+  - region "Pending invitations":
+    - heading "Pending invitations" [level=2]
+    - list:
+      - listitem:
+        - strong: invitee@example.com
+        - text: Member · No seat · Sent
+        - time: 3 Sep 2026
+        - text: ·
+        - time: Expires in 5 days
+        - button "Resend invitation to invitee@example.com": Resend
+        - button "Cancel invitation to invitee@example.com": Cancel
+- contentinfo:
+  - text: © 2026 Styrhous
+  - navigation "Legal":
+    - link "Terms":
+      - /url: /terms
+    - link "Privacy":
+      - /url: /privacy
+    - link "License":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+    - link "Contact":
+      - /url: mailto:styrhous@zlepper.dk

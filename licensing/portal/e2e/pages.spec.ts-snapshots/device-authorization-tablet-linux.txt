@@ -1,0 +1,51 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - navigation "Portal":
+    - link "Billing":
+      - /url: /billing
+    - link "Organizations":
+      - /url: /organizations
+    - link "Devices":
+      - /url: /devices
+  - button "Account menu for owner@example.com": owner@example.com
+- main:
+  - region "Approve this computer?":
+    - heading "Approve this computer?" [level=1]
+    - paragraph: Only approve a sign-in you started. Check the code matches the app, then pick a seat.
+    - text: Code
+    - code: ABCD-EFGH
+    - term: Device
+    - definition: Rasmus workstation
+    - term: System
+    - definition: Linux · x86_64
+    - term: Version
+    - definition: 0.1.0
+    - term: Requested
+    - definition: 2 minutes ago
+    - group "Use seat from":
+      - text: Use seat from
+      - radio "Personal seat Active subscription · 0 of 3 devices in use"
+      - strong: Personal seat
+      - text: Active subscription · 0 of 3 devices in use
+      - radio "Northstar Platform Active trial · ends 19 Sep 2026 · 3 of 3 devices in use"
+      - strong: Northstar Platform
+      - text: Active trial · ends 19 Sep 2026 · 3 of 3 devices in use
+    - button "Deny"
+    - button "Approve" [disabled]
+- contentinfo:
+  - text: © 2026 Styrhous
+  - navigation "Legal":
+    - link "Terms":
+      - /url: /terms
+    - link "Privacy":
+      - /url: /privacy
+    - link "License":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+    - link "Contact":
+      - /url: mailto:styrhous@zlepper.dk

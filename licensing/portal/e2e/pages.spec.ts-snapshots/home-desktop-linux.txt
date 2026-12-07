@@ -1,0 +1,131 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - navigation "Main":
+    - link "Features":
+      - /url: /#features
+    - link "Pricing":
+      - /url: /pricing
+    - link "Download":
+      - /url: /#download
+  - link "Sign in":
+    - /url: /sign-in
+  - link "Download":
+    - /url: /#download
+- main:
+  - heading "Kubernetes in a desktop app." [level=1]
+  - paragraph: Reads your kubeconfig. Installs nothing in the cluster. Can only do what your RBAC allows.
+  - link "Download":
+    - /url: "#download"
+  - link "Pricing":
+    - /url: /pricing
+  - paragraph: Free for personal use and companies under 250 people · Linux, macOS, Windows
+  - region "Product screenshot":
+    - img "Styrhous showing a pod inspector with live CPU and memory usage, opened from its Deployment and ReplicaSet over the pod list"
+  - heading "What it does" [level=2]
+  - article:
+    - 'link "Enlarge screenshot: Resource tables"':
+      - /url: /_app/immutable/assets/a02_pods_table_with_toasts.Qbfc3X8t.png
+      - img "Pod table grouped by namespace with live CPU and memory, one pending and one failed pod"
+    - heading "Resource tables" [level=3]
+    - paragraph: Status, restarts, CPU and memory, updated live. Group by namespace. Filter to problems and step through them. CRDs get the same columns as kubectl get.
+  - article:
+    - 'link "Enlarge screenshot: Cluster switcher"':
+      - /url: /_app/immutable/assets/a16_cluster_switcher.CNzYO4FJ.png
+      - img "Cluster switcher with pinned, recent and cloud-discovered clusters"
+    - heading "Cluster switcher" [level=3]
+    - paragraph: Pinned and recent clusters, one shortcut each. Unreachable clusters are marked before you switch.
+  - article:
+    - 'link "Enlarge screenshot: Cluster discovery"':
+      - /url: /_app/immutable/assets/a10_cluster_discovery.B5D7woqc.png
+      - img "Cluster discovery listing two EKS clusters with an Add to kubeconfig button"
+    - heading "Cluster discovery" [level=3]
+    - paragraph: Finds clusters in AWS, Azure and Tailscale and adds them to your kubeconfig.
+  - article:
+    - 'link "Enlarge screenshot: Logs"':
+      - /url: /_app/immutable/assets/l01_logs_following_with_search.C4moYuwL.png
+      - img "Log viewer with a volume chart, highlighted search matches and error lines"
+    - heading "Logs" [level=3]
+    - paragraph: Several pods in one timeline. Large logs stay fast. Regex search. Logs from before the last restart.
+  - article:
+    - 'link "Enlarge screenshot: YAML editor"':
+      - /url: /_app/immutable/assets/y02_editor_completion_problems.C9ekU5Fh.png
+      - img "YAML editor suggesting imagePullPolicy values with documentation"
+    - heading "YAML editor" [level=3]
+    - paragraph: Completion from your cluster's schema, CRDs included. Errors as you type. Dry run before apply.
+  - article:
+    - 'link "Enlarge screenshot: Nodes and debug shells"':
+      - /url: /_app/immutable/assets/a04_nodes.c80QkpA-.png
+      - img "Node table with CPU and memory bars and a debug image menu"
+    - heading "Nodes and debug shells" [level=3]
+    - paragraph: Capacity counted the way the scheduler counts it. Overcommit is flagged. Debug shells into nodes and pods with an image you choose.
+  - heading "Also" [level=3]
+  - heading "Environment variables" [level=4]
+  - paragraph: The final value of each variable, resolved from ConfigMaps, Secrets and references.
+  - heading "Ownership" [level=4]
+  - paragraph: Deployment → ReplicaSet → pod → node, and back.
+  - heading "Quick actions" [level=4]
+  - paragraph: Scale, restart, run a CronJob, remove stuck finalizers. Limited to what your RBAC allows.
+  - heading "Helm releases" [level=2]
+  - paragraph: Chart, status, values and notes for every revision.
+  - list:
+    - listitem: Every revision
+    - listitem: Values and notes per revision
+    - listitem: Links to the resources it manages
+  - img "Styrhous Helm release inspector with revision history and release notes"
+  - heading "Download" [level=2]
+  - paragraph: Updates install automatically.
+  - heading "Linux" [level=3]
+  - paragraph: x86_64 and ARM64 · AppImage
+  - link "Download for Linux":
+    - /url: https://github.com/zlepper/styrhous/releases/latest
+  - heading "macOS" [level=3]
+  - paragraph: Apple silicon and Intel
+  - link "Download for macOS":
+    - /url: https://github.com/zlepper/styrhous/releases/latest
+  - heading "Windows" [level=3]
+  - paragraph: x64
+  - link "Download for Windows":
+    - /url: https://github.com/zlepper/styrhous/releases/latest
+  - heading "NixOS or Nix" [level=3]
+  - paragraph: Run from the flake, kubectl included.
+  - code: nix run github:zlepper/styrhous
+  - heading "Price" [level=2]
+  - paragraph: Free for individuals, education, open source, and companies under 250 people and €10M revenue. Larger companies pay €10 per seat per month.
+  - link "Download":
+    - /url: "#download"
+  - link "Pricing":
+    - /url: /pricing
+- contentinfo:
+  - text: Styrhous
+  - paragraph: Kubernetes desktop app. Made in Denmark.
+  - navigation "Product":
+    - heading "Product" [level=2]
+    - link "Features":
+      - /url: /#features
+    - link "Pricing":
+      - /url: /pricing
+    - link "Download":
+      - /url: /#download
+    - link "Sign in":
+      - /url: /sign-in
+  - navigation "Legal":
+    - heading "Legal" [level=2]
+    - link "Terms of service":
+      - /url: /terms
+    - link "Privacy policy":
+      - /url: /privacy
+    - link "Source license":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+  - navigation "Contact":
+    - heading "Contact" [level=2]
+    - link "styrhous@zlepper.dk":
+      - /url: mailto:styrhous@zlepper.dk
+    - link "GitHub":
+      - /url: https://github.com/zlepper/styrhous
+  - paragraph: © 2026 Styrhous

@@ -27,10 +27,14 @@ describe('organizations', () => {
     const second = await browser.json('/api/organizations', 'POST', { name: 'Second' });
     expect(second.body).toMatchObject({ trialStarted: false });
 
-    const organizations = await browser.json<{ organizations: { name: string; role: string }[] }>('/api/organizations');
-    expect(organizations.body.organizations.map((organization) => [organization.name, organization.role])).toEqual([
-      ['First', 'owner'],
-      ['Second', 'owner']
+    const organizations = await browser.json<{
+      organizations: { name: string; role: string; seatCapacity: number | null }[];
+    }>('/api/organizations');
+    expect(
+      organizations.body.organizations.map(({ name, role, seatCapacity }) => [name, role, seatCapacity])
+    ).toEqual([
+      ['First', 'owner', 5],
+      ['Second', 'owner', null]
     ]);
     const trialsOf = 'SELECT count(*) AS total FROM trials WHERE billing_account_id = ?';
     expect(await countRows(trialsOf, first.body.billingAccountId)).toBe(1);

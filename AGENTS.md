@@ -175,8 +175,8 @@ Use a real `Worker` only when testing the Kind integration path.
 ### Licensing Worker
 
 The licensing service is one TypeScript Cloudflare Worker (`licensing/worker`) that serves the
-API, the `/desktop/v2` protocol, and the static SvelteKit portal (`licensing/portal`). State lives
-in D1. See `licensing/README.md` and `licensing/desktop-protocol.md`.
+API, the `/desktop/v2` protocol, and the static SvelteKit website and portal (`licensing/portal`).
+State lives in D1. See `licensing/README.md` and `licensing/desktop-protocol.md`.
 
 ```bash
 cd licensing/worker
@@ -187,6 +187,9 @@ npm run dev     # builds the portal, then serves everything on the Vite dev serv
 ```
 
 - Keep licensing application and infrastructure artifacts under `licensing/`.
+- The website shows app snapshots from `crates/styrhous/tests/snapshots/boards/`, imported in
+  `licensing/portal/src/lib/screenshots.ts`. Never commit a copy of a screenshot. Renaming or
+  removing an imported snapshot breaks the website build.
 - Define the schema in `src/db/schema.ts` and generate migrations with `npm run db:generate`.
   There is no deployment to preserve yet, so regenerate the single initial migration instead of
   stacking migrations until the first production deploy.

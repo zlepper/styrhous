@@ -10,6 +10,8 @@ export type OrganizationSummary = Readonly<{
   productSeatAssigned: boolean;
   deviceLimit: number;
   joinedAt: string;
+  /** Seats the organization may assign right now, or null without an active plan. */
+  seatCapacity: number | null;
 }>;
 
 export type OrganizationMember = Readonly<{
@@ -119,6 +121,7 @@ export type DeviceAuthorizationSeat = Readonly<{
   name: string;
   entitlementState: SeatEntitlement['state'];
   entitlementReasonCode: string;
+  validUntil: string | null;
   deviceLimit: number;
   canActivate: boolean;
   activeDevices: readonly ActiveDevice[];
@@ -127,6 +130,7 @@ export type DeviceAuthorizationSeat = Readonly<{
 export type DeviceAuthorizationApproval = Readonly<{
   reasonCode: 'device_authorization_awaiting_approval';
   installation: DeviceAuthorizationInstallation;
+  requestedAt: string;
   eligibleSeats: readonly DeviceAuthorizationSeat[];
   selectedSeatId: string | null;
 }>;
@@ -150,6 +154,8 @@ export type BillingSubscription = Readonly<{
     | 'incomplete_expired'
     | 'trialing'
     | 'canceled';
+  /** Null when the subscription uses a price that is no longer sold. */
+  cadence: BillingCadence | null;
   seatQuantity: number;
   cancelAtPeriodEnd: boolean;
   currentPeriodStartedAt: string;

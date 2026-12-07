@@ -15,7 +15,7 @@ import { noStore, sameOriginMutations, securityHeaders } from './http/security';
 import { invitationAcceptanceRoutes } from './organizations/invitations';
 import { organizationRoutes } from './organizations/routes';
 
-/** Paths the Worker answers itself; everything else is the static portal. */
+/** Paths the Worker answers itself; everything else is the static website and portal. */
 const backendPrefixes = ['/api', '/auth', '/desktop'] as const;
 
 const app = new Hono<AppEnv>();
@@ -46,7 +46,7 @@ app.route('/', browser);
 const isBackendPath = (path: string) =>
   backendPrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 
-// Unknown backend paths are JSON 404s; everything else is the portal (with SPA fallback).
+// Unknown backend paths are JSON 404s; everything else is a static page, asset, or the 404 page.
 app.notFound((c) =>
   isBackendPath(c.req.path)
     ? c.json({ reasonCode: 'not_found' }, 404)

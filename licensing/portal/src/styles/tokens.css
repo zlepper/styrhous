@@ -1,0 +1,118 @@
+/*
+ * Harbour Dark, the desktop app's theme, limited to what the website and portal use.
+ * Component styles read the roles below and never a palette entry or a raw colour.
+ */
+:root {
+  /* Palette */
+  --sand-50: #f5efe6;
+  --sand-100: #e7ded3;
+  --sand-200: #bdb2a6;
+  --sand-300: #9c9184;
+  --sand-500: #6b6157;
+  --sand-600: #5a4f47;
+  --sand-700: #4a4039;
+  --sand-750: #3a322c;
+  --sand-800: #352e29;
+  --sand-825: #2f2925;
+  --sand-875: #26211e;
+  --sand-900: #221d1a;
+  --sand-950: #1c1917;
+  --sand-975: #171412;
+  --coral-200: #ffb59c;
+  --coral-300: #ff9f80;
+  --coral-400: #ff8a65;
+  --coral-500: #f2764f;
+  --coral-700: #9a5541;
+  --coral-900: #3a2a23;
+  --red-100: #ffcdc8;
+  --red-300: #ff8f8f;
+  --red-700: #8c3f3b;
+  --red-900: #3a2422;
+  --amber-100: #fbe3a6;
+  --amber-400: #f2c14e;
+  --amber-700: #7a6128;
+  --amber-900: #3a2f1a;
+  --mint-400: #6ee7b7;
+  --mint-700: #2f6b53;
+  --mint-900: #1f322a;
+  --sky-400: #7cc4fa;
+  --sky-700: #335a78;
+  --sky-900: #1f2e3a;
+  --teal-400: #4dd0c1;
+
+  /* Surfaces */
+  --surface-canvas: var(--sand-950);
+  --surface-sunken: var(--sand-900);
+  --surface-panel: var(--sand-875);
+  --surface-raised: var(--sand-825);
+  --surface-raised-hover: var(--sand-800);
+  --nav-rail: var(--sand-975);
+  --code-surface: var(--sand-975);
+  --divider: var(--sand-750);
+  --divider-subtle: var(--sand-825);
+  --scrim: rgb(18 15 13 / 60%);
+  --shadow-raised: 0 24px 60px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 4%);
+  --shadow-overlay: 0 30px 70px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 4%);
+  --shadow-tooltip: 0 8px 24px rgb(0 0 0 / 45%);
+
+  /* Text */
+  --text-primary: var(--sand-50);
+  --text-secondary: var(--sand-200);
+  --text-muted: var(--sand-300);
+  --text-disabled: var(--sand-500);
+  --text-on-fill: var(--sand-950);
+
+  /* Controls */
+  --control-fill: var(--sand-825);
+  --control-fill-disabled: var(--sand-900);
+  --button-fill: var(--sand-750);
+  --button-fill-hover: var(--sand-700);
+  --button-fill-active: var(--sand-600);
+  --field-fill: var(--surface-raised);
+  --field-fill-hover: var(--surface-raised-hover);
+  --inverse-surface: var(--sand-50);
+  --inverse-surface-hover: var(--sand-100);
+  --inverse-text: var(--sand-950);
+  --avatar-fill: var(--teal-400);
+
+  /* Accent and focus */
+  --accent-fill: var(--coral-400);
+  --accent-fill-hover: var(--coral-300);
+  --accent-fill-active: var(--coral-500);
+  --accent-tint: var(--coral-900);
+  --accent-text: var(--coral-400);
+  --accent-outline: var(--coral-700);
+  --focus-ring: var(--coral-200);
+  --focus-halo: rgb(255 138 101 / 16%);
+
+  /* Status tones */
+  --success-text: var(--mint-400);
+  --success-tint: var(--mint-900);
+  --success-outline: var(--mint-700);
+  --warning-text: var(--amber-400);
+  --warning-text-on-tint: var(--amber-100);
+  --warning-tint: var(--amber-900);
+  --warning-outline: var(--amber-700);
+  --danger-text: var(--red-300);
+  --danger-text-on-tint: var(--red-100);
+  --danger-tint: var(--red-900);
+  --danger-outline: var(--red-700);
+  --info-text: var(--sky-400);
+  --info-tint: var(--sky-900);
+  --info-outline: var(--sky-700);
+
+  /* Type and shape */
+  --font-body: Figtree, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', Figtree, system-ui, sans-serif;
+  --font-caption: 'IBM Plex Sans Condensed', Figtree, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-pill: 999px;
+  --radius-panel: 16px;
+  --radius-control: 12px;
+
+  /* Layout: the gutter keeps clear of notches when a phone is held sideways. */
+  --gutter: max(clamp(16px, 4vw, 24px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --page-width: 1200px;
+  --section-space: clamp(72px, 10vw, 140px);
+  --card-inset: clamp(20px, 4vw, 32px);
+}

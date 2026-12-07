@@ -18,7 +18,7 @@ The whole service is **one Cloudflare Worker** (`worker/`):
 browser portal ─┐                       ┌─ D1 (all state)
 desktop app ────┼──> Worker (Hono) ─────┼─ Email Service (invitations)
 Stripe webhooks ┘     │                 └─ Stripe / GitHub / Google / Microsoft APIs
-                      └─ ASSETS: static SvelteKit portal (portal/build)
+                      └─ ASSETS: static website and portal (portal/build)
 ```
 
 - `/api/*` and `/auth/*` serve the portal. They use a D1-backed session cookie, and mutations
@@ -26,7 +26,7 @@ Stripe webhooks ┘     │                 └─ Stripe / GitHub / Google / Mi
 - `/desktop/v2/*` is the desktop protocol; see [desktop-protocol.md](desktop-protocol.md).
 - `/api/webhooks/stripe` takes signed Stripe events. They are processed inline by re-reading the
   subscription from Stripe, and Stripe retries any failure.
-- Every other path is the portal, with an SPA fallback to `index.html`.
+- Every other path is the static website and portal. Unknown paths get `404.html` with status 404.
 - A daily cron removes expired sessions, sign-in states, device authorizations, and old
   invitations.
 
@@ -80,8 +80,7 @@ Production runs at `https://styrhous.app`. Setup happens once, in this order:
    - Give the product a Managed Payments-eligible software tax code, with monthly and annual
      per-seat prices.
    - In *Settings → Checkout*, link the terms of service and privacy policy:
-     `https://github.com/zlepper/styrhous/blob/master/legal/TERMS_OF_SERVICE.md` and
-     `https://github.com/zlepper/styrhous/blob/master/legal/PRIVACY_POLICY.md`.
+     `https://styrhous.app/terms` and `https://styrhous.app/privacy`.
    - Create a customer portal configuration that allows payment-method updates and cancellation,
      but not quantity changes; seat changes go through the portal so seat capacity is enforced.
      Renewals charge the card stored on the subscription, not the customer's default card. Under
@@ -97,7 +96,8 @@ Production runs at `https://styrhous.app`. Setup happens once, in this order:
 7. **Deployments**: connect the repository in *Workers & Pages → styrhous-licensing → Settings →
    Builds*:
    - root directory `licensing/worker`
-   - build watch paths `licensing/**`
+   - build watch paths `licensing/*`, `crates/styrhous/tests/snapshots/boards/*`, `legal/*` and
+     `LICENSE.md`, because the website shows app snapshots and the legal documents
    - build command `npm run build`
    - deploy command `npm run deploy`, which applies D1 migrations and then deploys
    - production branch `master`
