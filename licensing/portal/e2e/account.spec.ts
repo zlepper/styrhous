@@ -1,4 +1,5 @@
-import { expect, test, type Request } from '@playwright/test';
+import type { Request } from '@playwright/test';
+import { expect, test } from './support/test.js';
 
 test('offers configured sign-in providers with a local return URL', async ({ page }) => {
   await page.route('**/auth/session', (route) =>
@@ -10,16 +11,12 @@ test('offers configured sign-in providers with a local return URL', async ({ pag
 
   await page.goto('/account?source=desktop');
 
-  await expect(page.getByRole('heading', { name: 'Sign in to manage your account' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sign in with GitHub' })).toHaveAttribute(
+  await expect(page.getByRole('heading', { name: 'Sign in to Styrhous' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with GitHub' })).toHaveAttribute(
     'href',
     '/auth/sign-in/github?returnUrl=%2Faccount%3Fsource%3Ddesktop'
   );
-  await expect(page.getByRole('link', { name: 'Sign in with Google' })).toBeVisible();
-  expect.soft(await page.locator('body').ariaSnapshot()).toMatchSnapshot(
-    'account-sign-in-accessibility.txt'
-  );
-  await expect.soft(page).toHaveScreenshot('account-sign-in.png', { fullPage: true });
+  await expect(page.getByRole('link', { name: 'Continue with Google' })).toBeVisible();
 });
 
 test('explains authentication callback failures and removes them from the next return URL', async ({
@@ -39,7 +36,7 @@ test('explains authentication callback failures and removes them from the next r
   await expect(page.getByRole('alert')).toHaveText(
     'Your identity provider did not supply a verified email address.'
   );
-  await expect(page.getByRole('link', { name: 'Sign in with GitHub' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Continue with GitHub' })).toHaveAttribute(
     'href',
     '/auth/sign-in/github?returnUrl=%2Faccount%3Fsource%3Ddesktop'
   );
@@ -61,7 +58,7 @@ test('retries an account session that could not be loaded', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Account could not be loaded' })).toBeVisible();
   await page.getByRole('button', { name: 'Try again' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Sign in to manage your account' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sign in to Styrhous' })).toBeVisible();
   expect(sessionRequests).toBe(2);
 });
 
@@ -71,10 +68,8 @@ test('explains Microsoft verified-email rejection and offers other providers', a
   await page.route('**/auth/providers', route => route.fulfill({ json: { providers: configuredProviders } }));
   await page.goto('/account?authenticationError=microsoft_verified_email_required');
   await expect(page.getByRole('alert')).toHaveText('Microsoft did not supply a verified email address. Please sign in with another provider.');
-  await expect(page.getByRole('link', { name: 'Sign in with Google' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sign in with GitHub' })).toHaveAttribute('href', '/auth/sign-in/github?returnUrl=%2Faccount');
-  expect.soft(await page.locator('body').ariaSnapshot()).toMatchSnapshot('account-microsoft-email-rejected-accessibility.txt');
-  await expect.soft(page).toHaveScreenshot('account-microsoft-email-rejected.png', { fullPage: true });
+  await expect(page.getByRole('link', { name: 'Continue with Google' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with GitHub' })).toHaveAttribute('href', '/auth/sign-in/github?returnUrl=%2Faccount');
 });
 
 test('retries sign-in provider discovery without reloading the account page', async ({ page }) => {
@@ -92,7 +87,7 @@ test('retries sign-in provider discovery without reloading the account page', as
   await page.goto('/account');
   await page.getByRole('button', { name: 'Retry sign-in options' }).click();
 
-  await expect(page.getByRole('link', { name: 'Sign in with GitHub' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with GitHub' })).toBeVisible();
   expect(providerRequests).toBe(2);
 });
 
@@ -120,8 +115,8 @@ test('falls back to sign-in when an account mutation finds an expired session', 
   page.once('dialog', (dialog) => void dialog.accept());
   await page.getByRole('button', { name: 'Remove Google' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Sign in to manage your account' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sign in with GitHub' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your session has ended' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with GitHub' })).toBeVisible();
 });
 
 test('offers reauthentication instead of account mutations for a stale session', async ({
@@ -197,10 +192,6 @@ test('manages linked providers and signs out through protected account mutations
     'href',
     '/auth/link/microsoft?returnUrl=/account'
   );
-  expect.soft(await page.locator('body').ariaSnapshot()).toMatchSnapshot(
-    'account-authenticated-accessibility.txt'
-  );
-  await expect.soft(page).toHaveScreenshot('account-authenticated.png', { fullPage: true });
 
   page.once('dialog', (dialog) => void dialog.accept());
   await page.getByRole('button', { name: 'Remove Google' }).click();
@@ -210,7 +201,7 @@ test('manages linked providers and signs out through protected account mutations
   releaseUnlink();
   await expect(page.getByText('Google was unlinked.')).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page.getByRole('heading', { name: 'Sign in to manage your account' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sign in to Styrhous' })).toBeVisible();
 
   expect(mutations).toHaveLength(2);
   expect(mutations.map((request) => request.method())).toEqual(['DELETE', 'POST']);

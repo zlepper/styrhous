@@ -1,0 +1,102 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - navigation "Portal":
+    - link "Billing":
+      - /url: /billing
+    - link "Organizations":
+      - /url: /organizations
+    - link "Devices":
+      - /url: /devices
+  - button "Account menu for owner@example.com"
+- main:
+  - heading "Billing" [level=1]
+  - paragraph: Subscriptions for the organizations you manage.
+  - article "Personal plan":
+    - heading "Personal plan" [level=2]
+    - paragraph: Personal · One seat
+    - text: Subscription inactive Payment overdue
+    - term: Plan
+    - definition: Monthly
+    - term: Billing period ends
+    - definition:
+      - time: 1 Oct 2026
+    - term: Seats
+    - definition: 1 of 1 assigned
+    - term: Price
+    - definition: €10 × 1
+    - form "Manage billing for Personal plan":
+      - paragraph: Payment, invoices and cancellation are handled by Link.
+      - button "Manage payment and invoices"
+  - article "Northstar Platform":
+    - heading "Northstar Platform" [level=2]
+    - paragraph: Organization · You are an admin
+    - text: Payment overdue
+    - term: Plan
+    - definition: Yearly
+    - term: Access until
+    - definition:
+      - time: 1 Oct 2026
+    - term: Seats
+    - definition: 3 of 4 assigned
+    - term: Price
+    - definition: €100 × 4
+    - paragraph: Only the owner can change billing.
+  - article "Release Cooperative":
+    - heading "Release Cooperative" [level=2]
+    - paragraph: Organization · You are an owner
+    - text: Active trial
+    - term: Trial ends
+    - definition:
+      - time: 19 Sep 2026
+    - term: Days left
+    - definition: "15"
+    - term: Seats
+    - definition: 4 assigned
+    - form "Purchase Release Cooperative":
+      - text: Billing period
+      - combobox "Billing period for Release Cooperative":
+        - option "Monthly" [selected]
+        - option "Yearly"
+      - text: Seats
+      - spinbutton "Seats for Release Cooperative": "4"
+      - button "Subscribe"
+      - paragraph: €40 / month · €10 per seat · before tax
+  - article "Growth Studio":
+    - heading "Growth Studio" [level=2]
+    - paragraph: Organization · You are an owner
+    - text: Active subscription
+    - term: Plan
+    - definition: Monthly
+    - term: Renews
+    - definition:
+      - time: 1 Oct 2026
+    - term: Seats
+    - definition: 5 of 6 assigned
+    - term: Price
+    - definition: €10 × 6
+    - form "Change seats for Growth Studio":
+      - text: Seats
+      - spinbutton "Seats for Growth Studio": "6"
+      - button "Update seats"
+      - paragraph: Added seats are billed now. Removed seats drop off at renewal.
+    - form "Manage billing for Growth Studio":
+      - paragraph: Payment, invoices and cancellation are handled by Link.
+      - button "Manage payment and invoices"
+  - paragraph: Using Styrhous personally, or at a company under 250 people and €10M revenue? It's free, no subscription needed.
+- contentinfo:
+  - text: © 2026 Styrhous
+  - navigation "Legal":
+    - link "Terms":
+      - /url: /terms
+    - link "Privacy":
+      - /url: /privacy
+    - link "License":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+    - link "Contact":
+      - /url: mailto:styrhous@zlepper.dk

@@ -1,0 +1,36 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - navigation "Portal":
+    - link "Billing":
+      - /url: /billing
+    - link "Organizations":
+      - /url: /organizations
+    - link "Devices":
+      - /url: /devices
+  - button "Account menu for owner@example.com"
+- main:
+  - heading "Billing" [level=1]
+  - paragraph: Subscriptions for the organizations you manage.
+  - region "No organizations yet":
+    - heading "No organizations yet" [level=2]
+    - paragraph: Create an organization to start a free trial or buy seats for your team.
+    - link "Create an organization":
+      - /url: /organizations
+  - paragraph: Using Styrhous personally, or at a company under 250 people and €10M revenue? It's free, no subscription needed.
+- contentinfo:
+  - text: © 2026 Styrhous
+  - navigation "Legal":
+    - link "Terms":
+      - /url: /terms
+    - link "Privacy":
+      - /url: /privacy
+    - link "License":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+    - link "Contact":
+      - /url: mailto:styrhous@zlepper.dk

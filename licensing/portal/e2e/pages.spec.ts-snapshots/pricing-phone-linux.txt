@@ -1,0 +1,77 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - link "Download":
+    - /url: /#download
+  - button "Menu"
+- main:
+  - heading "Pricing" [level=1]
+  - paragraph: Same app for everyone. Companies with 250+ people or €10M+ revenue pay per seat.
+  - region "Plans":
+    - article "Free":
+      - heading "Free" [level=2]
+      - paragraph: Individuals, education, open source and small companies.
+      - paragraph:
+        - strong: €0
+      - list:
+        - listitem: Every feature
+        - listitem: Commercial use included
+        - listitem: Companies under 250 people and €10M revenue
+        - listitem: No account needed
+      - link "Download":
+        - /url: /#download
+    - article "Business":
+      - heading "Business" [level=2]
+      - group "Billing period":
+        - button "Monthly" [pressed]
+        - button "Yearly Save €20"
+      - paragraph: For companies with 250+ people or €10M+ revenue.
+      - paragraph:
+        - strong: €10
+        - text: per seat / month
+      - list:
+        - listitem: Every feature
+        - listitem: Up to 3 devices per seat
+        - listitem: Team seats and billing
+        - listitem: 30-day free trial
+      - link "Start free trial":
+        - /url: /sign-in?returnUrl=/organizations
+      - paragraph: No card needed · Cancel any time
+  - heading "Questions" [level=2]
+  - group: Do I need to pay?
+  - group: Do I need a card for the trial?
+  - group: Can I cancel?
+  - group: Is the source code available?
+- contentinfo:
+  - text: Styrhous
+  - paragraph: Kubernetes desktop app. Made in Denmark.
+  - navigation "Product":
+    - heading "Product" [level=2]
+    - link "Features":
+      - /url: /#features
+    - link "Pricing":
+      - /url: /pricing
+    - link "Download":
+      - /url: /#download
+    - link "Sign in":
+      - /url: /sign-in
+  - navigation "Legal":
+    - heading "Legal" [level=2]
+    - link "Terms of service":
+      - /url: /terms
+    - link "Privacy policy":
+      - /url: /privacy
+    - link "Source license":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+  - navigation "Contact":
+    - heading "Contact" [level=2]
+    - link "styrhous@zlepper.dk":
+      - /url: mailto:styrhous@zlepper.dk
+    - link "GitHub":
+      - /url: https://github.com/zlepper/styrhous
+  - paragraph: © 2026 Styrhous

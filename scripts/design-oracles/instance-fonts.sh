@@ -32,27 +32,9 @@ BRICOLAGE_BOLD_OPSZ=(13 15 16 18 20 26 28)
 # Figtree weights requested from Google Fonts: name -> wght.
 FIGTREE_WEIGHTS=(Regular:400 Medium:500 SemiBold:600 Bold:700)
 
-# The nixpkgs input flake.lock pins, found through the root node's inputs (not by position in the
-# file), without copying the repository into the store.
-nixpkgs="$(HARBOUR_FLAKE_LOCK="$repo_root/flake.lock" nix eval --impure --raw --expr '
-  let
-    lock = builtins.fromJSON (builtins.readFile (builtins.getEnv "HARBOUR_FLAKE_LOCK"));
-    locked = lock.nodes.${lock.nodes.${lock.root}.inputs.nixpkgs}.locked;
-  in
-  if locked.type == "github" then "github:${locked.owner}/${locked.repo}/${locked.rev}"
-  else throw "flake.lock pins nixpkgs as a ${locked.type} input; instance-fonts.sh expects github"
-')"
-
 # Always re-run inside the pinned fontTools, whatever the host has, so the output is reproducible.
-if [[ -z "${HARBOUR_FONTTOOLS_SHELL:-}" ]]; then
-  HARBOUR_FONTTOOLS_SHELL=1 exec nix shell --impure --expr \
-    "(builtins.getFlake \"${nixpkgs}\").legacyPackages.\${builtins.currentSystem}.python3.withPackages (p: [ p.fonttools ])" \
-    --command bash "${BASH_SOURCE[0]}" "$@"
-fi
-python3 -c 'import fontTools' && command -v pyftsubset >/dev/null
-
-# fontTools stamps head.modified with the current time unless SOURCE_DATE_EPOCH is set.
-export SOURCE_DATE_EPOCH=0
+source "$script_dir/fonttools-shell.sh"
+enter_fonttools_shell "${BASH_SOURCE[0]}" "$@"
 
 # Bricolage has no STAT axis values for arbitrary opsz, so only Figtree gets --update-name-table.
 instance() {

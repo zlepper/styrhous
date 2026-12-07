@@ -1,0 +1,44 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "Styrhous home":
+    - /url: /
+    - text: Styrhous
+  - link "Get the desktop app":
+    - /url: /#download
+- main:
+  - region "Sign in to accept your invitation":
+    - heading "Sign in to accept your invitation" [level=1]
+    - paragraph: Use the account with the invited email address.
+    - link "Continue with GitHub":
+      - /url: /auth/sign-in/github?returnUrl=%2Finvitations%2Faccept%3Fsecret%3Dinvitation-secret
+    - link "Continue with Google":
+      - /url: /auth/sign-in/google?returnUrl=%2Finvitations%2Faccept%3Fsecret%3Dinvitation-secret
+    - link "Continue with Microsoft":
+      - /url: /auth/sign-in/microsoft?returnUrl=%2Finvitations%2Faccept%3Fsecret%3Dinvitation-secret
+    - paragraph:
+      - text: By continuing you agree to the
+      - link "Terms of service":
+        - /url: /terms
+      - text: and
+      - link "Privacy policy":
+        - /url: /privacy
+      - text: .
+  - paragraph:
+    - text: Personal use or a small company? No account needed.
+    - link "Just download":
+      - /url: /#download
+    - text: .
+- contentinfo:
+  - text: © 2026 Styrhous
+  - navigation "Legal":
+    - link "Terms":
+      - /url: /terms
+    - link "Privacy":
+      - /url: /privacy
+    - link "License":
+      - /url: /license
+    - link "Third-party notices":
+      - /url: /third-party-notices
+    - link "Contact":
+      - /url: mailto:styrhous@zlepper.dk

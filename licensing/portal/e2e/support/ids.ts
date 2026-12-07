@@ -1,0 +1,9 @@
+export const organizationId = '0191a8f0-1111-7000-8000-000000000001';
+export const organizationSeatId = '0191a8f0-1111-7000-8000-000000000002';
+export const personalSeatId = '0191a8f0-1111-7000-8000-000000000003';
+export const ownerMembershipId = '0191a8f0-1111-7000-8000-000000000004';
+export const memberMembershipId = '0191a8f0-1111-7000-8000-000000000005';
+export const adminMembershipId = '0191a8f0-1111-7000-8000-000000000006';
+export const peerAdminMembershipId = '0191a8f0-1111-7000-8000-000000000007';
+export const createdOrganizationId = '0191a8f0-1111-7000-8000-000000000008';
+export const createdOwnerMembershipId = '0191a8f0-1111-7000-8000-000000000009';

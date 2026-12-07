@@ -116,7 +116,7 @@ describe('sign-in', () => {
 
     signInAsGoogleAccount(upstream, { sub: 'google-unverified', email: 'unverified@example.com', email_verified: false });
     expect(await completeOAuth(new Browser(), '/auth/sign-in/google', 'google')).toBe(
-      '/?authenticationError=verified_email_required'
+      '/billing?authenticationError=verified_email_required'
     );
   });
 
@@ -150,34 +150,34 @@ describe('sign-in', () => {
     };
 
     expect(await signInWith({ oid: 'object-1', email: 'unvouched@example.com' })).toBe(
-      '/?authenticationError=microsoft_verified_email_required'
+      '/billing?authenticationError=microsoft_verified_email_required'
     );
     expect(await signInWith({ oid: 'object-1', email: 'x@example.com', xms_edov: true, iss: 'https://evil.example/v2.0' })).toBe(
-      '/?authenticationError=invalid_external_identity'
+      '/billing?authenticationError=invalid_external_identity'
     );
     expect(await signInWith({ oid: 'object-1', email: 'x@example.com', xms_edov: true, tid: 'not-a-tenant' })).toBe(
-      '/?authenticationError=invalid_external_identity'
+      '/billing?authenticationError=invalid_external_identity'
     );
 
     const vouched = new Browser();
-    expect(await signInWith({ oid: 'object-1', email: 'owner@example.com', xms_edov: true }, vouched)).toBe('/');
+    expect(await signInWith({ oid: 'object-1', email: 'owner@example.com', xms_edov: true }, vouched)).toBe('/billing');
     expect((await vouched.json('/auth/session')).body.email).toBe('owner@example.com');
 
     const verifiedPrimary = new Browser();
-    expect(await signInWith({ oid: 'object-2', verified_primary_email: ['  primary-ms@example.com '] }, verifiedPrimary)).toBe('/');
+    expect(await signInWith({ oid: 'object-2', verified_primary_email: ['  primary-ms@example.com '] }, verifiedPrimary)).toBe('/billing');
     expect((await verifiedPrimary.json('/auth/session')).body.email).toBe('primary-ms@example.com');
   });
 
   it('reports a failing provider token endpoint', async () => {
     upstream.on('POST', 'https://github.com/login/oauth/access_token', () => json({ error: 'server_error' }, 500));
     expect(await completeOAuth(new Browser(), '/auth/sign-in/github')).toBe(
-      '/?authenticationError=provider_authentication_failed'
+      '/billing?authenticationError=provider_authentication_failed'
     );
   });
 });
 
 describe('OAuth state', () => {
-  const invalid = '/?authenticationError=authentication_operation_invalid';
+  const invalid = '/sign-in?authenticationError=authentication_operation_invalid';
 
   it('rejects unknown, replayed, and expired states', async () => {
     expect(await finishOAuth(new Browser(), 'forged')).toBe(invalid);
@@ -185,7 +185,7 @@ describe('OAuth state', () => {
     signInAsGitHubAccount(upstream, newGitHubAccount('replay@example.com'));
     const browser = new Browser();
     const state = await startOAuth(browser, '/auth/sign-in/github');
-    expect(await finishOAuth(browser, state)).toBe('/');
+    expect(await finishOAuth(browser, state)).toBe('/billing');
     expect(browser.cookie(stateCookie)).toBeUndefined();
     // Even with the browser binding restored, a consumed state cannot be used again.
     browser.setCookie(stateCookie, state);
@@ -221,7 +221,7 @@ describe('OAuth state', () => {
       completeOAuth(new Browser(), `/auth/sign-in/github?returnUrl=${encodeURIComponent(returnUrl)}`);
 
     for (const unsafe of ['//evil.example', '/\t/evil.example/x', '/\\evil.example', 'https://evil.example/', 'billing']) {
-      expect(await returnTo(unsafe), JSON.stringify(unsafe)).toBe('/');
+      expect(await returnTo(unsafe), JSON.stringify(unsafe)).toBe('/billing');
     }
     expect(await returnTo('/billing?tab=seats#top')).toBe('/billing?tab=seats#top');
   });
@@ -263,7 +263,7 @@ describe('linked providers', () => {
 
     const { browser } = await signedInBrowser(upstream, 'claimant@example.com');
     signInAsGoogleAccount(upstream, { sub: 'google-taken', email: 'claimant@example.com', email_verified: true });
-    expect(await completeOAuth(browser, '/auth/link/google', 'google')).toBe('/?authenticationError=provider_already_linked');
+    expect(await completeOAuth(browser, '/auth/link/google', 'google')).toBe('/billing?authenticationError=provider_already_linked');
   });
 
   it('only finishes a link in the session that started it', async () => {
@@ -271,7 +271,7 @@ describe('linked providers', () => {
     const state = await startOAuth(browser, '/auth/link/google');
     await browser.fetch('/auth/sign-out', { method: 'POST' });
     signInAsGoogleAccount(upstream, { sub: 'google-switcher', email: 'switcher@example.com', email_verified: true });
-    expect(await finishOAuth(browser, state, 'google')).toBe('/?authenticationError=authentication_session_changed');
+    expect(await finishOAuth(browser, state, 'google')).toBe('/billing?authenticationError=authentication_session_changed');
   });
 
   it('requires recent authentication to change providers', async () => {

@@ -1,3 +1,0 @@
-- paragraph: "Primary: Default vs Pressed"
-- button "Default"
-- button "Pressed"

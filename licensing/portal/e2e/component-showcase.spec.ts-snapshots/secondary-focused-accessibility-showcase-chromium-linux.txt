@@ -1,3 +1,0 @@
-- paragraph: "Secondary: Default vs Focused"
-- button "Default"
-- button "Focused"

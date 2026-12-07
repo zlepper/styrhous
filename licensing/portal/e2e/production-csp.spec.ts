@@ -1,15 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
-// The ASP.NET Core monolith owns response headers. This test verifies the portal's
-// generated meta policy, which is the policy that protects its static document.
-for (const [path, heading] of [
-  ['/account', 'Account'],
-  ['/billing', 'Billing'],
-  ['/devices/authorize', 'Authorize device']
+// The Worker owns response headers. This test verifies the generated meta policy, which protects
+// each static document.
+for (const [path, file, heading] of [
+  ['/', 'index.html', 'Kubernetes in a desktop app.'],
+  ['/billing', 'billing.html', 'Sign in to Styrhous'],
+  ['/devices/authorize?user_code=ABCD-EFGH', 'devices/authorize.html', 'Sign in to approve your computer']
 ]) {
   test(`production CSP permits startup at ${path} and blocks injected scripts`, async ({ page }) => {
-    const document = await readFile('build/index.html', 'utf8');
+    const document = await readFile(`build/${file}`, 'utf8');
     let injectScript = false;
     const violations: string[] = [];
     page.on('console', (message) => {

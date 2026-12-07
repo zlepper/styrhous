@@ -5,10 +5,10 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // The Worker routes every request and serves the portal through the ASSETS binding.
+  // The Worker routes every request and serves the website and portal through the ASSETS binding.
   "assets": {
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "run_worker_first": true
   },
   "d1_databases": [

@@ -220,12 +220,8 @@ invitationAcceptanceRoutes.post(
     const capacityGuard = invitation.assignProductSeat
       ? await seatCapacityGuard(db, billingAccountId, invitation.organizationId, now, { alreadyReserved: true })
       : undefined;
-    const accepted = exists(
-      db
-        .select({ id: invitations.id })
-        .from(invitations)
-        .where(and(eq(invitations.id, invitation.id), eq(invitations.acceptedByUserId, session.userId)))
-    );
+    // Each insert follows the write before it, so a request that loses a race writes nothing.
+    const accepted = sql`changes() > 0`;
     const membershipId = uuidv7();
     const seatId = uuidv7();
     const audit = auditor(db, { actorUserId: session.userId, occurredAt: now });

@@ -20,7 +20,8 @@ import { fail } from '../http/errors';
 import { validate } from '../http/validation';
 import { uuidv7 } from '../lib/ids';
 import { isoAfter, isoNow } from '../lib/time';
-import { trialDurationMs } from '../entitlements/rules';
+import { loadBillingContexts } from '../entitlements/queries';
+import { organizationSeatCapacity, trialDurationMs } from '../entitlements/rules';
 import { organizationAccess, organizationMember, requireRole } from './access';
 import { seatCapacityGuard } from './capacity';
 import { invitationRoutes } from './invitations';
@@ -51,7 +52,15 @@ organizationRoutes.get('/', async (c) => {
     )
     .where(eq(memberships.userId, session.userId))
     .orderBy(asc(organizations.name), asc(organizations.id));
-  return c.json({ reasonCode: 'organizations_listed', organizations: rows });
+  const now = isoNow();
+  const contexts = await loadBillingContexts(c.var.db, rows.map((row) => row.billingAccountId));
+  return c.json({
+    reasonCode: 'organizations_listed',
+    organizations: rows.map((row) => {
+      const { subscription, trial } = contexts.get(row.billingAccountId)!;
+      return { ...row, seatCapacity: organizationSeatCapacity(subscription, trial, now) };
+    })
+  });
 });
 
 organizationRoutes.post(

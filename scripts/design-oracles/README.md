@@ -62,6 +62,10 @@ egui rasterize identical outlines. IBM Plex Mono also ships its real SemiBold fo
 weight-600 text (Google Fonts would only let Chrome synthesize it); IBM Plex Sans Condensed weight
 400 renders with Medium, as on Google Fonts.
 
+`web-fonts.sh` turns the same sources into the WOFF2 files of the website
+(`licensing/portal/src/fonts/`). Browsers apply variable axes themselves, so Figtree and Bricolage
+Grotesque stay variable there.
+
 ### Tabular figures
 
 The boards set counts and readouts with `font-variant-numeric: tabular-nums` (`.tnum`). Chrome

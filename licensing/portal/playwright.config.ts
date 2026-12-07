@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices, type Project } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
@@ -14,34 +14,17 @@ export default defineConfig({
   expect: {
     toHaveScreenshot: {
       animations: 'disabled',
-      maxDiffPixelRatio: 0.001
+      maxDiffPixelRatio: 0.001,
+      stylePath: './e2e/support/snapshot.css'
     }
   },
   projects: [
-    {
-      name: 'desktop-chromium',
-      testIgnore: /component-showcase\.spec\.ts/,
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 1280, height: 800 }
-      }
-    },
-    {
-      name: 'narrow-chromium',
-      testIgnore: /component-showcase\.spec\.ts/,
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 390, height: 844 }
-      }
-    },
-    {
-      name: 'showcase-chromium',
-      testMatch: /component-showcase\.spec\.ts/,
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 1536, height: 1024 }
-      }
-    }
+    // Behaviour runs at one phone and one desktop size, page layout at every size.
+    screen('phone-small', 360, 740, { layoutOnly: true }),
+    screen('phone', 390, 844, { snapshots: true }),
+    screen('tablet', 768, 1024, { layoutOnly: true, snapshots: true }),
+    screen('desktop', 1280, 800, { snapshots: true }),
+    screen('wide', 1920, 1080, { layoutOnly: true })
   ],
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1',
@@ -49,3 +32,17 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI
   }
 });
+
+function screen(
+  name: string,
+  width: number,
+  height: number,
+  { layoutOnly = false, snapshots = false }: { layoutOnly?: boolean; snapshots?: boolean }
+): Project {
+  return {
+    name,
+    grep: layoutOnly ? /@layout/ : undefined,
+    metadata: { snapshots },
+    use: { ...devices['Desktop Chrome'], viewport: { width, height } }
+  };
+}

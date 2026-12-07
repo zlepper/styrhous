@@ -17,6 +17,8 @@ import { origin } from './support/portal.ts';
 import { FakeUpstream } from './support/upstream.ts';
 import { testLeaseKey } from './test-config.ts';
 
+const isoTimestamp = /^\d{4}-\d{2}-\d{2}T/;
+
 let upstream: FakeUpstream;
 
 beforeEach(() => {
@@ -40,7 +42,16 @@ describe('device authorization', () => {
     expect(approval.body).toMatchObject({
       reasonCode: 'device_authorization_awaiting_approval',
       installation: { installationId: installation.installation_id, displayName: 'Laptop' },
-      eligibleSeats: [{ name: 'Acme', entitlementState: 'trial', canActivate: true, activeDevices: [] }]
+      requestedAt: expect.stringMatching(isoTimestamp),
+      eligibleSeats: [
+        {
+          name: 'Acme',
+          entitlementState: 'trial',
+          validUntil: expect.stringMatching(isoTimestamp),
+          canActivate: true,
+          activeDevices: []
+        }
+      ]
     });
     const seatId = approval.body.selectedSeatId;
     const decision = await browser.json(`/api/device-authorizations/${authorization.user_code}`, 'POST', { decision: 'approve', seatId });

@@ -1,3 +1,0 @@
-- paragraph: "Soft: Default vs Hovered"
-- button "Default"
-- button "Hovered"
