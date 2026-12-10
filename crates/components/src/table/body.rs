@@ -309,7 +309,7 @@ pub(crate) fn show_column_headers(
                 None => format!("Sort by {}", column.header),
             };
             response.widget_info(|| {
-                egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), &label)
+                egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), &label)
             });
             if response.clicked() {
                 sort_clicked = Some(column.id.clone());
@@ -318,7 +318,11 @@ pub(crate) fn show_column_headers(
         } else {
             let response = ui.interact(rect, table.id.with(("header", &column.id)), Sense::hover());
             response.widget_info(|| {
-                egui::WidgetInfo::labeled(egui::WidgetType::Other, ui.is_enabled(), &column.header)
+                egui::WidgetInfo::labeled(
+                    egui::accesskit::Role::Unknown,
+                    ui.is_enabled(),
+                    &column.header,
+                )
             });
             response
         };
@@ -381,7 +385,7 @@ fn handle_column_resize(
         .on_hover_cursor(egui::CursorIcon::ResizeHorizontal);
     response.widget_info(|| {
         egui::WidgetInfo::labeled(
-            egui::WidgetType::Button,
+            egui::accesskit::Role::Button,
             ui.is_enabled(),
             format!("Resize {} column", column.header),
         )
@@ -574,7 +578,7 @@ pub(super) fn show_loading(table: Table, ui: &mut Ui, rows: usize, label: &str) 
     );
     let (body, response) =
         ui.allocate_exact_size(vec2(width, size::ROW_PITCH * rows as f32), Sense::hover());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, label));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, label));
     for row_index in 0..rows {
         let row = Rect::from_min_size(
             body.left_top() + vec2(0.0, size::ROW_PITCH * row_index as f32),

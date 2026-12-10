@@ -532,12 +532,12 @@ pub fn paint_squiggle(
 mod tests {
     use super::*;
     use crate::test_support::setup_egui;
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::Queryable;
 
     #[test]
     fn the_gutter_grows_past_four_digits() {
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             assert_eq!(CodeSurface::gutter_width(ui, 1), size::CODE_GUTTER);
             assert_eq!(CodeSurface::gutter_width(ui, 9_999), size::CODE_GUTTER);
             let wider = CodeSurface::gutter_width(ui, 10_000);
@@ -549,7 +549,7 @@ mod tests {
 
     #[test]
     fn rows_stack_from_the_top_padding_and_report_the_caret() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, caret: &mut Option<Rect>| {
                 let lines = [
                     CodeLine::new([CodeSpan::text("first")]).number(1),

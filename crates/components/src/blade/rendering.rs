@@ -65,7 +65,7 @@ pub(super) fn show_body<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
     let body_height = ui.available_height();
     let content_width = content_width(ui.available_width());
     crate::scroll::vertical()
-        .id_salt(ui.id().with("scroll"))
+        .id_salt(ui.scope_id().with("scroll"))
         .auto_shrink([false, false])
         .min_scrolled_height(body_height)
         .max_height(body_height)
@@ -188,7 +188,8 @@ pub(super) fn show_input_scrim(
             .fixed_pos(region.min)
             .show(ctx, |ui| {
                 ui.set_min_size(region.size());
-                let dismissed = ui.interact(ui.max_rect(), ui.id().with("dismiss"), Sense::click());
+                let dismissed =
+                    ui.interact(ui.max_rect(), ui.scope_id().with("dismiss"), Sense::click());
                 ui.ctx().accesskit_node_builder(dismissed.id, |builder| {
                     builder.set_label("Dismiss blade");
                 });
@@ -200,15 +201,12 @@ pub(super) fn show_input_scrim(
                     }
                     let response = ui.interact(
                         target,
-                        ui.id().with(("history-navigation", index, content_id)),
+                        ui.scope_id()
+                            .with(("history-navigation", index, content_id)),
                         Sense::click(),
                     );
                     response.widget_info(|| {
-                        WidgetInfo::labeled(
-                            WidgetType::Button,
-                            true,
-                            history_navigation_label(*steps),
-                        )
+                        WidgetInfo::labeled(Role::Button, true, history_navigation_label(*steps))
                     });
                     if response.clicked() {
                         selection = Some(*steps);

@@ -1,4 +1,5 @@
 use super::*;
+use egui_kittest::kittest::Queryable;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 static TEST_DIRECTORY_COUNTER: AtomicUsize = AtomicUsize::new(0);
@@ -14,7 +15,7 @@ fn test_directory() -> PathBuf {
 #[test]
 fn accessibility_tree_reports_semantics_and_point_rectangles() {
     let mut checked = true;
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.vertical(|ui| {
             ui.label("A \"quoted\" label");
             ui.checkbox(&mut checked, "Enabled");
@@ -31,7 +32,7 @@ fn accessibility_tree_reports_semantics_and_point_rectangles() {
 
 #[test]
 fn structural_node_option_removes_unlabeled_generic_containers() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.vertical(|ui| {
             let _ = ui.button("Visible action");
         });
@@ -50,25 +51,28 @@ fn structural_node_option_removes_unlabeled_generic_containers() {
 #[test]
 fn label_detection_rejects_unnamed_and_whitespace_named_interactive_controls() {
     let mut text = String::new();
-    let harness = Harness::new_ui(|ui| {
-        ui.add(egui::TextEdit::singleline(&mut text));
-        let _ = ui.button(" ");
-        let (_, custom_rect) = ui.allocate_space(egui::vec2(80.0, 24.0));
-        ui.interact(
-            custom_rect,
-            egui::Id::new("unnamed-custom-control"),
-            egui::Sense::click(),
-        );
-        let (_, image_rect) = ui.allocate_space(egui::vec2(80.0, 24.0));
-        let image = ui.interact(
-            image_rect,
-            egui::Id::new("unnamed-clickable-image"),
-            egui::Sense::click(),
-        );
-        image.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Image, true, ""));
-        let _ = ui.button("Save changes");
-        ui.label("Passive description");
-    });
+    let harness = crate::test_support::harness_builder()
+        // These widgets are unnamed on purpose, for this crate's own check to find.
+        .with_accessibility_check(false)
+        .build_ui(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut text));
+            let _ = ui.button(" ");
+            let (_, custom_rect) = ui.allocate_space(egui::vec2(80.0, 24.0));
+            ui.interact(
+                custom_rect,
+                egui::Id::unique("unnamed-custom-control"),
+                egui::Sense::click(),
+            );
+            let (_, image_rect) = ui.allocate_space(egui::vec2(80.0, 24.0));
+            let image = ui.interact(
+                image_rect,
+                egui::Id::unique("unnamed-clickable-image"),
+                egui::Sense::click(),
+            );
+            image.widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::Image, true, ""));
+            let _ = ui.button("Save changes");
+            ui.label("Passive description");
+        });
 
     let violations =
         harness.unlabeled_interactive_accessibility_nodes(&AccessibilityTreeOptions::default());
@@ -112,7 +116,7 @@ fn label_detection_rejects_unnamed_and_whitespace_named_interactive_controls() {
 
 #[test]
 fn illegal_overlap_detection_reports_a_text_run_colliding_with_a_button() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
         ui.put(rect, egui::Label::new("Overlapping text"));
         ui.put(rect, egui::Button::new("Colliding button"));
@@ -132,7 +136,7 @@ fn illegal_overlap_detection_reports_a_text_run_colliding_with_a_button() {
 
 #[test]
 fn overlap_detection_reports_a_painted_label_colliding_with_a_button() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
         ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
             crate::design::type_scale::BODY.label(ui, "Painted text", ui.visuals().text_color());
@@ -153,7 +157,7 @@ fn overlap_detection_reports_a_painted_label_colliding_with_a_button() {
 
 #[test]
 fn overlap_detection_allows_related_text_and_edge_touching_widgets() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.label("A label owns this text run");
         let left = Rect::from_min_size(
             ui.min_rect().min + egui::vec2(0.0, 40.0),
@@ -173,10 +177,10 @@ fn overlap_detection_allows_related_text_and_edge_touching_widgets() {
 
 #[test]
 fn overlap_detection_automatically_ignores_a_foreground_area() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
         ui.put(rect, egui::Button::new("Underlying button"));
-        egui::Area::new(egui::Id::new("overlap-test-area"))
+        egui::Area::new(egui::Id::unique("overlap-test-area"))
             .order(egui::Order::Foreground)
             .fixed_pos(rect.min)
             .show(ui.ctx(), |ui| {
@@ -192,17 +196,68 @@ fn overlap_detection_automatically_ignores_a_foreground_area() {
 }
 
 #[test]
+fn overlap_detection_automatically_ignores_a_popup_nested_under_its_trigger() {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let trigger = ui.button("Trigger");
+        ui.add_sized(
+            egui::vec2(180.0, 28.0),
+            egui::Button::new("Underlying button"),
+        );
+        egui::Popup::from_response(&trigger)
+            .open(true)
+            .gap(0.0)
+            .show(|ui| ui.add_sized(egui::vec2(180.0, 28.0), egui::Button::new("Popup button")));
+    });
+    harness.run();
+
+    let popup = harness.get_by_label("Popup button").rect();
+    let underlying = harness.get_by_label("Underlying button").rect();
+    assert!(
+        popup.intersects(underlying),
+        "the popup must cover the underlying button for this test to mean anything"
+    );
+    assert!(
+        harness
+            .illegal_accessibility_overlaps(&AccessibilityTreeOptions::default())
+            .is_empty()
+    );
+}
+
+#[test]
+fn overlap_detection_still_reports_collisions_inside_a_popup() {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let trigger = ui.button("Trigger");
+        egui::Popup::from_response(&trigger).open(true).show(|ui| {
+            let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
+            ui.put(rect, egui::Button::new("First popup button"));
+            ui.put(rect, egui::Button::new("Second popup button"));
+        });
+    });
+    harness.run();
+
+    let message = illegal_overlaps_message(
+        &harness.illegal_accessibility_overlaps(&AccessibilityTreeOptions::default()),
+    );
+    assert!(message.contains("First popup button"), "{message}");
+    assert!(message.contains("Second popup button"), "{message}");
+}
+
+#[test]
 fn overlap_detection_ignores_nonvisual_semantic_annotations() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
         ui.put(rect, egui::Label::new("Visible text"));
         let annotation = ui.interact(
             rect,
-            egui::Id::new("nonvisual-semantic-annotation"),
+            egui::Id::unique("nonvisual-semantic-annotation"),
             egui::Sense::hover(),
         );
         annotation.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Label, true, "Validation error annotation")
+            egui::WidgetInfo::labeled(
+                egui::accesskit::Role::Label,
+                true,
+                "Validation error annotation",
+            )
         });
     });
 
@@ -215,7 +270,7 @@ fn overlap_detection_ignores_nonvisual_semantic_annotations() {
 
 #[test]
 fn overlap_detection_respects_scrollbar_clip_bounds() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         egui::ScrollArea::vertical()
             .max_height(48.0)
             .show(ui, |ui| {
@@ -238,7 +293,7 @@ fn overlap_detection_respects_scrollbar_clip_bounds() {
 
 #[test]
 fn overlap_detection_can_be_disabled_for_an_exceptional_test() {
-    let harness = Harness::new_ui(|ui| {
+    let harness = crate::test_support::harness_builder().build_ui(|ui| {
         let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
         ui.put(rect, egui::Label::new("Overlapping text"));
         ui.put(rect, egui::Button::new("Colliding button"));
@@ -303,7 +358,7 @@ fn harness_snapshot_options_keep_pixel_and_accessibility_output_together() {
 #[test]
 fn ui_harness_writes_both_candidates_when_both_fixtures_are_missing() {
     let output_path = test_directory();
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.label("Snapshot me");
     });
 
@@ -330,9 +385,12 @@ fn ui_harness_writes_both_candidates_when_both_fixtures_are_missing() {
 fn ui_harness_reports_missing_interactive_labels_with_snapshot_failures() {
     let output_path = test_directory();
     let mut text = String::new();
-    let mut harness = Harness::new_ui(|ui| {
-        ui.add(egui::TextEdit::singleline(&mut text));
-    });
+    let mut harness = crate::test_support::harness_builder()
+        // These widgets are unnamed on purpose, for this crate's own check to find.
+        .with_accessibility_check(false)
+        .build_ui(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut text));
+        });
 
     let error = harness
         .try_ui_harness(HarnessSnapshotOptions::new("unlabeled").output_path(&output_path))
@@ -362,9 +420,12 @@ fn ui_harness_reports_missing_interactive_labels_with_snapshot_failures() {
 fn ui_harness_keeps_label_validation_when_overlap_checks_are_disabled() {
     let output_path = test_directory();
     let mut text = String::new();
-    let mut harness = Harness::new_ui(|ui| {
-        ui.add(egui::TextEdit::singleline(&mut text));
-    });
+    let mut harness = crate::test_support::harness_builder()
+        // These widgets are unnamed on purpose, for this crate's own check to find.
+        .with_accessibility_check(false)
+        .build_ui(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut text));
+        });
 
     let error = harness
         .try_ui_harness(
@@ -382,7 +443,7 @@ fn ui_harness_keeps_label_validation_when_overlap_checks_are_disabled() {
 #[test]
 fn ui_harness_rejects_illegal_overlaps_even_when_updating_snapshots() {
     let output_path = test_directory();
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         let rect = Rect::from_min_size(ui.min_rect().min, egui::vec2(180.0, 28.0));
         ui.put(rect, egui::Label::new("Overlapping text"));
         ui.put(rect, egui::Button::new("Colliding button"));

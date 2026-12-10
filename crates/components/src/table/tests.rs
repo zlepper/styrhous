@@ -67,7 +67,7 @@ fn test_users() -> Vec<User> {
 fn test_table_basic() {
     let users = test_users();
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-table")
             .column("name", "Name", |col| col.initial_width(150.0))
             .column("title", "Title", |col| col.initial_width(150.0))
@@ -94,7 +94,7 @@ fn test_table_basic() {
 fn test_table_alternating_rows() {
     let users = test_users();
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-alternating")
             .column("name", "Name", |col| col.initial_width(200.0))
             .column("email", "Email", |col| col.initial_width(250.0))
@@ -118,7 +118,7 @@ fn test_table_with_selection() {
     let users = test_users();
     let mut selection: HashSet<u32> = HashSet::new();
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-selection")
             .column("name", "Name", |col| col.initial_width(150.0))
             .column("title", "Title", |col| col.initial_width(150.0))
@@ -152,7 +152,7 @@ fn selectable_table_toggles_rows_and_only_visible_rows_from_its_header() {
     let selected = Rc::new(RefCell::new(HashSet::from([3])));
     let selected_for_ui = selected.clone();
     let visible_users = &users[..2];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("users-selection-interactions")
             .column("name", "Name", |col| col.initial_width(150.0))
             .selectable()
@@ -186,7 +186,7 @@ fn test_table_select_all() {
     // All users selected
     let mut selection: HashSet<u32> = users.iter().map(|u| u.id).collect();
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-select-all")
             .column("name", "Name", |col| col.initial_width(150.0))
             .column("title", "Title", |col| col.initial_width(150.0))
@@ -220,7 +220,7 @@ fn test_table_select_all_indeterminate() {
     selection.insert(1);
     selection.insert(3);
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-indeterminate")
             .column("name", "Name", |col| col.initial_width(150.0))
             .column("title", "Title", |col| col.initial_width(150.0))
@@ -273,7 +273,7 @@ fn test_table_sorting() {
 
     // --- Snapshot 1: No sort state (unsorted) ---
     let users = test_users();
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         let mut sort_state: Option<SortState> = None;
         Table::new("users-sortable")
             .column("name", "Name", |col| col.sortable().initial_width(150.0))
@@ -299,7 +299,7 @@ fn test_table_sorting() {
     let mut sort_state = Some(SortState::new("name", SortDirection::Ascending));
     sort_users(&mut users, &sort_state);
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-sort-name-asc")
             .column("name", "Name", |col| col.sortable().initial_width(150.0))
             .column("title", "Title", |col| col.sortable().initial_width(150.0))
@@ -323,7 +323,7 @@ fn test_table_sorting() {
     let mut sort_state = Some(SortState::new("title", SortDirection::Descending));
     sort_users(&mut users, &sort_state);
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-sort-title-desc")
             .column("name", "Name", |col| col.sortable().initial_width(150.0))
             .column("title", "Title", |col| col.sortable().initial_width(150.0))
@@ -348,7 +348,7 @@ fn test_table_column_toggle_menu() {
     let users = test_users();
     let hidden_columns: HashSet<String> = HashSet::new();
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-column-toggle")
             .column("name", "Name", |col| col.initial_width(150.0))
             .column("title", "Title", |col| col.initial_width(150.0))
@@ -375,7 +375,7 @@ fn test_table_hidden_column() {
     let mut hidden_columns: HashSet<String> = HashSet::new();
     hidden_columns.insert("title".to_string()); // Hide the Title column
 
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("users-hidden-column")
             .column("name", "Name", |col| col.initial_width(150.0))
             .column("title", "Title", |col| col.initial_width(150.0))
@@ -401,7 +401,7 @@ fn configurable_table_preserves_header_and_row_accessibility_targets() {
     let users = test_users();
     let clicked_headers = Rc::new(RefCell::new(Vec::new()));
     let clicked_headers_for_ui = clicked_headers.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("configurable-accessibility")
             .column("name", "Name", |column| {
                 column.sortable().initial_width(150.0)
@@ -437,7 +437,7 @@ fn configurable_table_invokes_each_row_callback_for_its_cell() {
     let users = test_users();
     let callback_cells = Rc::new(RefCell::new(Vec::new()));
     let callback_cells_for_ui = callback_cells.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("configurable-row-callbacks")
             .column("name", "Name", |column| column.initial_width(150.0))
             .column("title", "Title", |column| column.initial_width(150.0))
@@ -484,7 +484,7 @@ fn selectable_configurable_table_only_selects_rows_with_keys() {
     let clicked_headers = Rc::new(RefCell::new(Vec::new()));
     let clicked_headers_for_ui = clicked_headers.clone();
     let visible_users = &users[..3];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("selectable-configurable-keys")
             .column("name", "Name", |column| column.initial_width(150.0))
             .selectable()
@@ -531,7 +531,7 @@ fn selectable_configurable_table_ignores_a_press_that_started_outside_its_checkb
     let users = test_users();
     let selected = Rc::new(RefCell::new(HashSet::new()));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("selectable-configurable-press-origin")
             .column("name", "Name", |column| column.initial_width(150.0))
             .selectable()
@@ -583,7 +583,7 @@ fn selectable_configurable_table_ignores_a_press_that_started_outside_its_checkb
 /// `selected` with the test.
 fn selectable_users_harness(selected: Rc<RefCell<HashSet<u32>>>) -> Harness<'static> {
     let users = test_users();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("users-range")
             .column("name", "Name", |col| col.initial_width(200.0))
             .selectable()
@@ -650,7 +650,7 @@ fn clicking_a_sortable_header_cycles_ascending_descending_and_default() {
     let users = test_users();
     let sort = Rc::new(RefCell::new(None::<SortState>));
     let sort_in_ui = sort.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Table::new("users-cycle")
             .column("name", "Name", |col| col.sortable().initial_width(150.0))
             .show_sortable(ui, &users, &mut sort_in_ui.borrow_mut(), |ui, user, _| {
@@ -675,7 +675,7 @@ fn clicking_a_sortable_header_cycles_ascending_descending_and_default() {
 #[test]
 fn rows_show_hover_selection_and_inspection_as_tile_fills() {
     let users = test_users();
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(520.0, 300.0))
         .build_ui(move |ui| {
             ui.set_max_width(520.0);
@@ -745,7 +745,7 @@ fn rows_show_hover_selection_and_inspection_as_tile_fills() {
 fn bulk_selection_bar_counts_the_selection_and_clears_it() {
     let cleared = Rc::new(RefCell::new(0));
     let cleared_in_ui = cleared.clone();
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(720.0, 60.0))
         .build_ui(move |ui| {
             ui.add_space(8.0);
@@ -776,7 +776,7 @@ fn column_visibility_menu_toggles_columns_and_resets() {
     let hidden = Rc::new(RefCell::new(HashSet::from(["owner".to_owned()])));
     let reset = Rc::new(RefCell::new(false));
     let (hidden_in_ui, reset_in_ui) = (hidden.clone(), reset.clone());
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         crate::MoreButton::new("Columns").show(ui, |menu| {
             let response = column_visibility_menu(
                 menu,
@@ -803,7 +803,7 @@ fn column_visibility_menu_toggles_columns_and_resets() {
 
 #[test]
 fn loading_tables_show_skeleton_rows_under_their_header() {
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(420.0, 140.0))
         .build_ui(|ui| {
             ui.set_max_width(420.0);
@@ -825,7 +825,7 @@ fn resizing_a_column_stops_at_the_minimum_width() {
     let users = test_users();
     let width = Rc::new(RefCell::new(150.0_f32));
     let width_in_ui = width.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let current = *width_in_ui.borrow();
         Table::new("users-resize")
             .column("name", "Name", |col| col.initial_width(current))
@@ -857,7 +857,7 @@ fn resizing_a_column_stops_at_the_minimum_width() {
 
 #[test]
 fn numbers_use_tabular_figures_only_in_tabular_columns() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Table::new("figures")
             .column("proportional", "Proportional", |col| {
                 col.numeric().initial_width(120.0)
@@ -887,7 +887,7 @@ fn configurable_tables_report_a_clicked_sortable_header() {
     let users = test_users();
     let sorted_by = Rc::new(RefCell::new(Vec::new()));
     let sorted_by_ui = sorted_by.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let clicked = Table::new("configurable-sort")
             .column("name", "Name", |column| {
                 column.sortable().initial_width(150.0)
@@ -923,7 +923,7 @@ fn configurable_tables_report_a_clicked_sortable_header() {
 
 #[test]
 fn selectable_loading_rows_keep_the_checkbox_column_and_skip_unlabelled_columns() {
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(420.0, 140.0))
         .build_ui(|ui| {
             ui.set_max_width(420.0);
@@ -955,7 +955,7 @@ fn selectable_loading_rows_keep_the_checkbox_column_and_skip_unlabelled_columns(
 
 #[test]
 fn container_squares_describe_each_container_in_a_key_value_tooltip() {
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(360.0, 160.0))
         .build_ui(|ui| {
             ui.add_space(100.0);
@@ -1010,7 +1010,7 @@ fn a_grouped_table_selects_the_rows_it_shows_and_ranges_within_a_group() {
     let selected = Rc::new(RefCell::new(HashSet::<&str>::new()));
     let expanded = Rc::new(std::cell::Cell::new(false));
     let (set, open) = (selected.clone(), expanded.clone());
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(400.0, 400.0))
         .build_ui(move |ui| {
             let _ = Table::new("groups")
@@ -1093,7 +1093,7 @@ mod grouped_configurable {
         responses: Rc<RefCell<Vec<GroupedTableResponse>>>,
     ) -> Harness<'static> {
         let groups = Rc::new(groups());
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(400.0, height))
             .build_ui(move |ui| {
                 ui.set_max_height(height);
@@ -1223,7 +1223,7 @@ fn usage_cells_show_their_figures_and_a_bar_that_warns_as_it_fills() {
         ("3.9 / 4", Some(0.96)),
         ("15m", None),
     ];
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(420.0, 200.0))
         .build_ui(|ui| {
             ui.set_max_width(420.0);
@@ -1253,7 +1253,7 @@ fn a_shift_click_range_follows_the_anchor_row_when_the_groups_reorder() {
     let selected = Rc::new(RefCell::new(HashSet::<&str>::new()));
     let swapped = Rc::new(std::cell::Cell::new(false));
     let (set, swap) = (selected.clone(), swapped.clone());
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(400.0, 400.0))
         .build_ui(move |ui| {
             let a = crate::TableGroup::new(crate::GroupHeader::new("a", 3), &GROUP_A[..]);
@@ -1303,7 +1303,7 @@ fn cells_share_one_style_that_follows_their_table_and_theme_scope() {
     let scoped_cells = Rc::new(RefCell::new(Seen::new()));
     let users = test_users();
     let (root, scoped) = (Rc::clone(&root_cells), Rc::clone(&scoped_cells));
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         root.borrow_mut().clear();
         scoped.borrow_mut().clear();
         let table = |ui: &mut egui::Ui, id: &str, seen: &Rc<RefCell<Seen>>| {

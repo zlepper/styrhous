@@ -14,7 +14,6 @@ use components::icons::Icon;
 use components::test_support::{UiHarnessSnapshot, setup_egui};
 use components::{BoxLook, paint_box, paint_radio};
 use egui::{Color32, CornerRadius, Painter, Rect, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
-use egui_kittest::Harness;
 
 /// Left edge and width of the type-sample line boxes (`.line`).
 const LINE_LEFT: f32 = 40.0;
@@ -40,8 +39,8 @@ fn line(ui: &Ui, painter: &Painter, top: f32, role: TextRole, color: Color32, te
 /// Text centred in `area` by egui's own layout, the way a flex box with
 /// `align-items: center` and `justify-content: center` centres its line box.
 fn centred_text(ui: &mut Ui, area: Rect, role: TextRole, color: Color32, text: &str) {
-    let text = role.rich_text(ui.ctx(), text).color(color);
-    ui.put(area, egui::Label::new(text).selectable(false));
+    let galley = role.galley(ui.ctx(), text, color, f32::INFINITY);
+    ui.put(area, egui::Label::new(galley).selectable(false));
 }
 
 fn type_samples(ui: &Ui, painter: &Painter, theme: &Theme) {
@@ -375,7 +374,7 @@ fn calibration_scene(ui: &mut Ui) {
 
 #[test]
 fn calibration_board_matches_the_design_apis() {
-    let mut harness = Harness::builder().build_ui(calibration_scene);
+    let mut harness = components::test_support::harness_builder().build_ui(calibration_scene);
     setup_egui(&mut harness);
     harness.run();
     harness.ui_harness("calibration/harbour_calibration");
@@ -386,7 +385,7 @@ fn calibration_board_matches_the_design_apis() {
 /// device scale factor of 2.
 #[test]
 fn calibration_board_at_2x() {
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_pixels_per_point(2.0)
         .build_ui(calibration_scene);
     setup_egui(&mut harness);

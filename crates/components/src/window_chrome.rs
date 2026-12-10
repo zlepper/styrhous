@@ -177,7 +177,7 @@ impl<'a> WindowHeader<'a> {
         title: &'a str,
     ) -> Self {
         Self {
-            id: Id::new(("window-header", id_salt)),
+            id: Id::unique(("window-header", id_salt)),
             icon,
             title,
             meta: None,
@@ -271,7 +271,7 @@ pub struct Toolbar {
 impl Toolbar {
     pub fn new(id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
         Self {
-            id: Id::new(("toolbar", id_salt)),
+            id: Id::unique(("toolbar", id_salt)),
         }
     }
 
@@ -325,7 +325,7 @@ pub struct StatusBar {
 impl StatusBar {
     pub fn new(id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
         Self {
-            id: Id::new(("status-bar", id_salt)),
+            id: Id::unique(("status-bar", id_salt)),
             corner_radius: CornerRadius::ZERO,
         }
     }
@@ -400,7 +400,7 @@ fn icon_text(ui: &mut Ui, item: IconText<'_>) -> Response {
     let (rect, response) = ui.allocate_exact_size(size, item.sense);
     if item.sense.senses_click() {
         response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), item.text)
+            egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), item.text)
         });
     }
     if ui.is_rect_visible(rect) {

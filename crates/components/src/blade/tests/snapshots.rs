@@ -19,7 +19,7 @@ fn popup_option_overlapping_the_input_scrim_receives_a_pointer_click() {
     let selected_for_ui = Rc::clone(&selected);
     let underlying_action_clicked_for_ui = Rc::clone(&underlying_action_clicked);
     let dismissed_for_ui = Rc::clone(&dismissed);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         if ui.button("Underlying workspace action").clicked() {
             *underlying_action_clicked_for_ui.borrow_mut() = true;
         }
@@ -98,7 +98,7 @@ fn snapshots_a_single_blade_and_its_visible_history() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-component-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -140,7 +140,7 @@ fn overlap_detection_ignores_intentionally_stacked_blade_layers() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-overlap-validation");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -184,7 +184,7 @@ fn snapshots_history_order_when_a_blade_returns_to_the_display_stack() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-returned-to-display-stack-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -215,7 +215,7 @@ fn snapshots_history_order_after_crossing_the_display_cap_repeatedly() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-deep-history-cycle-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -261,7 +261,7 @@ fn snapshots_an_interrupted_back_to_forward_transition() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-interrupted-transition-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -307,7 +307,7 @@ fn snapshots_an_interrupted_forward_to_back_transition() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-interrupted-transition-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -362,7 +362,7 @@ fn snapshots_a_reopened_stack_without_stale_layers() {
         .clear_transition();
     let stack = BladeStack::new("blade-reopened-stack-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         if let Some(navigator) = navigator_for_ui.borrow_mut().as_mut() {
             stack.show_with_title(
                 ui.ctx(),
@@ -400,7 +400,7 @@ fn snapshots_restored_history_after_resizing_the_viewport() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-resized-history-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),

@@ -148,7 +148,7 @@ impl<'a> Disclosure<'a> {
     /// A closed disclosure titled `title`, remembered under `id_salt`.
     pub fn new(id_salt: impl std::hash::Hash + std::fmt::Debug, title: &'a str) -> Self {
         Self {
-            id: egui::Id::new(("disclosure", id_salt)),
+            id: egui::Id::unique(("disclosure", id_salt)),
             title,
             meta: None,
             default_open: false,
@@ -309,7 +309,7 @@ fn header_row(
     // Read as its title, the meta count as its description; the words are
     // the header's own, not labels of their own.
     response.widget_info(|| {
-        egui::WidgetInfo::selected(egui::WidgetType::CollapsingHeader, true, open, title)
+        egui::WidgetInfo::selected(egui::accesskit::Role::Button, true, open, title)
     });
     ui.ctx().accesskit_node_builder(response.id, |node| {
         node.set_expanded(open);
@@ -431,12 +431,12 @@ pub(crate) fn centred_label(
 mod tests {
     use super::*;
     use crate::test_support::setup_egui;
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::Queryable;
 
     #[test]
     fn a_disclosure_toggles_from_its_header_and_remembers_it() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             let response = Disclosure::new("labels", "Labels & annotations")
                 .meta("6 labels")
                 .show(ui, |ui| {

@@ -71,17 +71,111 @@ pub(crate) fn extract_custom_cells(
     columns
         .iter()
         .filter_map(|column| {
-            let path = JsonPath::try_from(column.json_path.as_str()).ok()?;
-            let value = path.find(data);
-            let values = value.as_array()?.to_vec();
+            let values = data.query(&rfc9535_path(&column.json_path)).ok()?;
             custom_cell_value(column, &values).map(|cell| (column.id.clone(), cell))
         })
         .collect()
 }
 
+/// Rewrite a printer column's kubectl JSONPath (`.status.ready-replicas`,
+/// `.metadata.annotations.example\.com/team`, `{.spec}`, `$.spec`) as the RFC
+/// 9535 query jsonpath-rust parses: rooted at `$`, with every member name the
+/// RFC's dot shorthand cannot spell (one with `-`, `/`, an escaped `.`, a
+/// leading digit) in bracket notation. Bracket segments pass through as they
+/// are; RFC 9535 also reads kubectl's `[?(@.type=="Ready")]` filters.
+pub(crate) fn rfc9535_path(path: &str) -> String {
+    let path = path.trim();
+    let path = path
+        .strip_prefix('{')
+        .and_then(|path| path.strip_suffix('}'))
+        .unwrap_or(path);
+    let path = path.strip_prefix('$').unwrap_or(path);
+    let mut query = String::from("$");
+    let mut chars = path.chars().peekable();
+    if chars.peek().is_some_and(|c| !matches!(c, '.' | '[')) {
+        push_member(&mut query, &mut chars, false);
+    }
+    while let Some(c) = chars.next() {
+        match c {
+            '.' => {
+                let descendant = chars.next_if_eq(&'.').is_some();
+                push_member(&mut query, &mut chars, descendant);
+            }
+            '[' => push_bracket(&mut query, &mut chars),
+            other => query.push(other),
+        }
+    }
+    query
+}
+
+/// Read one member name (up to the next unescaped `.` or `[`) and append it.
+fn push_member(
+    query: &mut String,
+    chars: &mut std::iter::Peekable<std::str::Chars<'_>>,
+    descendant: bool,
+) {
+    let mut name = String::new();
+    while let Some(c) = chars.next_if(|c| !matches!(c, '.' | '[')) {
+        name.push(if c == '\\' {
+            chars.next().unwrap_or(c)
+        } else {
+            c
+        });
+    }
+    let is_shorthand = name == "*"
+        || name.chars().enumerate().all(|(index, c)| {
+            c == '_'
+                || !c.is_ascii()
+                || c.is_ascii_alphabetic()
+                || (index > 0 && c.is_ascii_digit())
+        });
+    // `..` stays in front of either form; a lone `.` belongs to the shorthand.
+    if descendant {
+        query.push_str("..");
+    }
+    if name.is_empty() {
+        return;
+    }
+    if is_shorthand {
+        if !descendant {
+            query.push('.');
+        }
+        query.push_str(&name);
+    } else {
+        let escaped = name.replace('\\', "\\\\").replace('\'', "\\'");
+        query.push_str(&format!("['{escaped}']"));
+    }
+}
+
+/// Copy a bracket segment through its matching `]`, skipping quoted text.
+fn push_bracket(query: &mut String, chars: &mut std::iter::Peekable<std::str::Chars<'_>>) {
+    query.push('[');
+    let mut depth = 1;
+    let mut quote = None;
+    while let Some(c) = chars.next() {
+        query.push(c);
+        match quote {
+            Some(_) if c == '\\' => query.extend(chars.next()),
+            Some(open) if c == open => quote = None,
+            Some(_) => {}
+            None => match c {
+                '\'' | '"' => quote = Some(c),
+                '[' => depth += 1,
+                ']' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        return;
+                    }
+                }
+                _ => {}
+            },
+        }
+    }
+}
+
 pub(crate) fn custom_cell_value(
     column: &CustomResourceColumn,
-    values: &[k8s_openapi::serde_json::Value],
+    values: &[&k8s_openapi::serde_json::Value],
 ) -> Option<CellValue> {
     let value = values.first()?;
     if values.len() == 1 {
@@ -98,7 +192,11 @@ pub(crate) fn custom_cell_value(
         return json_value_to_text(value).map(CellValue::Text);
     }
 
-    let values = values.iter().filter_map(json_value_to_text).collect();
+    let values = values
+        .iter()
+        .copied()
+        .filter_map(json_value_to_text)
+        .collect();
     Some(CellValue::List(values))
 }
 

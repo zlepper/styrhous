@@ -22,7 +22,7 @@ struct Settings {
 }
 
 fn labelled_controls(settings: Rc<RefCell<Settings>>) -> Harness<'static> {
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(420.0, 220.0))
         .build_ui(move |ui| {
             let mut settings = settings.borrow_mut();
@@ -116,7 +116,7 @@ fn controls_expose_their_role_and_checked_state() {
 fn a_mixed_checkbox_reports_mixed_and_leaves_the_update_to_its_caller() {
     let clicks = Rc::new(Cell::new(0));
     let counter = clicks.clone();
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(240.0, 40.0))
         .build_ui(move |ui| {
             if Checkbox::with_state(CheckState::Mixed, "All namespaces")
@@ -144,7 +144,7 @@ fn a_mixed_checkbox_reports_mixed_and_leaves_the_update_to_its_caller() {
 fn space_toggles_a_focused_switch() {
     let on = Rc::new(Cell::new(false));
     let state = on.clone();
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(320.0, 40.0))
         .build_ui(move |ui| {
             let mut value = state.get();
@@ -166,7 +166,7 @@ fn space_toggles_a_focused_switch() {
 fn disabled_controls_ignore_clicks() {
     let on = Rc::new(Cell::new(false));
     let state = on.clone();
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(320.0, 40.0))
         .build_ui(move |ui| {
             let mut value = state.get();
@@ -186,7 +186,7 @@ fn disabled_controls_ignore_clicks() {
 fn radio_cards_select_on_a_click_anywhere_on_the_card_and_show_their_body() {
     let selected = Rc::new(Cell::new(0));
     let state = selected.clone();
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(520.0, 240.0))
         .build_ui(move |ui| {
             ui.spacing_mut().item_spacing.y = space::S12;

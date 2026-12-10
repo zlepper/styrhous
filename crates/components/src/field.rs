@@ -492,11 +492,10 @@ mod tests {
     use super::*;
     use crate::test_support::{UiHarnessSnapshot, setup_egui};
     use crate::{NumberField, TextArea, TextInput};
-    use egui_kittest::Harness;
 
     #[test]
     fn snapshots_form_fields_with_help_error_and_text_area() {
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(400.0, 420.0))
             .build_ui(|ui| {
                 ui.set_max_width(360.0);
@@ -546,7 +545,7 @@ mod tests {
             let mut text = text.to_owned();
             let height = std::rc::Rc::new(std::cell::Cell::new(0.0));
             let used = height.clone();
-            let mut harness = Harness::builder()
+            let mut harness = crate::test_support::harness_builder()
                 .with_size(egui::vec2(300.0, 400.0))
                 .build_ui(move |ui| {
                     TextArea::new(&mut text)

@@ -11,7 +11,7 @@ use components::{
     Card, Combobox, Table, TableRowBuilder, TextInput, overlay_frame, popover_frame, raised_frame,
 };
 use egui::{Frame, Margin, Rect, Ui, UiBuilder, pos2, vec2};
-use egui_kittest::{Harness, kittest::Queryable};
+use egui_kittest::kittest::Queryable;
 
 const COLUMN_WIDTH: f32 = 176.0;
 const COLUMN_GAP: f32 = 12.0;
@@ -163,7 +163,8 @@ fn gallery(ui: &mut Ui, values: &mut [String; 8]) {
 #[test]
 fn scoped_surfaces_gallery() {
     let mut values: [String; 8] = std::array::from_fn(|_| "value".to_owned());
-    let mut harness = Harness::new_ui(move |ui| gallery(ui, &mut values));
+    let mut harness =
+        components::test_support::harness_builder().build_ui(move |ui| gallery(ui, &mut values));
     components::test_support::setup_egui(&mut harness);
     harness.run();
     harness

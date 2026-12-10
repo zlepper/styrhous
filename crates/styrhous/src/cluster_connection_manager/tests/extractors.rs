@@ -83,6 +83,103 @@ fn deployment_extractor_populates_replica_columns() {
 }
 
 #[test]
+fn custom_printer_columns_accept_kubectl_json_paths() {
+    let object = k8s_openapi::serde_json::json!({
+        "spec": {
+            "replicas": 3,
+            "some-field": "hyphenated",
+            "containers": [{ "image": "nginx:1.27" }],
+        },
+        "status": {
+            "lastSync": "2024-05-01T12:00:00Z",
+            "conditions": [
+                { "type": "Synced", "status": "False" },
+                { "type": "Ready", "status": "True" },
+            ],
+            "items": [],
+        },
+        "metadata": { "annotations": { "example.com/team": "platform" } },
+    });
+    let cases = [
+        (".spec.replicas", "integer", Some(CellValue::Number(3))),
+        (
+            ".status.lastSync",
+            "date",
+            parse_timestamp("2024-05-01T12:00:00Z").map(CellValue::Timestamp),
+        ),
+        (
+            ".spec.containers[0].image",
+            "string",
+            Some(CellValue::Text("nginx:1.27".to_owned())),
+        ),
+        (
+            r#".status.conditions[?(@.type=="Ready")].status"#,
+            "string",
+            Some(CellValue::Text("True".to_owned())),
+        ),
+        (
+            ".spec.some-field",
+            "string",
+            Some(CellValue::Text("hyphenated".to_owned())),
+        ),
+        (
+            r".metadata.annotations.example\.com/team",
+            "string",
+            Some(CellValue::Text("platform".to_owned())),
+        ),
+        (
+            ".metadata.annotations['example.com/team']",
+            "string",
+            Some(CellValue::Text("platform".to_owned())),
+        ),
+        ("$.spec.replicas", "integer", Some(CellValue::Number(3))),
+        ("{.spec.replicas}", "integer", Some(CellValue::Number(3))),
+        (".status.missing", "string", None),
+        (".status.items[*]", "string", None),
+    ];
+    for (json_path, type_, expected) in cases {
+        let column = CustomResourceColumn {
+            id: "crd-0".to_owned(),
+            label: "Column".to_owned(),
+            json_path: json_path.to_owned(),
+            type_: type_.to_owned(),
+            format: None,
+        };
+        let cells = extract_custom_cells(&object, std::slice::from_ref(&column));
+        assert_eq!(cells.get("crd-0"), expected.as_ref(), "{json_path}");
+    }
+}
+
+#[test]
+fn kubectl_json_paths_become_rfc_9535_queries() {
+    for (kubectl, rfc9535) in [
+        (".status.phase", "$.status.phase"),
+        (".spec.ready-replicas", "$.spec['ready-replicas']"),
+        (
+            r".metadata.annotations.example\.com/team",
+            "$.metadata.annotations['example.com/team']",
+        ),
+        (".metadata.labels.1st", "$.metadata.labels['1st']"),
+        ("..image", "$..image"),
+        ("..some-field", "$..['some-field']"),
+        (".items[*].name", "$.items[*].name"),
+        (
+            ".metadata.annotations['a.b/c']",
+            "$.metadata.annotations['a.b/c']",
+        ),
+        (
+            r#".status.conditions[?(@.type=="Ready")].status"#,
+            r#"$.status.conditions[?(@.type=="Ready")].status"#,
+        ),
+        ("$.spec", "$.spec"),
+        ("{.spec}", "$.spec"),
+        ("spec.replicas", "$.spec.replicas"),
+    ] {
+        assert_eq!(rfc9535_path(kubectl), rfc9535, "{kubectl}");
+    }
+}
+
+#[test]
 fn dynamic_resource_extractor_evaluates_custom_printer_columns_locally() {
     let columns = vec![CustomResourceColumn {
         id: "crd-0".to_owned(),

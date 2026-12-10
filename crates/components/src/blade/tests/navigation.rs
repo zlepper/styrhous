@@ -42,7 +42,7 @@ fn visible_history_blades_are_clickable_without_dismissing_the_stack() {
     let stack = BladeStack::new("blade-clickable-history");
     let navigator_for_ui = Rc::clone(&navigator);
     let dismissed_for_ui = Rc::clone(&dismissed);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let response = stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -82,7 +82,7 @@ fn clicking_the_nearest_history_blade_goes_back_one_step() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-clickable-nearest-history");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -112,7 +112,7 @@ fn clicking_overlapping_history_blades_selects_the_topmost_blade() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-overlapping-history-click");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -167,7 +167,7 @@ fn clicking_history_under_the_foreground_blade_keeps_the_foreground_active() {
     let stack = BladeStack::new("blade-foreground-overlap-click");
     let navigator_for_ui = Rc::clone(&navigator);
     let dismissed_for_ui = Rc::clone(&dismissed);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let response = stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -223,7 +223,7 @@ fn shared_header_controls_navigate_and_close_the_active_blade() {
     let stack = BladeStack::new("blade-shared-header-controls");
     let navigator_for_ui = Rc::clone(&navigator);
     let close_finished_for_ui = Rc::clone(&close_finished);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let response = stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -270,7 +270,7 @@ fn extra_mouse_buttons_navigate_blade_history() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-extra-mouse-navigation");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),

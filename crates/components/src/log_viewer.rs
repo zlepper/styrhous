@@ -232,7 +232,7 @@ impl<'a> SourcePill<'a> {
         );
         let label = format!("{} · {}", self.name, self.detail);
         response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), &label)
+            egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), &label)
         });
         let response = if self.unbuilt {
             crate::not_implemented(response)
@@ -345,7 +345,11 @@ impl<'a> VolumeBars<'a> {
         let (rect, response) =
             ui.allocate_exact_size(vec2(self.width(), self.height), Sense::hover());
         response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Other, ui.is_enabled(), "Log volume")
+            egui::WidgetInfo::labeled(
+                egui::accesskit::Role::Unknown,
+                ui.is_enabled(),
+                "Log volume",
+            )
         });
         let pitch = size::VOLUME_BAR + size::VOLUME_BAR_GAP;
         let mut window_dragged = 0.0;
@@ -365,7 +369,7 @@ impl<'a> VolumeBars<'a> {
                 .on_hover_cursor(egui::CursorIcon::Grab);
             drag.widget_info(|| {
                 egui::WidgetInfo::labeled(
-                    egui::WidgetType::Other,
+                    egui::accesskit::Role::Unknown,
                     ui.is_enabled(),
                     "Visible window",
                 )
@@ -479,7 +483,7 @@ impl<'a> VolumeStrip<'a> {
         let caption_pos = pos2(row.left(), row.center().y - caption.rect.height() / 2.0);
         type_scale::text_at(
             ui,
-            ui.id().with(("volume-caption", self.caption)),
+            ui.scope_id().with(("volume-caption", self.caption)),
             caption_pos,
             caption,
             self.caption,
@@ -926,7 +930,7 @@ impl FloatingToolbar {
         layout: Layout,
         add_contents: impl FnOnce(&mut Ui) -> R,
     ) -> R {
-        egui::Area::new(egui::Id::new(("floating-toolbar", id_salt)))
+        egui::Area::new(egui::Id::unique(("floating-toolbar", id_salt)))
             .order(egui::Order::Foreground)
             .anchor(
                 egui::Align2::CENTER_BOTTOM,

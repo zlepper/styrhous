@@ -407,7 +407,7 @@ mod tests {
     use super::*;
     use components::test_support::{UiHarnessSnapshot, setup_egui};
     use egui::accesskit::Role;
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::Queryable;
 
     fn container(requests: PodResourceThresholds) -> PodContainerDetail {
@@ -524,7 +524,7 @@ mod tests {
                 optional: false,
             },
         }];
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
             ui.push_id("first-resource", |ui| {
                 let secret_reveal_scope =
                     ui.make_persistent_id(("environment-variable-secret-scope", "app"));
@@ -619,7 +619,7 @@ mod tests {
                 source: crate::resource_detail::PodEnvironmentVariableSource::Unspecified,
             },
         ];
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
             ui.set_max_width(560.0);
             environment_variables(
                 ui,

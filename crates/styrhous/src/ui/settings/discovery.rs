@@ -267,7 +267,7 @@ impl ManagedClusterDiscoveryBlade {
                             });
                         response.response.widget_info(|| {
                             egui::WidgetInfo::labeled(
-                                egui::WidgetType::ComboBox,
+                                egui::accesskit::Role::ComboBox,
                                 true,
                                 "AWS account",
                             )
@@ -292,7 +292,7 @@ impl ManagedClusterDiscoveryBlade {
                             });
                         response.response.widget_info(|| {
                             egui::WidgetInfo::labeled(
-                                egui::WidgetType::ComboBox,
+                                egui::accesskit::Role::ComboBox,
                                 true,
                                 "AWS profile",
                             )

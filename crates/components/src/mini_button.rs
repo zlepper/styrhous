@@ -3,7 +3,8 @@
 
 use std::sync::Arc;
 
-use egui::{Color32, Galley, Id, Rect, Response, Sense, Ui, Vec2, WidgetInfo, WidgetType};
+use egui::accesskit::Role;
+use egui::{Color32, Galley, Id, Rect, Response, Sense, Ui, Vec2, WidgetInfo};
 
 use crate::PointingHand;
 use crate::control::with_opacity;
@@ -113,10 +114,11 @@ impl MiniButton {
         };
         let label = self.label;
         match self.content {
-            MiniContent::Regex(on) => response
-                .widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, enabled, on, label)),
+            MiniContent::Regex(on) => {
+                response.widget_info(|| WidgetInfo::selected(Role::CheckBox, enabled, on, label))
+            }
             MiniContent::Icon(_) => {
-                response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, enabled, label));
+                response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, label));
             }
         }
         if !ui.is_rect_visible(rect.expand(size::FOCUS_RING_EXTENT)) {

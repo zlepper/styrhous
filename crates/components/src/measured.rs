@@ -65,11 +65,11 @@ mod tests {
 
     #[test]
     fn a_new_width_discards_the_pass_and_a_stable_one_does_not() {
-        let id = Id::new("measured-test");
+        let id = Id::unique("measured-test");
         let measured = Rc::new(RefCell::new(10.0_f32));
         let seen = Rc::new(RefCell::new(Vec::new()));
         let (width, log) = (Rc::clone(&measured), Rc::clone(&seen));
-        let mut harness = egui_kittest::Harness::new_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             let measured = *width.borrow();
             log.borrow_mut().push((
                 remembered_width(ui, id),
@@ -105,11 +105,11 @@ mod tests {
 
     #[test]
     fn measured_height_starts_from_the_estimate_and_then_follows_the_content() {
-        let id = Id::new("measured-height-test");
+        let id = Id::unique("measured-height-test");
         let content = Rc::new(RefCell::new(40.0_f32));
         let seen = Rc::new(RefCell::new(Vec::new()));
         let (height, log) = (Rc::clone(&content), Rc::clone(&seen));
-        let mut harness = egui_kittest::Harness::new_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             let used = *height.borrow();
             with_measured_height(ui, id, 100.0, "test", |_, given| {
                 log.borrow_mut().push(given);

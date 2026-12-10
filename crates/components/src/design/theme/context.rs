@@ -50,7 +50,7 @@ impl ThemeState {
 }
 
 fn state_id() -> Id {
-    Id::new("components::design::theme::state")
+    Id::unique("components::design::theme::state")
 }
 
 fn with_state<R>(ctx: &Context, f: impl FnOnce(&mut ThemeState) -> R) -> R {

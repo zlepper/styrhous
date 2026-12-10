@@ -60,7 +60,7 @@ impl Tabs {
     /// The id is used to persist the selected tab across frames.
     pub fn new(id_source: impl std::hash::Hash + std::fmt::Debug) -> Self {
         Self {
-            id: egui::Id::new(id_source),
+            id: egui::Id::unique(id_source),
             forced_hover: None,
         }
     }
@@ -197,7 +197,7 @@ fn render_tab(
     };
     response.widget_info(|| {
         egui::WidgetInfo::selected(
-            egui::WidgetType::Button,
+            egui::accesskit::Role::Button,
             ui.is_enabled(),
             is_selected,
             &name,
@@ -309,11 +309,10 @@ pub struct TabsResponse {
 mod tests {
     use super::*;
     use crate::test_support::UiHarnessSnapshot;
-    use egui_kittest::Harness;
 
     #[test]
     fn test_tabs_no_icons() {
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             Tabs::new("test_tabs").show(ui, |tabs| {
                 tabs.tab("Tab One", None, |ui| {
                     ui.label("Content for tab one");
@@ -334,7 +333,7 @@ mod tests {
 
     #[test]
     fn test_tabs_with_icons() {
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             let home_icon = Image::new(egui::include_image!("../assets/icons/home.svg"));
             let users_icon = Image::new(egui::include_image!("../assets/icons/users.svg"));
             let folder_icon = Image::new(egui::include_image!("../assets/icons/folder.svg"));
@@ -361,7 +360,7 @@ mod tests {
     fn test_tabs_selection_change() {
         use egui_kittest::kittest::Queryable;
 
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             let response = Tabs::new("test_selection").show(ui, |tabs| {
                 tabs.tab("First", None, |ui| {
                     ui.label("First content");
@@ -392,7 +391,7 @@ mod tests {
         use egui::Key;
         use egui_kittest::kittest::Queryable;
 
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, selected: &mut usize| {
                 *selected = Tabs::new("keyboard")
                     .show(ui, |tabs| {

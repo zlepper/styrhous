@@ -233,7 +233,7 @@ mod tests {
 
     #[test]
     fn the_whole_row_is_one_button_named_by_its_words() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, clicks: &mut usize| {
                 list_group(ui, |group| {
                     let row = group.row(
@@ -273,7 +273,7 @@ mod tests {
 
     #[test]
     fn a_focused_row_activates_with_enter() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, clicks: &mut usize| {
                 list_group(ui, |group| {
                     if group

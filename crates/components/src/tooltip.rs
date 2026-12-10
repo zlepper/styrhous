@@ -305,7 +305,7 @@ pub fn truncated_label(
 
 #[cfg(test)]
 mod tests {
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::Queryable;
 
     use super::*;
@@ -314,7 +314,7 @@ mod tests {
 
     #[test]
     fn a_hovered_control_shows_its_tooltip_above_it() {
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(240.0, 120.0))
             .build_ui(|ui| {
                 ui.add_space(60.0);
@@ -345,7 +345,7 @@ mod tests {
 
     #[test]
     fn rich_tooltips_set_keys_and_shortcuts_in_mono_on_the_text_baseline() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(0.0, 16.0);
             ui.add_space(8.0);
             ui.horizontal_top(|ui| {
@@ -397,7 +397,7 @@ mod tests {
         const MESSAGE: &str = "failed to pull and unpack image \"registry.example/private/api:v2\": \
                                pull access denied, repository does not exist or may require \
                                authorization";
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.add_space(8.0);
             ui.horizontal_top(|ui| {
                 ui.add_space(8.0);
@@ -437,7 +437,7 @@ mod tests {
     /// How many accessibility nodes read `text` after hovering its elided
     /// label in a column `width` points wide.
     fn nodes_after_hovering(width: f32) -> usize {
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             ui.set_max_width(width);
             let color = ui.tokens().text.primary;
             elided_label(ui, type_scale::UI, LONG_NAME, color);

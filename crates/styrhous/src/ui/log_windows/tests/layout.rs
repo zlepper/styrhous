@@ -166,6 +166,7 @@ fn wide_log_rows_are_not_wrapped_and_need_horizontal_scrolling() {
             unit: egui::MouseWheelUnit::Point,
             delta: egui::vec2(-120.0, 0.0),
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
             modifiers: egui::Modifiers::default(),
         },
     ];
@@ -181,7 +182,7 @@ fn wide_log_rows_are_not_wrapped_and_need_horizontal_scrolling() {
         second_scroll_output
             .expect("scroll area was rendered")
             .state
-            .offset
+            .clamped_offset()
             .x
             > 0.0
     );

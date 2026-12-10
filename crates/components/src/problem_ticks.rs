@@ -50,14 +50,14 @@ impl<'a> ProblemTicks<'a> {
         Self {
             ticks,
             thumb: None,
-            id_salt: Id::new("problem-ticks"),
+            id_salt: Id::unique("problem-ticks"),
             draggable: false,
         }
     }
 
     /// A stable ID salt for the track (one per track in a `Ui`).
     pub fn id_salt(mut self, id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id_salt = Id::new(id_salt);
+        self.id_salt = Id::unique(id_salt);
         self
     }
 
@@ -88,11 +88,11 @@ impl<'a> ProblemTicks<'a> {
         } else {
             Sense::click()
         };
-        let response = ui.interact(rect, ui.id().with(self.id_salt), sense);
+        let response = ui.interact(rect, ui.scope_id().with(self.id_salt), sense);
         let count = self.ticks.len();
         let label = crate::search::counted(count, "problem", "problems");
         response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), &label)
+            egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), &label)
         });
         let clicked = response
             .interact_pointer_pos()

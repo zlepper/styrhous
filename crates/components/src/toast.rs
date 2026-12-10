@@ -97,7 +97,7 @@ impl<'a> Toast<'a> {
     /// Identify the toast by `salt` (an operation's sequence number) instead
     /// of its words, so toasts that read the same keep their own state.
     pub fn id_salt(mut self, salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id = Some(Id::new(salt));
+        self.id = Some(Id::unique(salt));
         self
     }
 
@@ -114,7 +114,7 @@ impl<'a> Toast<'a> {
             UiBuilder::new()
                 .id_salt(
                     self.id
-                        .unwrap_or_else(|| Id::new(("toast", self.title, self.detail))),
+                        .unwrap_or_else(|| Id::unique(("toast", self.title, self.detail))),
                 )
                 .max_rect(outer)
                 .layout(Layout::top_down(Align::Min)),
@@ -166,7 +166,7 @@ impl<'a> Toast<'a> {
         if self.dismissible {
             let mini = Rect::from_min_size(pos2(mini_left, content_top), Vec2::splat(MINI_BUTTON));
             response.dismissed = MiniButton::dismiss()
-                .show(ui, mini, ui.id().with("dismiss"))
+                .show(ui, mini, ui.scope_id().with("dismiss"))
                 .clicked();
             content_bottom = content_bottom.max(mini.bottom());
         }

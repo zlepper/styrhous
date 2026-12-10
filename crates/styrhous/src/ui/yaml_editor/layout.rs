@@ -76,7 +76,7 @@ pub(super) fn show_diagnostic_underlines(
         {
             let response = ui.interact(
                 rect.expand2(egui::vec2(0.0, 3.0)),
-                egui::Id::new((
+                egui::Id::unique((
                     "yaml-editor-diagnostic",
                     editor_id,
                     diagnostic_index,
@@ -86,7 +86,7 @@ pub(super) fn show_diagnostic_underlines(
             );
             response.widget_info(|| {
                 egui::WidgetInfo::labeled(
-                    egui::WidgetType::Label,
+                    egui::accesskit::Role::Label,
                     true,
                     format!("Validation error: {}", diagnostic.message),
                 )
@@ -152,6 +152,7 @@ pub(super) fn apply_search_highlights(
                 } else {
                     0.0
                 },
+                wrap_indent: section.wrap_indent,
                 byte_range: egui::text::ByteIndex(start)..egui::text::ByteIndex(end),
                 format,
             });
@@ -201,7 +202,7 @@ pub(super) fn diagnostic_rects(
 }
 
 pub(super) fn yaml_editor_text_edit_id(editor_id: u64) -> egui::Id {
-    egui::Id::new(("yaml-editor-text", editor_id))
+    egui::Id::unique(("yaml-editor-text", editor_id))
 }
 
 /// How long the pointer rests on a diagnostic before its tooltip shows.

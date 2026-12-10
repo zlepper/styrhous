@@ -121,6 +121,7 @@ fn context_settings_tenth_context_can_be_scrolled_into_view_and_edited() {
         unit: egui::MouseWheelUnit::Point,
         delta: egui::vec2(0.0, -1200.0),
         phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Wheel,
         modifiers: Default::default(),
     });
     harness.run();
@@ -195,6 +196,7 @@ fn context_editor_scrolls_only_its_form_when_needed() {
             unit: egui::MouseWheelUnit::Point,
             delta: egui::vec2(0.0, -1200.0),
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
             modifiers: Default::default(),
         });
         harness.run();
@@ -498,6 +500,7 @@ fn context_settings_list_scrolls_at_a_shorter_window_height() {
         unit: egui::MouseWheelUnit::Point,
         delta: egui::vec2(0.0, -1600.0),
         phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Wheel,
         modifiers: Default::default(),
     });
     harness.run();

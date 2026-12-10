@@ -134,8 +134,8 @@ Use a real `Worker` only when testing the Kind integration path.
   In tests that assert which role something paints with, install
   `test_support::distinct_role_theme()` so roles that share a palette entry are told apart.
 - Set text with `design::type_scale` roles (`BODY`, `UI`, `META`, `CAPTION`, `TITLE`, `MONO`, …):
-  `role.text(ctx, …, color)` for widget text, `role.rich_text(ctx, …)` for single centred lines,
-  `role.galley(…)`/`role.label(…)` for CSS line boxes, and `role.label_on_baseline(…)` for rows
+  `role.text(ctx, …, color)` for widget text, `role.galley(…)`/`role.label(…)` for CSS line
+  boxes (also as the text of an egui widget that centres a single line), and `role.label_on_baseline(…)` for rows
   that mix roles on one baseline. Display sizes are `const` roles (`DIALOG_TITLE`, `CARD_TITLE`).
   Fonts are Figtree, Bricolage Grotesque (one optical-size instance per display size), IBM Plex
   Mono and IBM Plex Sans Condensed (`design::fonts`); never synthesise bold.

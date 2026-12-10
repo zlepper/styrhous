@@ -20,7 +20,9 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
 fn harness<'a>(size: egui::Vec2, scene: impl FnMut(&mut Ui) + 'a) -> Harness<'a> {
-    let mut harness = Harness::builder().with_size(size).build_ui(scene);
+    let mut harness = components::test_support::harness_builder()
+        .with_size(size)
+        .build_ui(scene);
     setup_egui(&mut harness);
     harness.set_size(size);
     harness

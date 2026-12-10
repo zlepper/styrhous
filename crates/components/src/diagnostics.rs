@@ -90,7 +90,7 @@ impl<'p, 'a> ProblemsPanel<'p, 'a> {
         problems: &'p [Problem<'a>],
     ) -> Self {
         Self {
-            id: egui::Id::new(("problems", id_salt)),
+            id: egui::Id::unique(("problems", id_salt)),
             problems,
             active: None,
             stale: false,
@@ -223,7 +223,7 @@ impl<'p, 'a> ProblemsPanel<'p, 'a> {
             .with_pointing_hand();
         let name = format!("Problems {}", self.problems.len());
         toggle.widget_info(|| {
-            egui::WidgetInfo::selected(egui::WidgetType::CollapsingHeader, true, open, &name)
+            egui::WidgetInfo::selected(egui::accesskit::Role::Button, true, open, &name)
         });
         if ui.is_rect_visible(header) {
             ui.painter()
@@ -332,7 +332,7 @@ fn problem_row_contents(
         let galley = LINE.galley(row.ctx(), line, theme.text.muted, f32::INFINITY);
         type_scale::text_at(
             row,
-            row.id().with(("line", index)),
+            row.scope_id().with(("line", index)),
             column.min,
             galley,
             line,
@@ -371,7 +371,7 @@ mod tests {
     }
 
     fn harness(stale: bool) -> Harness<'static, (Option<usize>, bool)> {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             move |ui, (clicked, open): &mut (Option<usize>, bool)| {
                 let problems = problems();
                 let response = ProblemsPanel::new("test", &problems)
@@ -411,7 +411,7 @@ mod tests {
 
     #[test]
     fn every_row_exposes_its_own_line_label() {
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             let problems = [4, 7, 19].map(|line| Problem {
                 severity: Severity::Error,
                 line: Some(line),

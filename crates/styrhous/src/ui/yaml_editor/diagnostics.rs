@@ -142,7 +142,7 @@ pub(super) fn cursor_position(
 }
 
 fn problems_open_id(editor: &YamlEditorWindowState) -> egui::Id {
-    egui::Id::new(("yaml-editor-problems-open", editor.id))
+    egui::Id::unique(("yaml-editor-problems-open", editor.id))
 }
 
 /// Whether the Problems panel is open (it starts open).
@@ -186,7 +186,7 @@ pub(super) fn show_diagnostics(
     let mut open = ctx
         .data(|data| data.get_temp::<bool>(open_id))
         .unwrap_or(true);
-    let active_id = egui::Id::new(("yaml-editor-active-problem", editor.id));
+    let active_id = egui::Id::unique(("yaml-editor-active-problem", editor.id));
     let active = ctx
         .data(|data| data.get_temp::<usize>(active_id))
         .unwrap_or(0)
@@ -232,7 +232,7 @@ pub(super) fn diagnostics_to_display(editor: &YamlEditorWindowState) -> (&[YamlD
 /// Where a pending request to focus the editor is kept: the pass it was
 /// made in and the range to select.
 fn pending_focus_id(editor_id: u64) -> egui::Id {
-    egui::Id::new(("yaml-editor-pending-focus", editor_id))
+    egui::Id::unique(("yaml-editor-pending-focus", editor_id))
 }
 
 /// Focus the editor if a diagnostic asked for it in an earlier pass.
@@ -309,7 +309,7 @@ pub(super) fn show_discard_confirmation(ctx: &egui::Context, editor: &mut YamlEd
     }
     match confirm_discarding(
         ctx,
-        egui::Id::new(("discard-yaml-changes", editor.id)),
+        egui::Id::unique(("discard-yaml-changes", editor.id)),
         "Discard changes?",
         Prose::new().plain("Your unsaved edits will be lost."),
         "Discard changes",
@@ -400,7 +400,7 @@ pub(super) fn show_reload_confirmation(
     }
     match confirm_discarding(
         ctx,
-        egui::Id::new(("reload-yaml-changes", editor.id)),
+        egui::Id::unique(("reload-yaml-changes", editor.id)),
         "Discard your edits?",
         Prose::new()
             .plain("Your changes to ")

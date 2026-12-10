@@ -127,6 +127,7 @@ impl YamlEditorProfile {
                 unit: egui::MouseWheelUnit::Point,
                 delta: egui::vec2(0.0, self.next_scroll_delta_y),
                 phase: egui::TouchPhase::Move,
+                source: egui::MouseWheelSource::Wheel,
                 modifiers: egui::Modifiers::NONE,
             },
         ];

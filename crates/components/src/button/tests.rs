@@ -9,7 +9,7 @@ use egui_kittest::{Harness, kittest::NodeT};
 
 fn harness(add: impl FnMut(&mut Ui) + 'static) -> Harness<'static> {
     let mut add = add;
-    let mut harness = Harness::builder().build_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = size::BUTTON_GAP;
             add(ui);
@@ -325,7 +325,7 @@ fn hovered_and_pressed_buttons_by_real_interaction() {
         ButtonVariant::Ghost,
         ButtonVariant::DangerQuiet,
     ] {
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| {
                 Button::new("Rest").variant(variant).show(ui);
                 Button::new("Hovered").variant(variant).show(ui);
@@ -352,7 +352,7 @@ fn hovered_and_pressed_buttons_by_real_interaction() {
         harness.step();
         harness.ui_harness(format!("buttons/interaction/{variant:?}_pressed").to_lowercase());
     }
-    let mut harness = Harness::builder().build_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         Button::link("Manage license").show(ui);
     });
     setup_egui(&mut harness);

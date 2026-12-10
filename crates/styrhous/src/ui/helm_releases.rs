@@ -111,7 +111,7 @@ fn helm_time(recorded: &str, with_year_and_time: bool, zone: clock::Zone) -> Str
         .ok()
         .and_then(|time| {
             let time = zone.local(time);
-            time::format_description::parse(format)
+            time::format_description::parse_borrowed::<2>(format)
                 .ok()
                 .and_then(|format| time.format(&format).ok())
         })

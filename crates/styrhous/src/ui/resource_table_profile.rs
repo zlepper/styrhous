@@ -275,7 +275,7 @@ impl ResourceTableProfile {
                 .iter()
                 .map(|clipped| match &clipped.primitive {
                     egui::epaint::Primitive::Mesh(mesh) => mesh.vertices.len(),
-                    egui::epaint::Primitive::Callback(_) => 0,
+                    egui::epaint::Primitive::Callback(_) | egui::epaint::Primitive::Clear(_) => 0,
                 })
                 .sum()
         } else {
@@ -299,6 +299,7 @@ impl ResourceTableProfile {
                 unit: egui::MouseWheelUnit::Point,
                 delta: egui::vec2(0.0, self.next_scroll_delta_y),
                 phase: egui::TouchPhase::Move,
+                source: egui::MouseWheelSource::Wheel,
                 modifiers: egui::Modifiers::NONE,
             },
         ];

@@ -87,7 +87,7 @@ fn body_text(ui: &mut Ui, text: &str) {
 /// Draw one blade of the stack in a layer of its own, as the live stack does: the
 /// blades overlap by design, and the demo blade behind them is another layer.
 fn stack_layer(ui: &Ui, clip: Rect, index: usize, add: impl FnOnce(&mut Ui)) {
-    egui::Area::new(egui::Id::new(("c10-stack", index)))
+    egui::Area::new(egui::Id::unique(("c10-stack", index)))
         .order(egui::Order::Foreground)
         .fixed_pos(clip.min)
         .interactable(false)

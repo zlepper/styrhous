@@ -290,7 +290,8 @@ impl<'a> UsageChart<'a> {
             .accessibility_label
             .clone()
             .unwrap_or_else(|| format!("{} over the last 10 minutes", self.label));
-        response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Image, true, &name));
+        response
+            .widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::Image, true, &name));
         let color = match (self.stale, self.resource) {
             (true, _) => theme.status.neutral,
             (false, UsageResource::Cpu) => theme.components.chart_cpu,
@@ -411,7 +412,7 @@ fn row_text(ui: &Ui, role: TextRole, text: &str, row: Rect, align: Align, max_wi
         Align::Max => row.right() - width,
         _ => row.left(),
     };
-    let id = ui.id().with(("usage-chart", text));
+    let id = ui.scope_id().with(("usage-chart", text));
     let response = type_scale::text_at(ui, id, pos2(x, row.top()), galley, text, color);
     if elided {
         response.tooltip(text);
@@ -548,7 +549,7 @@ mod tests {
         );
         assert_eq!(mesh.vertices.len(), 4 * (points.len() - 1));
         assert_eq!(mesh.indices.len(), 6 * (points.len() - 1));
-        for (segment, vertices) in points.windows(2).zip(mesh.vertices.chunks_exact(4)) {
+        for (segment, vertices) in points.windows(2).zip(mesh.vertices.as_chunks::<4>().0) {
             assert_eq!(vertices[0].pos, segment[0]);
             assert_eq!(vertices[1].pos, segment[1]);
             assert_eq!(vertices[2].pos, pos2(segment[1].x, baseline));
@@ -559,7 +560,7 @@ mod tests {
     #[test]
     fn hovering_the_plot_shows_the_nearest_sample() {
         use egui_kittest::kittest::Queryable;
-        let mut harness = egui_kittest::Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.set_width(300.0);
             let samples = [[0.0, 20.0], [0.5, 45.0], [1.0, 30.0]];
             let format = |value: f32| format!("{value}m");

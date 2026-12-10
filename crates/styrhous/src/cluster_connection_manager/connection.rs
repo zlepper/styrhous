@@ -140,11 +140,15 @@ async fn load_context_config(context_name: &str) -> Result<kube::Config> {
         context: Some(context_name.to_owned()),
         ..Default::default()
     };
-    run_blocking("creating the Kubernetes config", move || {
+    let mut config = run_blocking("creating the Kubernetes config", move || {
         // Nothing in it awaits I/O; it is async only by signature.
         tokio::runtime::Handle::current().block_on(kube::Config::from_kubeconfig(&options))
     })
-    .await
+    .await?;
+    // kube retries 429, 503 and 504 replies for up to 15 attempts by default. Discovery and the
+    // watchers retry on their own schedule and report what is unavailable meanwhile.
+    config.default_retry = false;
+    Ok(config)
 }
 
 impl Debug for ClusterConnection {

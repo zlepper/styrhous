@@ -43,7 +43,7 @@ fn test_combobox_flow() {
     let people = test_people();
     let selected = Rc::new(RefCell::new(HashSet::new()));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let mut selected = selected_for_ui.borrow_mut();
         Combobox::from_label("Assigned to")
             .placeholder("Search...")
@@ -107,7 +107,7 @@ fn fuzzy_filter_orders_strongest_matches_first() {
     let resources = ["my-api", "a-p-i", "api-server", "api"];
     let selected = Rc::new(RefCell::new(None));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Resources")
             .placeholder("Search resources...")
             .width(250.0)
@@ -147,7 +147,7 @@ fn fuzzy_filter_orders_strongest_matches_first() {
 #[test]
 fn fuzzy_filter_preserves_source_order_for_equally_scored_matches() {
     let resources = ["z-api", "a-api"];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Resources")
             .placeholder("Search resources...")
             .width(250.0)
@@ -180,7 +180,7 @@ fn modifier_click_toggles_without_closing() {
     let selected_for_ui = selected.clone();
     let select_all_activated = Rc::new(RefCell::new(false));
     let select_all_for_ui = select_all_activated.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let mut selected = selected_for_ui.borrow_mut();
         let response = Combobox::from_label("People")
             .placeholder("Search...")
@@ -247,7 +247,7 @@ fn modifier_click_toggles_without_closing() {
 #[test]
 fn select_all_is_hidden_while_searching() {
     let people = test_people();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("People")
             .placeholder("Search...")
             .width(250.0)
@@ -279,7 +279,7 @@ fn keyboard_navigation_moves_focus_and_selects_the_focused_item() {
     let people = test_people();
     let selected = Rc::new(RefCell::new(HashSet::new()));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let mut selected = selected_for_ui.borrow_mut();
         Combobox::from_label("People")
             .placeholder("Search...")
@@ -323,7 +323,7 @@ fn long_namespace_names_are_truncated_without_hiding_selection_affordances() {
         "default",
     ];
     let selected_namespace = namespaces[0];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Namespaces")
             .selected_text(selected_namespace)
             .selected_status(Some(true))
@@ -346,7 +346,7 @@ fn long_namespace_names_are_truncated_without_hiding_selection_affordances() {
         "namespace-with-a-very-long-name-that-must-not-overlap-the-status-or-checkmark",
         "default",
     ];
-    let mut open_harness = Harness::new_ui(move |ui| {
+    let mut open_harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Namespaces")
             .selected_text(selected_namespace)
             .selected_status(Some(true))
@@ -373,7 +373,7 @@ fn keyboard_navigation_does_not_scroll_a_three_item_result_list() {
     let namespaces = ["system", "staging", "sandbox", "default"];
     let selected = Rc::new(RefCell::new(None));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Namespaces")
             .placeholder("Search namespaces...")
             .width(250.0)
@@ -428,7 +428,7 @@ fn keyboard_navigation_scrolls_a_focused_item_into_view() {
         .collect::<Vec<_>>();
     let selected = Rc::new(RefCell::new(None));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Namespaces")
             .placeholder("Search namespaces...")
             .width(250.0)
@@ -469,7 +469,7 @@ fn keyboard_navigation_scrolls_a_focused_item_into_view() {
 #[test]
 fn dropdown_expands_after_backspacing_to_more_search_results() {
     let namespaces = ["system", "staging", "sandbox", "services"];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Namespaces")
             .placeholder("Search namespaces...")
             .width(250.0)
@@ -505,7 +505,7 @@ fn dropdown_with_two_hundred_items_is_capped_to_a_scrollable_height() {
     let namespaces = (0..200)
         .map(|index| format!("namespace-{index:03}"))
         .collect::<Vec<_>>();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         Combobox::from_label("Namespaces")
             .placeholder("Search namespaces...")
             .width(250.0)
@@ -548,7 +548,7 @@ impl RankedComboboxHarness {
         let select_all_activated = Rc::new(RefCell::new(false));
         let selected_for_ui = selected.clone();
         let select_all_for_ui = select_all_activated.clone();
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             let mut combobox = Combobox::from_label("Resources").width(250.0);
             if with_select_all {
                 combobox = combobox.select_all("Select all", CheckState::Off);
@@ -884,7 +884,7 @@ fn arrowing_past_either_end_then_refiltering_keeps_the_end_row() {
 #[test]
 fn dropdown_shows_every_item_when_placed_in_a_ui_without_item_spacing() {
     let namespaces = ["system", "staging", "sandbox", "services", "default"];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         // Table rows lay out their cells without vertical item spacing, but the popup keeps the
         // default spacing between its items.
         ui.spacing_mut().item_spacing.y = 0.0;
@@ -919,7 +919,7 @@ fn dropdown_shows_every_item_when_placed_in_a_ui_without_item_spacing() {
 /// A multi-select namespace combobox; the selection is shared with the test.
 fn multi_select_harness(selected: Rc<RefCell<HashSet<&'static str>>>) -> Harness<'static> {
     const NAMESPACES: [&str; 4] = ["default", "kube-system", "monitoring", "payments"];
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let mut selected = selected.borrow_mut();
         let all = CheckState::from_counts(selected.len(), NAMESPACES.len());
         let response = Combobox::from_label("Namespaces")
@@ -1025,7 +1025,7 @@ fn searching_shows_the_match_count_and_an_empty_state() {
 fn a_plain_select_has_no_search_row_and_checks_the_selection() {
     let selected = Rc::new(RefCell::new("Baseline"));
     let selected_for_ui = selected.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         let mut selected = selected_for_ui.borrow_mut();
         Combobox::new("profile")
             .accessibility_label("Debug profile")

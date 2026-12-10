@@ -9,9 +9,10 @@
 use crate::tooltip::TooltipExt;
 use std::sync::Arc;
 
+use egui::accesskit::Role;
 use egui::emath::GuiRounding as _;
 use egui::text::LayoutJob;
-use egui::{Color32, Painter, Rect, Response, Sense, Ui, Vec2, WidgetInfo, WidgetType, pos2, vec2};
+use egui::{Color32, Painter, Rect, Response, Sense, Ui, Vec2, WidgetInfo, pos2, vec2};
 
 use crate::design::theme::{Theme, ThemeExt, Tone};
 use crate::design::type_scale::{self, TextRole};
@@ -66,7 +67,7 @@ pub(crate) fn lamp_rect(left: f32, center_y: f32) -> Rect {
 pub fn status_dot(ui: &mut Ui, tone: Tone, label: &str) -> Response {
     let (rect, response) = ui.allocate_exact_size(Vec2::splat(size::STATUS_DOT), Sense::hover());
     paint_status_dot(ui.painter(), &ui.tokens(), rect, tone);
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Image, ui.is_enabled(), label));
+    response.widget_info(|| WidgetInfo::labeled(Role::Image, ui.is_enabled(), label));
     response.tooltip(label)
 }
 
@@ -180,7 +181,7 @@ pub fn container_square(ui: &mut Ui, tone: Tone, label: &str) -> Response {
         ui.allocate_exact_size(Vec2::splat(size::CONTAINER_SQUARE), Sense::hover());
     ui.painter()
         .rect_filled(rect, radius::CONTAINER_SQUARE, ui.tokens().tone(tone).fill);
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Image, true, label));
+    response.widget_info(|| WidgetInfo::labeled(Role::Image, true, label));
     response
 }
 
@@ -189,7 +190,7 @@ mod tests {
     use super::*;
     use crate::test_support::install_distinct_role_theme;
     use egui::epaint::{RectShape, Shape};
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::Queryable;
 
     fn rect_fills(shapes: &[egui::epaint::ClippedShape]) -> Vec<(Rect, Color32)> {
@@ -220,7 +221,7 @@ mod tests {
 
     #[test]
     fn lit_lamps_glow_and_neutral_lamps_do_not() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.horizontal(|ui| {
                 status_dot(ui, Tone::Success, "Available");
                 status_dot(ui, Tone::Neutral, "Offline");
@@ -244,7 +245,7 @@ mod tests {
 
     #[test]
     fn status_labels_put_the_lamp_before_the_words_in_a_line_box() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             StatusLabel::new("Running", Tone::Success).show(ui);
         });
         crate::test_support::setup_egui(&mut harness);
@@ -269,7 +270,7 @@ mod tests {
     /// How many accessibility nodes read `text` after hovering the status
     /// label reading it, in a 120 point wide column.
     fn nodes_after_hovering(text: &'static str) -> usize {
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             ui.set_max_width(120.0);
             StatusLabel::new(text, Tone::Danger).show(ui);
         });
@@ -296,7 +297,7 @@ mod tests {
 
     #[test]
     fn status_labels_in_an_egui_row_share_the_baseline_of_egui_labels() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new("api-pod").font(type_scale::BODY.font_id(ui.ctx())));
                 StatusLabel::new("Running", Tone::Success)
@@ -329,7 +330,7 @@ mod tests {
 
     #[test]
     fn a_lamp_on_its_own_is_read_as_its_words() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             status_dot(ui, Tone::Success, "Online");
         });
         crate::test_support::setup_egui(&mut harness);

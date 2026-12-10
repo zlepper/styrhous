@@ -156,6 +156,7 @@ mod tests {
                 unit: egui::MouseWheelUnit::Point,
                 delta: egui::vec2(0.0, -120.0),
                 phase: egui::TouchPhase::Move,
+                source: egui::MouseWheelSource::Wheel,
                 modifiers: egui::Modifiers::default(),
             },
         ];
@@ -177,7 +178,7 @@ mod tests {
         scrolled_output
             .expect("scroll area was rendered")
             .state
-            .offset
+            .clamped_offset()
             .y
     }
 

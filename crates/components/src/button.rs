@@ -13,9 +13,8 @@
 //! footers buttons are right-aligned 8 points apart, secondary before
 //! primary.
 
-use egui::{
-    Color32, CornerRadius, Response, Sense, Ui, Widget, WidgetInfo, WidgetType, pos2, vec2,
-};
+use egui::accesskit::Role;
+use egui::{Color32, CornerRadius, Response, Sense, Ui, Widget, WidgetInfo, pos2, vec2};
 
 use crate::control::{self, Content, Leading, Look, Trailing};
 use crate::design::theme::{Theme, ThemeExt};
@@ -433,11 +432,7 @@ impl Button {
         let (rect, response) = ui.allocate_exact_size(content.control_size(height, align), sense);
         let enabled = ui.is_enabled();
         response.widget_info(|| {
-            WidgetInfo::labeled(
-                WidgetType::Button,
-                enabled && !self.not_implemented,
-                self.name(),
-            )
+            WidgetInfo::labeled(Role::Button, enabled && !self.not_implemented, self.name())
         });
         if self.loading {
             ui.ctx()

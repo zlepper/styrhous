@@ -68,7 +68,7 @@ impl NumberField<'_> {
 impl<'a> NumberField<'a> {
     /// A stable ID for the editor's state.
     pub fn id_salt(mut self, id_salt: impl Hash + std::fmt::Debug) -> Self {
-        self.id = Some(Id::new(id_salt));
+        self.id = Some(Id::unique(id_salt));
         self
     }
 
@@ -242,7 +242,7 @@ mod tests {
         range: std::ops::RangeInclusive<i64>,
         steps: Rc<std::cell::Cell<usize>>,
     ) -> Harness<'static> {
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(200.0, 48.0))
             .build_ui(move |ui| {
                 let response = NumberField::new(&mut text.borrow_mut())

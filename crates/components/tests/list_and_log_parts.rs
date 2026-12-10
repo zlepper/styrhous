@@ -24,7 +24,9 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 
 fn harness<'a>(size: egui::Vec2, scene: impl FnMut(&mut Ui) + 'a) -> Harness<'a> {
-    let mut harness = Harness::builder().with_size(size).build_ui(scene);
+    let mut harness = components::test_support::harness_builder()
+        .with_size(size)
+        .build_ui(scene);
     setup_egui(&mut harness);
     harness.set_size(size);
     harness.run();
@@ -783,6 +785,7 @@ fn inspector_body_lights_the_last_section_at_the_end_of_the_scroll() {
             delta: vec2(0.0, -400.0),
             modifiers: Modifiers::NONE,
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
         });
         harness.run();
     }
@@ -956,6 +959,7 @@ fn a_rail_with_more_sections_than_room_scrolls() {
             delta: vec2(0.0, -300.0),
             modifiers: Modifiers::NONE,
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
         });
         harness.run();
     }

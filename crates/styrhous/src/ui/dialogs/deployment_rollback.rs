@@ -194,7 +194,7 @@ pub(crate) fn show_deployment_rollback_dialog(
         |revision| format!("Roll back to revision {revision}"),
     );
     let action = ConfirmationDialog {
-        id: egui::Id::new("deployment-rollback-dialog"),
+        id: egui::Id::unique("deployment-rollback-dialog"),
         icon: components::icons::Icon::ArrowUturnLeft,
         title: &title,
         message: (&message).into(),

@@ -12,7 +12,7 @@ pub(super) fn show(ctx: &egui::Context, ui_state: &mut UiState) {
     };
     ctx.request_repaint_after(next_expiration.saturating_duration_since(now));
 
-    let dismissed = show_toast_stack(ctx, Id::new("operation-outcome-toasts"), |ui| {
+    let dismissed = show_toast_stack(ctx, Id::unique("operation-outcome-toasts"), |ui| {
         let mut dismissed = Vec::new();
         for toast in &toasts {
             let tone = match toast.outcome {

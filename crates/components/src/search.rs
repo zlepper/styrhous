@@ -231,7 +231,7 @@ impl<'a> SearchField<'a> {
             query,
             regex: None,
             regex_on_demand: false,
-            id_salt: Id::new("search-field"),
+            id_salt: Id::unique("search-field"),
             placeholder: "Search…".to_owned(),
             accessibility_label: "Search".to_owned(),
             status: SearchStatus::Idle,
@@ -274,7 +274,7 @@ impl<'a> SearchField<'a> {
 
     /// A stable ID salt for the field's state.
     pub fn id_salt(mut self, id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id_salt = Id::new(id_salt);
+        self.id_salt = Id::unique(id_salt);
         self
     }
 
@@ -618,7 +618,7 @@ mod tests {
     }
 
     fn search_harness(events: Rc<RefCell<Events>>) -> Harness<'static> {
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(360.0, 48.0))
             .build_ui(move |ui| {
                 let mut events = events.borrow_mut();
@@ -763,7 +763,7 @@ mod tests {
         let regex = Rc::new(std::cell::Cell::new(false));
         let regex_ui = regex.clone();
         let mut query = String::new();
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             let mut on = regex_ui.get();
             SearchField::pill(&mut query)
                 .width(300.0)
@@ -842,7 +842,7 @@ mod tests {
     fn the_pill_has_a_clear_button_that_keeps_the_focus() {
         let query = Rc::new(RefCell::new("pod".to_owned()));
         let shared = Rc::clone(&query);
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(360.0, 48.0))
             .build_ui(move |ui| {
                 SearchField::pill(&mut shared.borrow_mut())
@@ -864,7 +864,7 @@ mod tests {
 
     #[test]
     fn snapshots_the_search_field_states() {
-        let mut harness = Harness::builder()
+        let mut harness = crate::test_support::harness_builder()
             .with_size(egui::vec2(360.0, 260.0))
             .build_ui(|ui| {
                 ui.spacing_mut().item_spacing.y = space::S12;

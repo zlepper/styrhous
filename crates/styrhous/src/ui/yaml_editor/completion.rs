@@ -13,7 +13,7 @@ pub(super) fn show_completion_documentation(
         completion,
         egui::vec2(size::COMPLETION_DOC_WIDTH_EDITOR, 0.0),
     );
-    egui::Area::new(egui::Id::new((
+    egui::Area::new(egui::Id::unique((
         "yaml-editor-suggestion-documentation",
         suggestion.label.as_str(),
     )))

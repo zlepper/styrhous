@@ -122,16 +122,26 @@ fn collect_accessibility_nodes(
 ) {
     let root_index =
         collect_accessibility_node(root, pixels_per_point, viewport, None, None, nodes);
-    for (layer, child) in root.children().enumerate() {
+    for child in root.children() {
         collect_accessibility_branch(
             &child,
             pixels_per_point,
             viewport,
             Some(root_index),
-            Some(layer),
+            None,
             nodes,
         );
     }
+}
+
+/// Whether `node` is drawn above its surroundings: a popup, tooltip or blade.
+/// egui nests a popup under the widget that opened it rather than beside the
+/// other layers, so its role is what tells it apart.
+fn starts_layer(node: &Node<'_>) -> bool {
+    matches!(
+        node.accesskit_node().role(),
+        Role::Dialog | Role::Menu | Role::Tooltip
+    )
 }
 
 fn collect_accessibility_branch(
@@ -142,6 +152,12 @@ fn collect_accessibility_branch(
     layer: Option<usize>,
     nodes: &mut Vec<AccessibilityNodeInfo>,
 ) {
+    // A layer is identified by the index of the node that starts it: each child
+    // of the root, and each node drawn above its surroundings.
+    let layer = match layer {
+        Some(layer) if !starts_layer(node) => Some(layer),
+        _ => Some(nodes.len()),
+    };
     let index =
         collect_accessibility_node(node, pixels_per_point, visible_rect, parent, layer, nodes);
     let child_visible_rect = clip_rect_for_scrollbars(node, pixels_per_point, visible_rect);

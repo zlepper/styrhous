@@ -59,7 +59,7 @@ fn apply_reference_theme(harness: &mut Harness<'_>) {
 }
 
 fn show_people_table(ui: &mut egui::Ui, people: &[Person]) {
-    Table::new(ui.id().with("people-table"))
+    Table::new(ui.scope_id().with("people-table"))
         .column("name", "Name", |column| column.initial_width(150.0))
         .column("role", "Role", |column| column.initial_width(100.0))
         .show(ui, people, |ui, person, column_index| {
@@ -74,7 +74,7 @@ fn show_people_table(ui: &mut egui::Ui, people: &[Person]) {
 
 #[test]
 fn showcase_buttons() {
-    let mut harness = Harness::new_ui(show_buttons_showcase);
+    let mut harness = components::test_support::harness_builder().build_ui(show_buttons_showcase);
 
     apply_reference_theme(&mut harness);
     harness.run();
@@ -205,7 +205,7 @@ fn show_buttons_showcase(ui: &mut Ui) {
 
 #[test]
 fn showcase_comboboxes() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = components::test_support::harness_builder().build_ui(|ui| {
         showcase_title(ui, "Comboboxes");
 
         Combobox::from_label("Empty selection")
@@ -268,7 +268,7 @@ fn showcase_comboboxes() {
 
 #[test]
 fn showcase_tables() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = components::test_support::harness_builder().build_ui(|ui| {
         showcase_title(ui, "Tables");
         ui.columns(2, |columns| {
             columns[0].label(egui::RichText::new("Standard").strong());
@@ -346,7 +346,7 @@ fn showcase_tables() {
 
 #[test]
 fn showcase_tabs() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = components::test_support::harness_builder().build_ui(|ui| {
         showcase_title(ui, "Tabs");
         ui.label(egui::RichText::new("Text tabs").strong());
         Tabs::new("showcase-text-tabs").show(ui, |tabs| {

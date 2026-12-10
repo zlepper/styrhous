@@ -298,7 +298,7 @@ fn c14_window_chrome_board() {
 #[test]
 fn bars_keep_their_sides_apart() {
     use egui_kittest::kittest::Queryable;
-    let mut harness = egui_kittest::Harness::new_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         |ui, bar: &mut Rect| {
             ui.allocate_ui_with_layout(vec2(400.0, 200.0), Layout::top_down(Align::Min), |ui| {
                 ui.spacing_mut().item_spacing = Vec2::ZERO;
@@ -335,7 +335,7 @@ fn bars_keep_their_sides_apart() {
 #[test]
 fn bars_relayout_when_the_trailing_side_changes() {
     use egui_kittest::kittest::Queryable;
-    let mut harness = egui_kittest::Harness::new_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         |ui, (bar, trailing): &mut (Rect, Option<&'static str>)| {
             ui.allocate_ui_with_layout(vec2(600.0, 200.0), Layout::top_down(Align::Min), |ui| {
                 ui.spacing_mut().item_spacing = Vec2::ZERO;

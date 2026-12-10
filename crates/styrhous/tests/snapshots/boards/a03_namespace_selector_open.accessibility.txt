@@ -1,7 +1,7 @@
 viewport: width=1536.0 height=1024.0 points, pixels_per_point=1.0
 Window rect=<none>
   GenericContainer rect=<none>
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         Navigation name="Workspace" rect=(x=12.0 y=12.0 width=268.0 height=1000.0 center_x=146.0 center_y=512.0)
           GenericContainer rect=<none>
@@ -9,7 +9,7 @@ Window rect=<none>
               TextRun value="kind-kind" rect=(x=88.0 y=39.0 width=69.3 height=20.0 center_x=122.7 center_y=49.0)
             GenericContainer rect=<none>
               TextInput name="Filter kinds" value="" rect=(x=26.0 y=98.0 width=240.0 height=34.0 center_x=146.0 center_y=115.0)
-                TextRun value="" rect=(x=62.0 y=107.0 width=0.0 height=20.0 center_x=62.0 center_y=117.0)
+                TextRun value="" rect=(x=62.0 y=104.0 width=0.0 height=20.0 center_x=62.0 center_y=114.0)
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Label value="PINNED" rect=(x=34.0 y=146.0 width=43.9 height=14.0 center_x=55.9 center_y=153.0)
@@ -71,14 +71,25 @@ Window rect=<none>
               TextRun value="Notifications" rect=(x=58.0 y=971.0 width=79.4 height=20.0 center_x=97.7 center_y=981.0)
             Button name="Settings" state=[toggled=False] rect=(x=174.9 y=964.0 width=91.1 height=34.0 center_x=220.4 center_y=981.0)
               TextRun value="Settings" rect=(x=206.9 y=971.0 width=51.1 height=20.0 center_x=232.4 center_y=981.0)
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         GenericContainer rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               TextInput name="Search resources" value="" rect=(x=304.0 y=20.0 width=260.0 height=38.0 center_x=434.0 center_y=39.0)
-                TextRun value="" rect=(x=340.0 y=31.0 width=0.0 height=20.0 center_x=340.0 center_y=41.0)
+                TextRun value="" rect=(x=340.0 y=28.0 width=0.0 height=20.0 center_x=340.0 center_y=38.0)
           ComboBox name="Namespace scope" value="kube-system, monitoring +1" rect=(x=612.0 y=20.0 width=240.0 height=38.0 center_x=732.0 center_y=39.0)
+            Menu name="Namespace scope options" rect=(x=612.0 y=62.0 width=300.0 height=152.0 center_x=762.0 center_y=138.0)
+              GenericContainer rect=<none>
+                GenericContainer rect=<none>
+                  GenericContainer rect=<none>
+                    TextInput name="Search Namespace" value="mo" state=[focused] rect=(x=648.0 y=70.0 width=213.1 height=20.0 center_x=754.5 center_y=80.0)
+                      TextRun value="mo" rect=(x=648.0 y=69.0 width=18.6 height=20.0 center_x=657.3 center_y=79.0)
+                  GenericContainer rect=<none>
+                    GenericContainer rect=<none>
+                      CheckBox name="monitoring" state=[toggled=True] rect=(x=616.0 y=102.0 width=292.0 height=32.0 center_x=762.0 center_y=118.0)
+                      CheckBox name="mongodb-operator" state=[toggled=False] rect=(x=616.0 y=134.0 width=292.0 height=32.0 center_x=762.0 center_y=150.0)
+                      CheckBox name="Customer: Moonbase (moonbase-prod)" state=[toggled=False] rect=(x=616.0 y=166.0 width=292.0 height=44.0 center_x=762.0 center_y=188.0)
           Button name="Group: namespace" state=[toggled=True] rect=(x=860.0 y=23.0 width=134.5 height=32.0 center_x=927.2 center_y=39.0)
           Button name="Problems only 2" state=[toggled=False] rect=(x=1002.5 y=23.0 width=131.1 height=32.0 center_x=1068.0 center_y=39.0)
         GenericContainer rect=<none>
@@ -136,7 +147,7 @@ Window rect=<none>
                   CheckBox name="Select row 1" state=[toggled=False] rect=(x=316.0 y=158.0 width=16.0 height=16.0 center_x=324.0 center_y=166.0)
                 Unknown name="Name, row 1" rect=(x=344.0 y=148.0 width=232.0 height=36.0 center_x=460.0 center_y=166.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for coredns-66bc5c9577-ffw2s" rect=(x=356.0 y=158.0 width=165.8 height=16.0 center_x=438.9 center_y=166.0)
+                  Button name="Open details for coredns-66bc5c9577-ffw2s" rect=(x=356.0 y=156.0 width=165.8 height=20.0 center_x=438.9 center_y=166.0)
                 Unknown name="Namespace, row 1" rect=(x=576.0 y=148.0 width=132.0 height=36.0 center_x=642.0 center_y=166.0)
                 GenericContainer rect=<none>
                   Label value="kube-system" rect=(x=588.0 y=156.0 width=75.7 height=20.0 center_x=625.8 center_y=166.0)
@@ -167,7 +178,7 @@ Window rect=<none>
                     TextRun value="22Mi" rect=(x=1199.4 y=156.0 width=28.6 height=20.0 center_x=1213.7 center_y=166.0)
                 Unknown name="Node, row 1" rect=(x=1240.0 y=148.0 width=156.0 height=36.0 center_x=1318.0 center_y=166.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=158.0 width=108.1 height=16.0 center_x=1306.0 center_y=166.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=156.0 width=108.1 height=20.0 center_x=1306.0 center_y=166.0)
                 Unknown name="Age, row 1" rect=(x=1396.0 y=148.0 width=64.0 height=36.0 center_x=1428.0 center_y=166.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=156.0 width=30.5 height=20.0 center_x=1432.8 center_y=166.0)
@@ -179,7 +190,7 @@ Window rect=<none>
                   CheckBox name="Select row 2" state=[toggled=False] rect=(x=316.0 y=198.0 width=16.0 height=16.0 center_x=324.0 center_y=206.0)
                 Unknown name="Name, row 2" rect=(x=344.0 y=188.0 width=232.0 height=36.0 center_x=460.0 center_y=206.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for etcd-kind-control-plane" rect=(x=356.0 y=198.0 width=142.5 height=16.0 center_x=427.2 center_y=206.0)
+                  Button name="Open details for etcd-kind-control-plane" rect=(x=356.0 y=196.0 width=142.5 height=20.0 center_x=427.2 center_y=206.0)
                 Unknown name="Namespace, row 2" rect=(x=576.0 y=188.0 width=132.0 height=36.0 center_x=642.0 center_y=206.0)
                 GenericContainer rect=<none>
                   Label value="kube-system" rect=(x=588.0 y=196.0 width=75.7 height=20.0 center_x=625.8 center_y=206.0)
@@ -210,7 +221,7 @@ Window rect=<none>
                     TextRun value="58Mi" rect=(x=1198.5 y=196.0 width=29.5 height=20.0 center_x=1213.3 center_y=206.0)
                 Unknown name="Node, row 2" rect=(x=1240.0 y=188.0 width=156.0 height=36.0 center_x=1318.0 center_y=206.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=198.0 width=108.1 height=16.0 center_x=1306.0 center_y=206.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=196.0 width=108.1 height=20.0 center_x=1306.0 center_y=206.0)
                 Unknown name="Age, row 2" rect=(x=1396.0 y=188.0 width=64.0 height=36.0 center_x=1428.0 center_y=206.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=196.0 width=30.5 height=20.0 center_x=1432.8 center_y=206.0)
@@ -222,7 +233,7 @@ Window rect=<none>
                   CheckBox name="Select row 3" state=[toggled=False] rect=(x=316.0 y=238.0 width=16.0 height=16.0 center_x=324.0 center_y=246.0)
                 Unknown name="Name, row 3" rect=(x=344.0 y=228.0 width=232.0 height=36.0 center_x=460.0 center_y=246.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for job-nightly-report-28xk2" rect=(x=356.0 y=238.0 width=149.2 height=16.0 center_x=430.6 center_y=246.0)
+                  Button name="Open details for job-nightly-report-28xk2" rect=(x=356.0 y=236.0 width=149.2 height=20.0 center_x=430.6 center_y=246.0)
                 Unknown name="Namespace, row 3" rect=(x=576.0 y=228.0 width=132.0 height=36.0 center_x=642.0 center_y=246.0)
                 GenericContainer rect=<none>
                   Label value="kube-system" rect=(x=588.0 y=236.0 width=75.7 height=20.0 center_x=625.8 center_y=246.0)
@@ -253,7 +264,7 @@ Window rect=<none>
                     TextRun value="—" rect=(x=1213.7 y=236.0 width=14.3 height=20.0 center_x=1220.8 center_y=246.0)
                 Unknown name="Node, row 3" rect=(x=1240.0 y=228.0 width=156.0 height=36.0 center_x=1318.0 center_y=246.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-worker" rect=(x=1252.0 y=238.0 width=69.2 height=16.0 center_x=1286.6 center_y=246.0)
+                  Button name="Open details for Node kind-worker" rect=(x=1252.0 y=236.0 width=69.2 height=20.0 center_x=1286.6 center_y=246.0)
                 Unknown name="Age, row 3" rect=(x=1396.0 y=228.0 width=64.0 height=36.0 center_x=1428.0 center_y=246.0)
                 GenericContainer rect=<none>
                   Label value="14m" rect=(x=1423.5 y=236.0 width=24.5 height=20.0 center_x=1435.8 center_y=246.0)
@@ -265,7 +276,7 @@ Window rect=<none>
                   CheckBox name="Select row 4" state=[toggled=False] rect=(x=316.0 y=278.0 width=16.0 height=16.0 center_x=324.0 center_y=286.0)
                 Unknown name="Name, row 4" rect=(x=344.0 y=268.0 width=232.0 height=36.0 center_x=460.0 center_y=286.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-controller-manager-kind-control-plane" rect=(x=356.0 y=278.0 width=206.7 height=16.0 center_x=459.4 center_y=286.0)
+                  Button name="Open details for kube-controller-manager-kind-control-plane" rect=(x=356.0 y=276.0 width=206.7 height=20.0 center_x=459.4 center_y=286.0)
                 Unknown name="Namespace, row 4" rect=(x=576.0 y=268.0 width=132.0 height=36.0 center_x=642.0 center_y=286.0)
                 GenericContainer rect=<none>
                   Label value="kube-system" rect=(x=588.0 y=276.0 width=75.7 height=20.0 center_x=625.8 center_y=286.0)
@@ -296,7 +307,7 @@ Window rect=<none>
                     TextRun value="54Mi" rect=(x=1198.4 y=276.0 width=29.6 height=20.0 center_x=1213.2 center_y=286.0)
                 Unknown name="Node, row 4" rect=(x=1240.0 y=268.0 width=156.0 height=36.0 center_x=1318.0 center_y=286.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=278.0 width=108.1 height=16.0 center_x=1306.0 center_y=286.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=276.0 width=108.1 height=20.0 center_x=1306.0 center_y=286.0)
                 Unknown name="Age, row 4" rect=(x=1396.0 y=268.0 width=64.0 height=36.0 center_x=1428.0 center_y=286.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=276.0 width=30.5 height=20.0 center_x=1432.8 center_y=286.0)
@@ -311,7 +322,7 @@ Window rect=<none>
                   CheckBox name="Select row 5" state=[toggled=False] rect=(x=316.0 y=352.0 width=16.0 height=16.0 center_x=324.0 center_y=360.0)
                 Unknown name="Name, row 5" rect=(x=344.0 y=342.0 width=232.0 height=36.0 center_x=460.0 center_y=360.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for coredns-66bc5c9577-z9gt9" rect=(x=356.0 y=352.0 width=165.8 height=16.0 center_x=438.9 center_y=360.0)
+                  Button name="Open details for coredns-66bc5c9577-z9gt9" rect=(x=356.0 y=350.0 width=165.8 height=20.0 center_x=438.9 center_y=360.0)
                 Unknown name="Namespace, row 5" rect=(x=576.0 y=342.0 width=132.0 height=36.0 center_x=642.0 center_y=360.0)
                 GenericContainer rect=<none>
                   Label value="monitoring" rect=(x=588.0 y=350.0 width=63.6 height=20.0 center_x=619.8 center_y=360.0)
@@ -342,7 +353,7 @@ Window rect=<none>
                     TextRun value="20Mi" rect=(x=1198.4 y=350.0 width=29.6 height=20.0 center_x=1213.2 center_y=360.0)
                 Unknown name="Node, row 5" rect=(x=1240.0 y=342.0 width=156.0 height=36.0 center_x=1318.0 center_y=360.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=352.0 width=108.1 height=16.0 center_x=1306.0 center_y=360.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=350.0 width=108.1 height=20.0 center_x=1306.0 center_y=360.0)
                 Unknown name="Age, row 5" rect=(x=1396.0 y=342.0 width=64.0 height=36.0 center_x=1428.0 center_y=360.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=350.0 width=30.5 height=20.0 center_x=1432.8 center_y=360.0)
@@ -354,7 +365,7 @@ Window rect=<none>
                   CheckBox name="Select row 6" state=[toggled=False] rect=(x=316.0 y=392.0 width=16.0 height=16.0 center_x=324.0 center_y=400.0)
                 Unknown name="Name, row 6" rect=(x=344.0 y=382.0 width=232.0 height=36.0 center_x=460.0 center_y=400.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kindnet-9qrlh" rect=(x=356.0 y=392.0 width=80.2 height=16.0 center_x=396.1 center_y=400.0)
+                  Button name="Open details for kindnet-9qrlh" rect=(x=356.0 y=390.0 width=80.2 height=20.0 center_x=396.1 center_y=400.0)
                 Unknown name="Namespace, row 6" rect=(x=576.0 y=382.0 width=132.0 height=36.0 center_x=642.0 center_y=400.0)
                 GenericContainer rect=<none>
                   Label value="monitoring" rect=(x=588.0 y=390.0 width=63.6 height=20.0 center_x=619.8 center_y=400.0)
@@ -385,7 +396,7 @@ Window rect=<none>
                     TextRun value="11Mi" rect=(x=1203.2 y=390.0 width=24.8 height=20.0 center_x=1215.6 center_y=400.0)
                 Unknown name="Node, row 6" rect=(x=1240.0 y=382.0 width=156.0 height=36.0 center_x=1318.0 center_y=400.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=392.0 width=108.1 height=16.0 center_x=1306.0 center_y=400.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=390.0 width=108.1 height=20.0 center_x=1306.0 center_y=400.0)
                 Unknown name="Age, row 6" rect=(x=1396.0 y=382.0 width=64.0 height=36.0 center_x=1428.0 center_y=400.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=390.0 width=30.5 height=20.0 center_x=1432.8 center_y=400.0)
@@ -397,7 +408,7 @@ Window rect=<none>
                   CheckBox name="Select row 7" state=[toggled=False] rect=(x=316.0 y=432.0 width=16.0 height=16.0 center_x=324.0 center_y=440.0)
                 Unknown name="Name, row 7" rect=(x=344.0 y=422.0 width=232.0 height=36.0 center_x=460.0 center_y=440.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-proxy-v86gd" rect=(x=356.0 y=432.0 width=111.2 height=16.0 center_x=411.6 center_y=440.0)
+                  Button name="Open details for kube-proxy-v86gd" rect=(x=356.0 y=430.0 width=111.2 height=20.0 center_x=411.6 center_y=440.0)
                 Unknown name="Namespace, row 7" rect=(x=576.0 y=422.0 width=132.0 height=36.0 center_x=642.0 center_y=440.0)
                 GenericContainer rect=<none>
                   Label value="monitoring" rect=(x=588.0 y=430.0 width=63.6 height=20.0 center_x=619.8 center_y=440.0)
@@ -428,7 +439,7 @@ Window rect=<none>
                     TextRun value="18Mi" rect=(x=1200.6 y=430.0 width=27.4 height=20.0 center_x=1214.3 center_y=440.0)
                 Unknown name="Node, row 7" rect=(x=1240.0 y=422.0 width=156.0 height=36.0 center_x=1318.0 center_y=440.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=432.0 width=108.1 height=16.0 center_x=1306.0 center_y=440.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=430.0 width=108.1 height=20.0 center_x=1306.0 center_y=440.0)
                 Unknown name="Age, row 7" rect=(x=1396.0 y=422.0 width=64.0 height=36.0 center_x=1428.0 center_y=440.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=430.0 width=30.5 height=20.0 center_x=1432.8 center_y=440.0)
@@ -440,7 +451,7 @@ Window rect=<none>
                   CheckBox name="Select row 8" state=[toggled=False] rect=(x=316.0 y=472.0 width=16.0 height=16.0 center_x=324.0 center_y=480.0)
                 Unknown name="Name, row 8" rect=(x=344.0 y=462.0 width=232.0 height=36.0 center_x=460.0 center_y=480.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for metrics-server-6d94bc8694-lk2qv" rect=(x=356.0 y=472.0 width=205.8 height=16.0 center_x=458.9 center_y=480.0)
+                  Button name="Open details for metrics-server-6d94bc8694-lk2qv" rect=(x=356.0 y=470.0 width=205.8 height=20.0 center_x=458.9 center_y=480.0)
                 Unknown name="Namespace, row 8" rect=(x=576.0 y=462.0 width=132.0 height=36.0 center_x=642.0 center_y=480.0)
                 GenericContainer rect=<none>
                   Label value="monitoring" rect=(x=588.0 y=470.0 width=63.6 height=20.0 center_x=619.8 center_y=480.0)
@@ -471,7 +482,7 @@ Window rect=<none>
                     TextRun value="19Mi" rect=(x=1201.2 y=470.0 width=26.8 height=20.0 center_x=1214.6 center_y=480.0)
                 Unknown name="Node, row 8" rect=(x=1240.0 y=462.0 width=156.0 height=36.0 center_x=1318.0 center_y=480.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-worker" rect=(x=1252.0 y=472.0 width=69.2 height=16.0 center_x=1286.6 center_y=480.0)
+                  Button name="Open details for Node kind-worker" rect=(x=1252.0 y=470.0 width=69.2 height=20.0 center_x=1286.6 center_y=480.0)
                 Unknown name="Age, row 8" rect=(x=1396.0 y=462.0 width=64.0 height=36.0 center_x=1428.0 center_y=480.0)
                 GenericContainer rect=<none>
                   Label value="41d" rect=(x=1426.9 y=470.0 width=21.1 height=20.0 center_x=1437.5 center_y=480.0)
@@ -488,7 +499,7 @@ Window rect=<none>
                   CheckBox name="Select row 9" state=[toggled=False] rect=(x=316.0 y=546.0 width=16.0 height=16.0 center_x=324.0 center_y=554.0)
                 Unknown name="Name, row 9" rect=(x=344.0 y=536.0 width=232.0 height=36.0 center_x=460.0 center_y=554.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for api-7b948f-pod" rect=(x=356.0 y=546.0 width=94.9 height=16.0 center_x=403.5 center_y=554.0)
+                  Button name="Open details for api-7b948f-pod" rect=(x=356.0 y=544.0 width=94.9 height=20.0 center_x=403.5 center_y=554.0)
                 Unknown name="Namespace, row 9" rect=(x=576.0 y=536.0 width=132.0 height=36.0 center_x=642.0 center_y=554.0)
                 GenericContainer rect=<none>
                   Label value="payments" rect=(x=588.0 y=544.0 width=57.4 height=20.0 center_x=616.7 center_y=554.0)
@@ -520,7 +531,7 @@ Window rect=<none>
                     TextRun value="96Mi" rect=(x=1199.3 y=544.0 width=28.7 height=20.0 center_x=1213.6 center_y=554.0)
                 Unknown name="Node, row 9" rect=(x=1240.0 y=536.0 width=156.0 height=36.0 center_x=1318.0 center_y=554.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-worker" rect=(x=1252.0 y=546.0 width=69.2 height=16.0 center_x=1286.6 center_y=554.0)
+                  Button name="Open details for Node kind-worker" rect=(x=1252.0 y=544.0 width=69.2 height=20.0 center_x=1286.6 center_y=554.0)
                 Unknown name="Age, row 9" rect=(x=1396.0 y=536.0 width=64.0 height=36.0 center_x=1428.0 center_y=554.0)
                 GenericContainer rect=<none>
                   Label value="3h" rect=(x=1433.7 y=544.0 width=14.3 height=20.0 center_x=1440.8 center_y=554.0)
@@ -532,7 +543,7 @@ Window rect=<none>
                   CheckBox name="Select row 10" state=[toggled=False] rect=(x=316.0 y=586.0 width=16.0 height=16.0 center_x=324.0 center_y=594.0)
                 Unknown name="Name, row 10" rect=(x=344.0 y=576.0 width=232.0 height=36.0 center_x=460.0 center_y=594.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-apiserver-kind-control-plane" rect=(x=356.0 y=586.0 width=204.3 height=16.0 center_x=458.2 center_y=594.0)
+                  Button name="Open details for kube-apiserver-kind-control-plane" rect=(x=356.0 y=584.0 width=204.3 height=20.0 center_x=458.2 center_y=594.0)
                 Unknown name="Namespace, row 10" rect=(x=576.0 y=576.0 width=132.0 height=36.0 center_x=642.0 center_y=594.0)
                 GenericContainer rect=<none>
                   Label value="payments" rect=(x=588.0 y=584.0 width=57.4 height=20.0 center_x=616.7 center_y=594.0)
@@ -563,7 +574,7 @@ Window rect=<none>
                     TextRun value="312Mi" rect=(x=1194.3 y=584.0 width=33.7 height=20.0 center_x=1211.1 center_y=594.0)
                 Unknown name="Node, row 10" rect=(x=1240.0 y=576.0 width=156.0 height=36.0 center_x=1318.0 center_y=594.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=586.0 width=108.1 height=16.0 center_x=1306.0 center_y=594.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=584.0 width=108.1 height=20.0 center_x=1306.0 center_y=594.0)
                 Unknown name="Age, row 10" rect=(x=1396.0 y=576.0 width=64.0 height=36.0 center_x=1428.0 center_y=594.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=584.0 width=30.5 height=20.0 center_x=1432.8 center_y=594.0)
@@ -575,7 +586,7 @@ Window rect=<none>
                   CheckBox name="Select row 11" state=[toggled=False] rect=(x=316.0 y=626.0 width=16.0 height=16.0 center_x=324.0 center_y=634.0)
                 Unknown name="Name, row 11" rect=(x=344.0 y=616.0 width=232.0 height=36.0 center_x=460.0 center_y=634.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-scheduler-kind-control-plane" rect=(x=356.0 y=626.0 width=207.4 height=16.0 center_x=459.7 center_y=634.0)
+                  Button name="Open details for kube-scheduler-kind-control-plane" rect=(x=356.0 y=624.0 width=207.4 height=20.0 center_x=459.7 center_y=634.0)
                 Unknown name="Namespace, row 11" rect=(x=576.0 y=616.0 width=132.0 height=36.0 center_x=642.0 center_y=634.0)
                 GenericContainer rect=<none>
                   Label value="payments" rect=(x=588.0 y=624.0 width=57.4 height=20.0 center_x=616.7 center_y=634.0)
@@ -606,7 +617,7 @@ Window rect=<none>
                     TextRun value="22Mi" rect=(x=1199.4 y=624.0 width=28.6 height=20.0 center_x=1213.7 center_y=634.0)
                 Unknown name="Node, row 11" rect=(x=1240.0 y=616.0 width=156.0 height=36.0 center_x=1318.0 center_y=634.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=626.0 width=108.1 height=16.0 center_x=1306.0 center_y=634.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=624.0 width=108.1 height=20.0 center_x=1306.0 center_y=634.0)
                 Unknown name="Age, row 11" rect=(x=1396.0 y=616.0 width=64.0 height=36.0 center_x=1428.0 center_y=634.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=624.0 width=30.5 height=20.0 center_x=1432.8 center_y=634.0)
@@ -618,7 +629,7 @@ Window rect=<none>
                   CheckBox name="Select row 12" state=[toggled=False] rect=(x=316.0 y=666.0 width=16.0 height=16.0 center_x=324.0 center_y=674.0)
                 Unknown name="Name, row 12" rect=(x=344.0 y=656.0 width=232.0 height=36.0 center_x=460.0 center_y=674.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for local-path-provisioner-7b8c8ddbd-8xnmp" rect=(x=356.0 y=666.0 width=205.7 height=16.0 center_x=458.9 center_y=674.0)
+                  Button name="Open details for local-path-provisioner-7b8c8ddbd-8xnmp" rect=(x=356.0 y=664.0 width=205.7 height=20.0 center_x=458.9 center_y=674.0)
                 Unknown name="Namespace, row 12" rect=(x=576.0 y=656.0 width=132.0 height=36.0 center_x=642.0 center_y=674.0)
                 GenericContainer rect=<none>
                   Label value="payments" rect=(x=588.0 y=664.0 width=57.4 height=20.0 center_x=616.7 center_y=674.0)
@@ -649,7 +660,7 @@ Window rect=<none>
                     TextRun value="9Mi" rect=(x=1206.6 y=664.0 width=21.4 height=20.0 center_x=1217.3 center_y=674.0)
                 Unknown name="Node, row 12" rect=(x=1240.0 y=656.0 width=156.0 height=36.0 center_x=1318.0 center_y=674.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=666.0 width=108.1 height=16.0 center_x=1306.0 center_y=674.0)
+                  Button name="Open details for Node kind-control-plane" rect=(x=1252.0 y=664.0 width=108.1 height=20.0 center_x=1306.0 center_y=674.0)
                 Unknown name="Age, row 12" rect=(x=1396.0 y=656.0 width=64.0 height=36.0 center_x=1428.0 center_y=674.0)
                 GenericContainer rect=<none>
                   Label value="220d" rect=(x=1417.5 y=664.0 width=30.5 height=20.0 center_x=1432.8 center_y=674.0)
@@ -658,15 +669,3 @@ Window rect=<none>
                 GenericContainer rect=<none>
                   Button name="More actions for local-path-provisioner-7b8c8ddbd-8xnmp" rect=(x=1470.0 y=660.0 width=28.0 height=28.0 center_x=1484.0 center_y=674.0)
         Button name="2 problems" rect=(x=1514.0 y=92.0 width=6.0 height=920.0 center_x=1517.0 center_y=552.0)
-  Unknown name="Namespace scope options" rect=(x=612.0 y=62.0 width=300.0 height=152.0 center_x=762.0 center_y=138.0)
-    GenericContainer rect=<none>
-      GenericContainer rect=<none>
-        GenericContainer rect=<none>
-          GenericContainer rect=<none>
-            TextInput name="Search Namespace" value="mo" state=[focused] rect=(x=648.0 y=70.0 width=213.1 height=20.0 center_x=754.5 center_y=80.0)
-              TextRun value="mo" rect=(x=648.0 y=72.0 width=18.6 height=20.0 center_x=657.3 center_y=82.0)
-          GenericContainer rect=<none>
-            GenericContainer rect=<none>
-              CheckBox name="monitoring" state=[toggled=True] rect=(x=616.0 y=102.0 width=292.0 height=32.0 center_x=762.0 center_y=118.0)
-              CheckBox name="mongodb-operator" state=[toggled=False] rect=(x=616.0 y=134.0 width=292.0 height=32.0 center_x=762.0 center_y=150.0)
-              CheckBox name="Customer: Moonbase (moonbase-prod)" state=[toggled=False] rect=(x=616.0 y=166.0 width=292.0 height=44.0 center_x=762.0 center_y=188.0)

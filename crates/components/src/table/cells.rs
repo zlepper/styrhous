@@ -112,7 +112,7 @@ impl TableRowBuilder<'_> {
             );
             response.widget_info(|| {
                 egui::WidgetInfo::labeled(
-                    egui::WidgetType::ProgressIndicator,
+                    egui::accesskit::Role::ProgressIndicator,
                     true,
                     format!("{:.0}% in use", fraction * 100.0),
                 )
@@ -208,18 +208,15 @@ impl TableRowBuilder<'_> {
         accessibility_label: impl Into<WidgetText>,
     ) -> egui::Response {
         let accessibility_label = accessibility_label.into();
+        // A frameless button has no margin, so the text gets the whole width.
+        let galley = role.galley_elided(ui.ctx(), text, color, ui.available_width(), 1);
         let response = ui
-            .add(
-                Button::new(role.rich_text(ui.ctx(), text).color(color))
-                    .small()
-                    .frame(false)
-                    .truncate(),
-            )
+            .add(Button::new(galley).small().frame(false))
             .with_pointing_hand();
         let is_enabled = ui.is_enabled();
         response.widget_info(|| {
             egui::WidgetInfo::labeled(
-                egui::WidgetType::Button,
+                egui::accesskit::Role::Button,
                 is_enabled,
                 accessibility_label.text(),
             )

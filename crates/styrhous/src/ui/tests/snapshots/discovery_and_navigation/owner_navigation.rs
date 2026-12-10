@@ -138,7 +138,7 @@ fn owner_reference_with_a_very_long_name_does_not_widen_the_inspector_blade() {
     let full_label = format!("Deployment {long_name}");
     assert_eq!(harness.query_all_by_label(&full_label).count(), 0);
     harness.event(egui::Event::PointerMoved(link_position));
-    harness.run_steps(3);
+    harness.run();
     assert!(
         harness.query_all_by_label(&full_label).count() > 0,
         "hovering the truncated link shows the full owner name in a tooltip"
@@ -261,7 +261,7 @@ fn unresolvable_owner_explains_why_its_details_are_unavailable_on_hover() {
     harness.run();
     let position = harness.get_by_label("Gadget gadget").rect().center();
     harness.event(egui::Event::PointerMoved(position));
-    harness.run_steps(3);
+    harness.run();
     harness.get_by_label(
         "Details for Gadget / gadget are unavailable because this resource type is not available on the cluster.",
     );

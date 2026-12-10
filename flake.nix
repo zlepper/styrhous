@@ -63,7 +63,6 @@
             cargo-nextest
             gh
             imagemagick
-            jetbrains.rust-rover
             kind
             kubernetes-helm
             kubectl

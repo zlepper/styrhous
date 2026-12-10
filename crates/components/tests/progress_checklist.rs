@@ -1,7 +1,7 @@
 use components::design::space;
 use components::test_support::{UiHarnessSnapshot, setup_egui};
 use components::{ChecklistStep, ChecklistStepState, ProgressChecklist};
-use egui_kittest::{Harness, kittest::Queryable};
+use egui_kittest::kittest::Queryable;
 
 fn step(label: &str, state: ChecklistStepState, detail: Option<&str>) -> ChecklistStep {
     ChecklistStep::new(label, state, detail.map(str::to_owned))
@@ -19,7 +19,7 @@ fn every_step_state_has_an_icon_label_and_detail() {
         step("Load namespaces", ChecklistStepState::Pending, None),
         step("Open workspace", ChecklistStepState::Failed, None),
     ];
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(egui::vec2(400.0, 220.0))
         .build_ui(move |ui| {
             ui.add_space(space::S16);

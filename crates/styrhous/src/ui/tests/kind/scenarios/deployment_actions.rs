@@ -69,7 +69,7 @@ fn test_force_delete_resource_with_finalizer_integration() {
     harness
         .get_by_label(&format!("More actions for {resource_name}"))
         .click();
-    harness.run_steps(1);
+    wait_for_settled_clickable(&mut harness, "Force delete (remove finalizers)", 5_000);
     harness
         .get_by_label("Force delete (remove finalizers)")
         .click();

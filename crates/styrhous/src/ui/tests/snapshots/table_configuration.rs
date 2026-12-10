@@ -197,6 +197,7 @@ fn resource_table_resizes_and_horizontally_scrolls() {
         unit: egui::MouseWheelUnit::Point,
         delta: egui::vec2(-1_000.0, 0.0),
         phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Wheel,
         modifiers: egui::Modifiers::NONE,
     });
     harness.run_steps(2);

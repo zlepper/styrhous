@@ -3,7 +3,7 @@ Window state=[focused] rect=<none>
   GenericContainer rect=<none>
     GenericContainer rect=<none>
       GenericContainer rect=<none>
-        GenericContainer rect=<none>
+        Pane rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               Group name="Log instance" rect=<none>
@@ -11,6 +11,24 @@ Window state=[focused] rect=<none>
                 Button name="Previous" state=[toggled=False] rect=(x=1424.1 y=40.0 width=73.9 height=28.0 center_x=1461.0 center_y=54.0)
               Button name="Container start" rect=(x=1230.4 y=40.0 width=106.6 height=28.0 center_x=1283.7 center_y=54.0)
               Button name="Export logs" rect=(x=1147.9 y=40.0 width=68.5 height=28.0 center_x=1182.1 center_y=54.0)
+                Menu rect=<none>
+                  GenericContainer rect=<none>
+                    GenericContainer rect=<none>
+                      Label value="Export options" rect=(x=932.0 y=88.0 width=268.0 height=17.0 center_x=1066.0 center_y=96.5)
+                        TextRun value="Export options" rect=(x=932.0 y=88.0 width=93.5 height=17.0 center_x=978.8 center_y=96.5)
+                      Label value="Saves the loaded lines from disk." rect=(x=932.0 y=112.0 width=268.0 height=14.0 center_x=1066.0 center_y=119.0)
+                        TextRun value="Saves the loaded lines from disk." rect=(x=932.0 y=112.0 width=173.5 height=14.0 center_x=1018.8 center_y=119.0)
+                      GenericContainer rect=<none>
+                        CheckBox name="Only lines matching the filter" state=[toggled=True] rect=(x=932.0 y=141.0 width=268.0 height=20.0 center_x=1066.0 center_y=151.0)
+                          TextRun value="Only lines matching the filter" rect=(x=956.0 y=141.0 width=167.2 height=20.0 center_x=1039.6 center_y=151.0)
+                      CheckBox name="Include source labels" state=[toggled=False] rect=(x=932.0 y=164.0 width=268.0 height=20.0 center_x=1066.0 center_y=174.0)
+                        TextRun value="Include source labels" rect=(x=956.0 y=164.0 width=121.6 height=20.0 center_x=1016.8 center_y=174.0)
+                      CheckBox name="Include timestamps" state=[toggled=True] rect=(x=932.0 y=187.0 width=268.0 height=20.0 center_x=1066.0 center_y=197.0)
+                        TextRun value="Include timestamps" rect=(x=956.0 y=187.0 width=114.3 height=20.0 center_x=1013.2 center_y=197.0)
+                      CheckBox name="Keep ANSI colour codes" state=[toggled=False] rect=(x=932.0 y=210.0 width=268.0 height=20.0 center_x=1066.0 center_y=220.0)
+                        TextRun value="Keep ANSI colour codes" rect=(x=956.0 y=210.0 width=141.7 height=20.0 center_x=1026.8 center_y=220.0)
+                      GenericContainer rect=<none>
+                        Button name="Save…" rect=(x=1141.5 y=245.0 width=58.5 height=28.0 center_x=1170.8 center_y=259.0)
             GenericContainer rect=<none>
               Label value="Pod" rect=(x=36.0 y=43.0 width=37.3 height=22.0 center_x=54.7 center_y=54.0)
                 TextRun value="Pod" rect=(x=45.0 y=46.0 width=19.3 height=16.0 center_x=54.7 center_y=54.0)
@@ -34,7 +52,7 @@ Window state=[focused] rect=<none>
                 GenericContainer rect=<none>
                   GenericContainer rect=<none>
               ScrollBar rect=(x=36.0 y=910.0 width=1464.0 height=10.0 center_x=768.0 center_y=915.0)
-              ScrollBar rect=(x=1490.0 y=236.0 width=10.0 height=684.0 center_x=1495.0 center_y=578.0)
+              ScrollBar rect=(x=1490.0 y=236.0 width=10.0 height=674.0 center_x=1495.0 center_y=573.0)
               GenericContainer rect=<none>
                 Label value="Showing 0 matching lines of 3" rect=(x=76.0 y=247.0 width=162.0 height=16.0 center_x=157.0 center_y=255.0)
                   TextRun value="Showing 0 matching lines of 3" rect=(x=76.0 y=247.0 width=162.0 height=16.0 center_x=157.0 center_y=255.0)
@@ -52,31 +70,12 @@ Window state=[focused] rect=<none>
         GenericContainer rect=<none>
           GenericContainer rect=<none>
             TextInput name="Search logs" value="server" rect=(x=314.1 y=960.0 width=187.9 height=36.0 center_x=408.0 center_y=978.0)
-              TextRun value="server" rect=(x=350.1 y=970.0 width=35.7 height=20.0 center_x=367.9 center_y=980.0)
+              TextRun value="server" rect=(x=350.0 y=967.0 width=35.7 height=20.0 center_x=367.8 center_y=977.0)
           Label value="0 results" rect=(x=510.0 y=970.0 width=64.8 height=16.0 center_x=542.4 center_y=978.0)
             TextRun value="0 results" rect=(x=510.0 y=970.0 width=64.8 height=16.0 center_x=542.4 center_y=978.0)
           Button name="Clear search" rect=(x=582.8 y=966.0 width=24.0 height=24.0 center_x=594.8 center_y=978.0)
           Button name="Previous match" state=[disabled] rect=(x=614.8 y=966.0 width=24.0 height=24.0 center_x=626.8 center_y=978.0)
           Button name="Next match" state=[disabled] rect=(x=646.8 y=966.0 width=24.0 height=24.0 center_x=658.8 center_y=978.0)
           CheckBox name="Regular expression" state=[toggled=False] rect=(x=678.8 y=966.0 width=24.0 height=24.0 center_x=690.8 center_y=978.0)
-  Unknown rect=(x=916.4 y=72.0 width=300.0 height=217.0 center_x=1066.4 center_y=180.5)
-    GenericContainer rect=<none>
-      GenericContainer rect=<none>
-        GenericContainer rect=<none>
-          Label value="Export options" rect=(x=932.0 y=88.0 width=268.0 height=17.0 center_x=1066.0 center_y=96.5)
-            TextRun value="Export options" rect=(x=932.0 y=88.0 width=93.5 height=17.0 center_x=978.8 center_y=96.5)
-          Label value="Saves the loaded lines from disk." rect=(x=932.0 y=112.0 width=268.0 height=14.0 center_x=1066.0 center_y=119.0)
-            TextRun value="Saves the loaded lines from disk." rect=(x=932.0 y=112.0 width=173.5 height=14.0 center_x=1018.8 center_y=119.0)
-          GenericContainer rect=<none>
-            CheckBox name="Only lines matching the filter" state=[toggled=True] rect=(x=932.0 y=141.0 width=268.0 height=20.0 center_x=1066.0 center_y=151.0)
-              TextRun value="Only lines matching the filter" rect=(x=956.0 y=141.0 width=167.2 height=20.0 center_x=1039.6 center_y=151.0)
-          CheckBox name="Include source labels" state=[toggled=False] rect=(x=932.0 y=164.0 width=268.0 height=20.0 center_x=1066.0 center_y=174.0)
-            TextRun value="Include source labels" rect=(x=956.0 y=164.0 width=121.6 height=20.0 center_x=1016.8 center_y=174.0)
-          CheckBox name="Include timestamps" state=[toggled=True] rect=(x=932.0 y=187.0 width=268.0 height=20.0 center_x=1066.0 center_y=197.0)
-            TextRun value="Include timestamps" rect=(x=956.0 y=187.0 width=114.3 height=20.0 center_x=1013.2 center_y=197.0)
-          CheckBox name="Keep ANSI colour codes" state=[toggled=False] rect=(x=932.0 y=210.0 width=268.0 height=20.0 center_x=1066.0 center_y=220.0)
-            TextRun value="Keep ANSI colour codes" rect=(x=956.0 y=210.0 width=141.7 height=20.0 center_x=1026.8 center_y=220.0)
-          GenericContainer rect=<none>
-            Button name="Save…" rect=(x=1141.5 y=245.0 width=58.5 height=28.0 center_x=1170.8 center_y=259.0)
   GenericContainer rect=<none>
     Button name="0 problems" rect=(x=1482.0 y=236.0 width=6.0 height=672.0 center_x=1485.0 center_y=572.0)

@@ -82,7 +82,7 @@ pub(crate) fn show_helm_rollback_confirmation(
         pending.release.release_name, pending.target_revision
     );
     let action = ConfirmationDialog {
-        id: egui::Id::new("helm-rollback-confirmation"),
+        id: egui::Id::unique("helm-rollback-confirmation"),
         icon: components::icons::Icon::ArrowUturnLeft,
         title: &title,
         message: (&plan.message).into(),

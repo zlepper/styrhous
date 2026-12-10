@@ -260,7 +260,7 @@ fn test_resource_actions_integration() {
     }
     let actions_label = format!("More actions for {test_configmap_name}");
     harness.get_by_label(&actions_label).click();
-    harness.run_steps(1);
+    wait_for_settled_clickable(&mut harness, "Edit YAML", 5_000);
     harness.get_by_label("Edit YAML").click();
     harness.run_steps(1);
     let yaml_editor_id = wait_for_yaml_editor(&mut harness, &test_configmap_name, 5_000);
@@ -298,7 +298,7 @@ fn test_resource_actions_integration() {
         harness.run_steps(1);
     }
     harness.get_by_label(&actions_label).click();
-    harness.run_steps(1);
+    wait_for_settled_clickable(&mut harness, "Delete", 5_000);
     harness.get_by_label("Delete").click();
     harness.run_steps(1);
     assert!(

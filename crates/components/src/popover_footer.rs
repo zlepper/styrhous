@@ -31,7 +31,7 @@ pub(crate) fn popover_footer(ui: &mut Ui, hints: &[KeyHint<'_>]) {
         .map(|(keys, action)| format!("{} {action}", keys.join(" ")))
         .collect::<Vec<_>>()
         .join(" · ");
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, &words));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, &words));
     let rect = Rect::from_min_max(
         slot.min - vec2(padding, 0.0),
         slot.max + Vec2::splat(padding),

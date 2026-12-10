@@ -216,7 +216,7 @@ fn line_numbers_of_seven_digits_and_more_fit_beside_the_time() {
     let layout = Rc::new(RefCell::new(None));
     let seen = layout.clone();
     let window = fully_loaded_log_window(1);
-    let mut check = Harness::builder().build_ui(move |ui| {
+    let mut check = components::test_support::harness_builder().build_ui(move |ui| {
         let mut window = window.clone();
         window.total_lines = 12_345_678;
         *seen.borrow_mut() = Some(RowLayout::new(

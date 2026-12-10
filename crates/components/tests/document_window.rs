@@ -191,7 +191,7 @@ fn banner_buttons_report_their_index() {
             variant: ButtonVariant::DangerQuiet,
         },
     ];
-    let mut harness = egui_kittest::Harness::new_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         move |ui, clicked: &mut Vec<Option<usize>>| {
             let response = Banner::new(Tone::Danger, "Message")
                 .buttons(&buttons)

@@ -297,7 +297,7 @@ impl Parts<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::{NodeT, Queryable};
 
     #[derive(Default)]
@@ -309,13 +309,13 @@ mod tests {
 
     #[test]
     fn acknowledgement_keeps_focus_and_text_when_countdown_disappears() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, state: &mut DialogState| {
                 if !state.visible {
                     return;
                 }
                 ConfirmationDialog {
-                    id: Id::new("confirmation"),
+                    id: Id::unique("confirmation"),
                     icon: Icon::Trash,
                     title: "Force delete resource?",
                     message: "This removes every finalizer from the resource.".into(),

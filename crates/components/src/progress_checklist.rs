@@ -152,7 +152,9 @@ fn show_step(ui: &mut Ui, step: &ChecklistStep, width: f32) -> Response {
         Some(detail) => format!("{}: {}, {detail}", step.label, step.state.description()),
         None => format!("{}: {}", step.label, step.state.description()),
     };
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, &description));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, &description)
+    });
     response
 }
 

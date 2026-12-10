@@ -104,7 +104,7 @@ fn snapshot_editor(editor: YamlEditorWindowState, name: &str) {
         editor.validation_revision = editor.validation_revision.max(1);
         editor.validation_due = None;
     }
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         |ctx, state: &mut SnapshotState| {
             show_editor_window(ctx, &mut state.editor, &mut state.commands);
         },
@@ -130,7 +130,7 @@ struct SnapshotState {
 }
 
 fn editor_harness(editor: YamlEditorWindowState) -> Harness<'static, SnapshotState> {
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         |ctx, state: &mut SnapshotState| {
             state.ctx = Some(ctx.clone());
             show_editor_window(ctx, &mut state.editor, &mut state.commands);

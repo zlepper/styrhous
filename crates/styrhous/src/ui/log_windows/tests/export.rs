@@ -16,7 +16,7 @@ type WindowHarness = Harness<'static, (PodLogWindowState, LogDisplayOptions)>;
 
 fn window_harness(window: PodLogWindowState, display_options: LogDisplayOptions) -> WindowHarness {
     let log_store = LogStoreService::default();
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         move |ui, (window, display_options): &mut (PodLogWindowState, LogDisplayOptions)| {
             show_log_window(ui, window, display_options, &log_store, &mut false);
         },

@@ -196,7 +196,12 @@ impl<'s, 'a> SectionRail<'s, 'a> {
             (None, _) => section.name.to_owned(),
         };
         response.widget_info(|| {
-            egui::WidgetInfo::selected(egui::WidgetType::Button, ui.is_enabled(), current, &label)
+            egui::WidgetInfo::selected(
+                egui::accesskit::Role::Button,
+                ui.is_enabled(),
+                current,
+                &label,
+            )
         });
         if !ui.is_rect_visible(rect) {
             return response;
@@ -311,7 +316,7 @@ impl<'s, 'a> InspectorBody<'s, 'a> {
         sections: &'s [Section<'a>],
     ) -> Self {
         Self {
-            id_salt: Id::new(id_salt),
+            id_salt: Id::unique(id_salt),
             caption,
             sections,
             scroll_to: None,
@@ -328,7 +333,7 @@ impl<'s, 'a> InspectorBody<'s, 'a> {
     pub fn show(self, ui: &mut Ui, mut add_section: impl FnMut(&mut Ui, usize)) {
         let theme = ui.tokens();
         let rect = ui.available_rect_before_wrap();
-        let id = ui.id().with(self.id_salt);
+        let id = ui.scope_id().with(self.id_salt);
         let mut state = ui
             .data(|data| data.get_temp::<BodyState>(id))
             .unwrap_or_default();
@@ -400,7 +405,7 @@ impl<'s, 'a> InspectorBody<'s, 'a> {
             });
         ui.allocate_rect(rect, Sense::hover());
         if self.sections.len() >= 4 {
-            let offset = output.state.offset.y;
+            let offset = output.state.clamped_offset().y;
             let max_offset = (output.content_size.y - output.inner_rect.height()).max(0.0);
             let reached_end = max_offset > 0.0 && offset >= max_offset - 1.0;
             let lead = COLUMN_PADDING.top as f32;

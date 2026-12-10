@@ -283,10 +283,9 @@ fn c09_sidebar_board() {
 /// technologies; the cluster card is read as the switcher with its cluster.
 #[test]
 fn sidebar_items_report_clicks_and_describe_their_counts() {
-    use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(vec2(320.0, 240.0))
         .build_ui_state(
             |ui, clicked: &mut Vec<&'static str>| {
@@ -356,11 +355,10 @@ fn sidebar_items_report_clicks_and_describe_their_counts() {
 /// sidebar is cut and shows its full words on hover.
 #[test]
 fn sidebar_groups_report_expansion_and_long_labels_elide() {
-    use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
     const LONG: &str = "certificaterequests.cert-manager.io.example.internal";
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(vec2(320.0, 200.0))
         .build_ui(|ui| {
             ui.set_width(size::SIDEBAR);
@@ -405,7 +403,7 @@ fn kind_filter_takes_focus_on_g() {
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(vec2(320.0, 80.0))
         .build_ui_state(
             |ui, query: &mut String| {
@@ -440,9 +438,8 @@ fn kind_filter_takes_focus_on_g() {
 #[test]
 fn side_item_lamp_marks_its_icon() {
     use components::test_support::UiHarnessSnapshot;
-    use egui_kittest::Harness;
 
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(vec2(size::SIDEBAR, 60.0))
         .build_ui(|ui| {
             components::design::theme::scope(
@@ -474,7 +471,7 @@ fn menu_below_a_trigger_opens_and_closes_on_click() {
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(vec2(320.0, 220.0))
         .build_ui_state(
             |ui, chosen: &mut Option<&'static str>| {

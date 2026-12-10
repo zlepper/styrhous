@@ -79,7 +79,7 @@ pub(super) fn show_value(
                 |label| format!("{label}: unavailable"),
             );
             unavailable.widget_info(|| {
-                WidgetInfo::labeled(WidgetType::Label, true, accessibility_label.clone())
+                WidgetInfo::labeled(Role::Label, true, accessibility_label.clone())
             });
             unavailable.tooltip("This value is unavailable for this resource.");
         }
@@ -107,11 +107,7 @@ pub(super) fn show_value(
                 |label| format!("Open details for {label} {text}"),
             );
             link.widget_info(|| {
-                WidgetInfo::labeled(
-                    WidgetType::Button,
-                    link.enabled(),
-                    accessibility_label.clone(),
-                )
+                WidgetInfo::labeled(Role::Button, link.enabled(), accessibility_label.clone())
             });
             if link.clicked() {
                 response.activated.push(*action);

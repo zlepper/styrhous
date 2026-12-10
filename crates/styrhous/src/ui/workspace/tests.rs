@@ -1,5 +1,4 @@
 use super::*;
-use egui_kittest::Harness;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -161,7 +160,7 @@ fn resource_count_includes_the_total_while_searching() {
 fn command_f_focuses_resource_search_input() {
     let search = Rc::new(RefCell::new(ResourceSearchState::default()));
     let search_for_ui = search.clone();
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         egui::CentralPanel::default().show(ctx, |ui| {
             show_resource_search(ui, &mut search_for_ui.borrow_mut(), "pods", 300.0);
         });

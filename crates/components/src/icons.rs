@@ -247,7 +247,7 @@ pub fn icon_button(ui: &mut Ui, icon: Icon, size: f32, color: Color32, label: &s
         .add(egui::Button::image(image).frame(false))
         .with_pointing_hand();
     response.widget_info(|| {
-        egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label)
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), label)
     });
     response
 }

@@ -1,7 +1,7 @@
 viewport: width=1536.0 height=1024.0 points, pixels_per_point=1.0
 Window state=[focused] rect=<none>
   GenericContainer rect=<none>
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         Navigation name="Workspace" rect=(x=12.0 y=12.0 width=268.0 height=1000.0 center_x=146.0 center_y=512.0)
           GenericContainer rect=<none>
@@ -9,7 +9,7 @@ Window state=[focused] rect=<none>
               TextRun value="kind-kind" rect=(x=88.0 y=39.0 width=69.3 height=20.0 center_x=122.7 center_y=49.0)
             GenericContainer rect=<none>
               TextInput name="Filter kinds" value="" rect=(x=26.0 y=98.0 width=240.0 height=34.0 center_x=146.0 center_y=115.0)
-                TextRun value="" rect=(x=62.0 y=107.0 width=0.0 height=20.0 center_x=62.0 center_y=117.0)
+                TextRun value="" rect=(x=62.0 y=104.0 width=0.0 height=20.0 center_x=62.0 center_y=114.0)
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Label value="PINNED" rect=(x=34.0 y=146.0 width=43.9 height=14.0 center_x=55.9 center_y=153.0)
@@ -51,13 +51,13 @@ Window state=[focused] rect=<none>
               TextRun value="Notifications" rect=(x=58.0 y=971.0 width=79.4 height=20.0 center_x=97.7 center_y=981.0)
             Button name="Settings" state=[toggled=False] rect=(x=174.9 y=964.0 width=91.1 height=34.0 center_x=220.4 center_y=981.0)
               TextRun value="Settings" rect=(x=206.9 y=971.0 width=51.1 height=20.0 center_x=232.4 center_y=981.0)
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         GenericContainer rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               TextInput name="Search resources" value="" rect=(x=304.0 y=20.0 width=260.0 height=38.0 center_x=434.0 center_y=39.0)
-                TextRun value="" rect=(x=340.0 y=31.0 width=0.0 height=20.0 center_x=340.0 center_y=41.0)
+                TextRun value="" rect=(x=340.0 y=28.0 width=0.0 height=20.0 center_x=340.0 center_y=38.0)
           ComboBox name="Namespace scope" value="kube-system" rect=(x=612.0 y=20.0 width=240.0 height=38.0 center_x=732.0 center_y=39.0)
           Button name="Group: namespace" state=[toggled=True] rect=(x=860.0 y=23.0 width=134.5 height=32.0 center_x=927.2 center_y=39.0)
           Button name="Problems only 0" state=[toggled=False] rect=(x=1002.5 y=23.0 width=132.1 height=32.0 center_x=1068.5 center_y=39.0)
@@ -516,8 +516,8 @@ Window state=[focused] rect=<none>
                           Button name="Copy app.toml" rect=(x=1391.6 y=374.0 width=104.4 height=28.0 center_x=1443.8 center_y=388.0)
                       GenericContainer rect=<none>
                         MultilineTextInput name="Value for app.toml" value="[server]\nport = 8080" rect=(x=1016.0 y=430.0 width=480.0 height=80.0 center_x=1256.0 center_y=470.0)
-                          TextRun value="[server]\n" rect=(x=1030.0 y=442.0 width=57.6 height=20.0 center_x=1058.8 center_y=452.0)
-                          TextRun value="port = 8080" rect=(x=1030.0 y=462.0 width=79.2 height=20.0 center_x=1069.6 center_y=472.0)
+                          TextRun value="[server]\n" rect=(x=1030.0 y=439.0 width=57.6 height=20.0 center_x=1058.8 center_y=449.0)
+                          TextRun value="port = 8080" rect=(x=1030.0 y=459.0 width=79.2 height=20.0 center_x=1069.6 center_y=469.0)
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         Label value="log-level" rect=(x=1016.0 y=545.5 width=70.2 height=17.0 center_x=1051.1 center_y=554.0)
@@ -526,7 +526,7 @@ Window state=[focused] rect=<none>
                           Button name="Copy log-level" rect=(x=1393.0 y=545.0 width=103.0 height=28.0 center_x=1444.5 center_y=559.0)
                       GenericContainer rect=<none>
                         MultilineTextInput name="Value for log-level" value="info" rect=(x=1016.0 y=601.0 width=480.0 height=80.0 center_x=1256.0 center_y=641.0)
-                          TextRun value="info" rect=(x=1030.0 y=613.0 width=28.8 height=20.0 center_x=1044.4 center_y=623.0)
+                          TextRun value="info" rect=(x=1030.0 y=610.0 width=28.8 height=20.0 center_x=1044.4 center_y=620.0)
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         Button name="Save data" state=[disabled] rect=(x=1430.4 y=704.0 width=77.6 height=28.0 center_x=1469.2 center_y=718.0)

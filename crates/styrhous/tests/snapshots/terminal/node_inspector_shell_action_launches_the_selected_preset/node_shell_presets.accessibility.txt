@@ -1,7 +1,7 @@
 viewport: width=1536.0 height=1024.0 points, pixels_per_point=1.0
 Window state=[focused] rect=<none>
   GenericContainer rect=<none>
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         Navigation name="Workspace" rect=(x=12.0 y=12.0 width=268.0 height=1000.0 center_x=146.0 center_y=512.0)
           GenericContainer rect=<none>
@@ -9,7 +9,7 @@ Window state=[focused] rect=<none>
               TextRun value="kind-kind" rect=(x=88.0 y=39.0 width=69.3 height=20.0 center_x=122.7 center_y=49.0)
             GenericContainer rect=<none>
               TextInput name="Filter kinds" value="" rect=(x=26.0 y=98.0 width=240.0 height=34.0 center_x=146.0 center_y=115.0)
-                TextRun value="" rect=(x=62.0 y=107.0 width=0.0 height=20.0 center_x=62.0 center_y=117.0)
+                TextRun value="" rect=(x=62.0 y=104.0 width=0.0 height=20.0 center_x=62.0 center_y=114.0)
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Label value="PINNED" rect=(x=34.0 y=146.0 width=43.9 height=14.0 center_x=55.9 center_y=153.0)
@@ -51,13 +51,13 @@ Window state=[focused] rect=<none>
               TextRun value="Notifications" rect=(x=58.0 y=971.0 width=79.4 height=20.0 center_x=97.7 center_y=981.0)
             Button name="Settings" state=[toggled=False] rect=(x=174.9 y=964.0 width=91.1 height=34.0 center_x=220.4 center_y=981.0)
               TextRun value="Settings" rect=(x=206.9 y=971.0 width=51.1 height=20.0 center_x=232.4 center_y=981.0)
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         GenericContainer rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               TextInput name="Search resources" value="" rect=(x=304.0 y=20.0 width=260.0 height=38.0 center_x=434.0 center_y=39.0)
-                TextRun value="" rect=(x=340.0 y=31.0 width=0.0 height=20.0 center_x=340.0 center_y=41.0)
+                TextRun value="" rect=(x=340.0 y=28.0 width=0.0 height=20.0 center_x=340.0 center_y=38.0)
           ComboBox name="Namespace scope" value="kube-system" rect=(x=612.0 y=20.0 width=240.0 height=38.0 center_x=732.0 center_y=39.0)
           Button name="Group: namespace" state=[toggled=True] rect=(x=860.0 y=23.0 width=134.5 height=32.0 center_x=927.2 center_y=39.0)
           Button name="Problems only 0" state=[toggled=False] rect=(x=1002.5 y=23.0 width=132.1 height=32.0 center_x=1068.5 center_y=39.0)
@@ -446,6 +446,33 @@ Window state=[focused] rect=<none>
             TextRun value="kind-control-plane" rect=(x=962.5 y=30.0 width=162.7 height=24.0 center_x=1043.8 center_y=42.0)
         GenericContainer rect=<none>
           Button name="More actions for kind-control-plane" rect=(x=1446.0 y=28.0 width=28.0 height=28.0 center_x=1460.0 center_y=42.0)
+            Menu name="More actions for kind-control-plane menu" rect=(x=1274.0 y=60.0 width=200.0 height=218.0 center_x=1374.0 center_y=169.0)
+              GenericContainer rect=<none>
+                GenericContainer rect=<none>
+                  MenuItem name="Edit YAML" rect=(x=1278.0 y=64.0 width=192.0 height=32.0 center_x=1374.0 center_y=80.0)
+                    TextRun value="Edit YAML" rect=(x=1312.0 y=70.0 width=60.9 height=20.0 center_x=1342.4 center_y=80.0)
+                  MenuItem name="Shell" rect=(x=1278.0 y=96.0 width=192.0 height=32.0 center_x=1374.0 center_y=112.0)
+                    TextRun value="Shell" rect=(x=1312.0 y=102.0 width=28.1 height=20.0 center_x=1326.0 center_y=112.0)
+                    Menu name="Shell menu" rect=(x=1072.0 y=92.0 width=200.0 height=209.0 center_x=1172.0 center_y=196.5)
+                      GenericContainer rect=<none>
+                        Label value="Debug image" rect=(x=1086.0 y=104.0 width=78.9 height=16.0 center_x=1125.5 center_y=112.0)
+                          TextRun value="DEBUG IMAGE" rect=(x=1086.0 y=104.0 width=77.8 height=16.0 center_x=1124.9 center_y=112.0)
+                        MenuItem name="Busybox (General profile)" rect=(x=1076.0 y=124.0 width=192.0 height=44.0 center_x=1172.0 center_y=146.0)
+                          TextRun value="Busybox" rect=(x=1086.0 y=128.0 width=49.4 height=20.0 center_x=1110.7 center_y=138.0)
+                        MenuItem name="Ubuntu (General profile)" rect=(x=1076.0 y=168.0 width=192.0 height=44.0 center_x=1172.0 center_y=190.0)
+                          TextRun value="Ubuntu" rect=(x=1086.0 y=172.0 width=43.5 height=20.0 center_x=1107.8 center_y=182.0)
+                        MenuItem name="Netshoot (Network admin profile)" rect=(x=1076.0 y=212.0 width=192.0 height=44.0 center_x=1172.0 center_y=234.0)
+                          TextRun value="Netshoot" rect=(x=1086.0 y=216.0 width=55.4 height=20.0 center_x=1113.7 center_y=226.0)
+                        MenuItem name="Configure presets…" rect=(x=1076.0 y=265.0 width=192.0 height=32.0 center_x=1172.0 center_y=281.0)
+                          TextRun value="Configure presets…" rect=(x=1110.0 y=271.0 width=112.8 height=20.0 center_x=1166.4 center_y=281.0)
+                  MenuItem name="Copy name" rect=(x=1278.0 y=128.0 width=192.0 height=32.0 center_x=1374.0 center_y=144.0)
+                    TextRun value="Copy name" rect=(x=1312.0 y=134.0 width=66.5 height=20.0 center_x=1345.3 center_y=144.0)
+                  MenuItem name="Cordon" rect=(x=1278.0 y=169.0 width=192.0 height=32.0 center_x=1374.0 center_y=185.0)
+                    TextRun value="Cordon" rect=(x=1312.0 y=175.0 width=43.7 height=20.0 center_x=1333.9 center_y=185.0)
+                  MenuItem name="Drain…" rect=(x=1278.0 y=201.0 width=192.0 height=32.0 center_x=1374.0 center_y=217.0)
+                    TextRun value="Drain…" rect=(x=1312.0 y=207.0 width=38.2 height=20.0 center_x=1331.1 center_y=217.0)
+                  MenuItem name="Delete" rect=(x=1278.0 y=242.0 width=192.0 height=32.0 center_x=1374.0 center_y=258.0)
+                    TextRun value="Delete" rect=(x=1312.0 y=248.0 width=38.0 height=20.0 center_x=1331.0 center_y=258.0)
         GenericContainer rect=<none>
           Button name="Close blade" rect=(x=1484.0 y=28.0 width=28.0 height=28.0 center_x=1498.0 center_y=42.0)
         GenericContainer rect=<none>
@@ -635,32 +662,3 @@ Window state=[focused] rect=<none>
                         Image rect=(x=1020.0 y=1236.0 width=14.0 height=14.0 center_x=1027.0 center_y=1243.0)
                         Label value="No events recorded." rect=(x=1042.0 y=1235.0 width=109.3 height=16.0 center_x=1096.6 center_y=1243.0)
             ScrollBar rect=(x=1518.0 y=147.0 width=10.0 height=869.0 center_x=1523.0 center_y=581.5)
-  Menu name="More actions for kind-control-plane menu" rect=(x=1274.0 y=60.0 width=200.0 height=218.0 center_x=1374.0 center_y=169.0)
-    GenericContainer rect=<none>
-      GenericContainer rect=<none>
-        GenericContainer rect=<none>
-          MenuItem name="Edit YAML" rect=(x=1278.0 y=64.0 width=192.0 height=32.0 center_x=1374.0 center_y=80.0)
-            TextRun value="Edit YAML" rect=(x=1312.0 y=70.0 width=60.9 height=20.0 center_x=1342.4 center_y=80.0)
-          MenuItem name="Shell" rect=(x=1278.0 y=96.0 width=192.0 height=32.0 center_x=1374.0 center_y=112.0)
-            TextRun value="Shell" rect=(x=1312.0 y=102.0 width=28.1 height=20.0 center_x=1326.0 center_y=112.0)
-          MenuItem name="Copy name" rect=(x=1278.0 y=128.0 width=192.0 height=32.0 center_x=1374.0 center_y=144.0)
-            TextRun value="Copy name" rect=(x=1312.0 y=134.0 width=66.5 height=20.0 center_x=1345.3 center_y=144.0)
-          MenuItem name="Cordon" rect=(x=1278.0 y=169.0 width=192.0 height=32.0 center_x=1374.0 center_y=185.0)
-            TextRun value="Cordon" rect=(x=1312.0 y=175.0 width=43.7 height=20.0 center_x=1333.9 center_y=185.0)
-          MenuItem name="Drain…" rect=(x=1278.0 y=201.0 width=192.0 height=32.0 center_x=1374.0 center_y=217.0)
-            TextRun value="Drain…" rect=(x=1312.0 y=207.0 width=38.2 height=20.0 center_x=1331.1 center_y=217.0)
-          MenuItem name="Delete" rect=(x=1278.0 y=242.0 width=192.0 height=32.0 center_x=1374.0 center_y=258.0)
-            TextRun value="Delete" rect=(x=1312.0 y=248.0 width=38.0 height=20.0 center_x=1331.0 center_y=258.0)
-  Menu name="Shell menu" rect=(x=1072.0 y=92.0 width=200.0 height=209.0 center_x=1172.0 center_y=196.5)
-    GenericContainer rect=<none>
-      GenericContainer rect=<none>
-        Label value="Debug image" rect=(x=1086.0 y=104.0 width=78.9 height=16.0 center_x=1125.5 center_y=112.0)
-          TextRun value="DEBUG IMAGE" rect=(x=1086.0 y=104.0 width=77.8 height=16.0 center_x=1124.9 center_y=112.0)
-        MenuItem name="Busybox (General profile)" rect=(x=1076.0 y=124.0 width=192.0 height=44.0 center_x=1172.0 center_y=146.0)
-          TextRun value="Busybox" rect=(x=1086.0 y=128.0 width=49.4 height=20.0 center_x=1110.7 center_y=138.0)
-        MenuItem name="Ubuntu (General profile)" rect=(x=1076.0 y=168.0 width=192.0 height=44.0 center_x=1172.0 center_y=190.0)
-          TextRun value="Ubuntu" rect=(x=1086.0 y=172.0 width=43.5 height=20.0 center_x=1107.8 center_y=182.0)
-        MenuItem name="Netshoot (Network admin profile)" rect=(x=1076.0 y=212.0 width=192.0 height=44.0 center_x=1172.0 center_y=234.0)
-          TextRun value="Netshoot" rect=(x=1086.0 y=216.0 width=55.4 height=20.0 center_x=1113.7 center_y=226.0)
-        MenuItem name="Configure presets…" rect=(x=1076.0 y=265.0 width=192.0 height=32.0 center_x=1172.0 center_y=281.0)
-          TextRun value="Configure presets…" rect=(x=1110.0 y=271.0 width=112.8 height=20.0 center_x=1166.4 center_y=281.0)

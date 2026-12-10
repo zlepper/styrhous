@@ -74,7 +74,7 @@ pub struct BladeStack {
 impl BladeStack {
     pub fn new(id_source: impl std::hash::Hash + std::fmt::Debug) -> Self {
         Self {
-            id: Id::new(id_source),
+            id: Id::unique(id_source),
             top_inset: 0.0,
         }
     }

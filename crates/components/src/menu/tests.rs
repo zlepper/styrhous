@@ -56,7 +56,7 @@ fn open_menu(harness: &mut Harness<'_>) {
 
 #[test]
 fn menu_items_align_icons_labels_and_shortcut_hints() {
-    let mut harness = Harness::builder().build_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             ui.add_space(8.0);
@@ -81,7 +81,7 @@ fn menu_items_align_icons_labels_and_shortcut_hints() {
 
 #[test]
 fn more_button_opens_its_menu_below_with_the_trigger_pressed() {
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(480.0, 380.0))
         .build_ui(|ui| {
             ui.add_space(8.0);
@@ -102,7 +102,7 @@ fn more_button_opens_its_menu_below_with_the_trigger_pressed() {
 
 #[test]
 fn hovering_a_submenu_item_opens_it_beside_the_menu() {
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(720.0, 380.0))
         .build_ui(|ui| {
             ui.add_space(8.0);
@@ -128,7 +128,7 @@ fn hovering_a_submenu_item_opens_it_beside_the_menu() {
 fn disabled_items_stay_readable_but_do_not_activate() {
     let activated = Rc::new(Cell::new(false));
     let activated_in_ui = activated.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         MoreButton::new("More actions for coredns").show(ui, |menu| {
             let response = menu.item(MenuItem::new("Restart rollout").enabled(false));
             activated_in_ui.set(activated_in_ui.get() || response.clicked());
@@ -146,10 +146,40 @@ fn disabled_items_stay_readable_but_do_not_activate() {
 }
 
 #[test]
+fn clicks_in_a_submenu_close_the_menus_as_its_parent_would() {
+    let mut harness = crate::test_support::harness_builder()
+        .with_size(egui::vec2(720.0, 380.0))
+        .build_ui(|ui| {
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                ui.add_space(240.0);
+                MoreButton::new("More actions for coredns").show(ui, |menu| {
+                    menu.submenu(MenuItem::new("Shell"), |menu| {
+                        menu.heading("Debug image");
+                        menu.item(MenuItem::new("Busybox"));
+                        menu.item(MenuItem::new("Netshoot").enabled(false));
+                    });
+                });
+            });
+        });
+    open_menu(&mut harness);
+    harness.get_by_label("Shell").hover();
+    harness.run();
+
+    // The action menu closes only on a click outside it; its submenu too.
+    harness.get_by_label("Netshoot").click();
+    harness.run();
+    assert!(
+        harness.query_by_label("Busybox").is_some(),
+        "a disabled submenu item leaves the menus open"
+    );
+}
+
+#[test]
 fn checkbox_items_toggle_without_closing_the_menu() {
     let visible = Rc::new(RefCell::new(false));
     let visible_in_ui = visible.clone();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         MoreButton::new("More actions for coredns").show(ui, |menu| {
             let state = CheckState::from(*visible_in_ui.borrow());
             if menu.checkbox("Owner", state).clicked() {
@@ -171,7 +201,7 @@ fn checkbox_items_toggle_without_closing_the_menu() {
 
 #[test]
 fn a_submenu_of_a_left_opened_submenu_keeps_cascading_left() {
-    let mut harness = Harness::builder().build_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             ui.add_space(740.0);
@@ -213,7 +243,7 @@ fn a_submenu_of_a_left_opened_submenu_keeps_cascading_left() {
 #[test]
 fn an_elided_item_label_shows_its_full_text_in_a_tooltip() {
     let label = "registry.example.com/platform/debugging-tools:2026.11-with-a-long-tag";
-    let mut harness = Harness::builder()
+    let mut harness = crate::test_support::harness_builder()
         .with_size(egui::vec2(480.0, 240.0))
         .build_ui(|ui| {
             ui.add_space(8.0);
@@ -248,7 +278,7 @@ fn an_elided_item_label_shows_its_full_text_in_a_tooltip() {
 
 #[test]
 fn submenus_with_room_on_the_right_keep_cascading_right() {
-    let mut harness = Harness::builder().build_ui(|ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             ui.add_space(220.0);

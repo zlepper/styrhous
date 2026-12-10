@@ -319,7 +319,10 @@ impl Table {
             let viewport = output.inner_rect.height();
             let extent = content_height.max(viewport);
             if extent > 0.0 {
-                response.visible = (output.state.offset.y / extent, (viewport / extent).min(1.0));
+                response.visible = (
+                    output.state.clamped_offset().y / extent,
+                    (viewport / extent).min(1.0),
+                );
                 response.ticks = problem_tops
                     .iter()
                     .map(|(top, tone)| ProblemTick {

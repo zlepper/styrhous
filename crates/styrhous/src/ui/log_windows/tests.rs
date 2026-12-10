@@ -51,7 +51,7 @@ fn window_harness_at(
     let display_options = Rc::new(RefCell::new(display_options));
     let (window_for_ui, options_for_ui) = (window.clone(), display_options.clone());
     let store_for_ui = log_store.clone();
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(size)
         .with_step_dt(0.05)
         .build_ui(move |ui| {
@@ -206,7 +206,7 @@ fn log_instance_selector_requests_previous() {
     let window = Rc::new(RefCell::new(log_window(&["one line"])));
     let rendered_window = window.clone();
     let log_store = LogStoreService::default();
-    let mut harness = Harness::builder().build_ui(move |ui| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
         show_log_window(
             ui,
             &mut rendered_window.borrow_mut(),
@@ -245,7 +245,7 @@ fn requested_log_instance_is_switched_by_the_window_render_flow() {
     let rendered_state = state.clone();
     let rendered_commands = commands.clone();
     let rendered_store = log_store.clone();
-    let mut harness = Harness::builder().build_ui(move |ui| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
         show(
             ui.ctx(),
             &mut rendered_state.borrow_mut(),
@@ -338,6 +338,28 @@ fn move_key(
     ));
 }
 
+/// Move the scroll area `id` as if the user had scrolled: `update` changes
+/// its stored offset. egui has no setter for a stored `scroll_area::State`,
+/// so this rewrites the offset of its persisted form.
+fn update_stored_scroll_offset(
+    ctx: &egui::Context,
+    id: egui::Id,
+    update: impl FnOnce(&mut egui::Vec2),
+) {
+    let state = egui::scroll_area::State::load(ctx, id).expect("scroll state is stored");
+    let mut stored = serde_json::to_value(state).expect("scroll state serializes");
+    let field = stored
+        .get_mut("offset")
+        .expect("egui stores the scroll offset as `offset`");
+    let mut offset: egui::Vec2 =
+        serde_json::from_value(field.take()).expect("the stored offset is a vector");
+    update(&mut offset);
+    *field = serde_json::to_value(offset).expect("offset serializes");
+    serde_json::from_value::<egui::scroll_area::State>(stored)
+        .expect("scroll state deserializes")
+        .store(ctx, id);
+}
+
 fn caret_focus(window: &PodLogWindowState) -> LogTextPosition {
     window.selection.expect("test positions a log caret").focus
 }
@@ -396,6 +418,7 @@ fn snapshot_window_with_display_options(
     display_options: LogDisplayOptions,
 ) {
     snapshot_window_after_horizontal_scroll_with_display_options(
+        components::test_support::harness_builder(),
         window,
         name,
         0.0,
@@ -410,6 +433,7 @@ fn snapshot_initial_spool_window(
     display_options: LogDisplayOptions,
 ) {
     snapshot_window_after_horizontal_scroll_with_display_options(
+        components::test_support::harness_builder(),
         window,
         name,
         0.0,
@@ -424,6 +448,7 @@ fn snapshot_window_after_horizontal_scroll(
     horizontal_offset: f32,
 ) {
     snapshot_window_after_horizontal_scroll_with_display_options(
+        components::test_support::harness_builder(),
         window,
         name,
         horizontal_offset,
@@ -432,7 +457,21 @@ fn snapshot_window_after_horizontal_scroll(
     );
 }
 
+/// [`snapshot_window`] for sample text in scripts no bundled font covers,
+/// which egui draws as missing-glyph boxes.
+fn snapshot_window_with_missing_glyphs(window: PodLogWindowState, name: &str) {
+    snapshot_window_after_horizontal_scroll_with_display_options(
+        components::test_support::harness_builder().allow_missing_glyphs(),
+        window,
+        name,
+        0.0,
+        LogDisplayOptions::default(),
+        true,
+    );
+}
+
 fn snapshot_window_after_horizontal_scroll_with_display_options(
+    builder: egui_kittest::HarnessBuilder,
     window: PodLogWindowState,
     name: &str,
     horizontal_offset: f32,
@@ -442,7 +481,7 @@ fn snapshot_window_after_horizontal_scroll_with_display_options(
     let mut window = window;
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = builder.build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window,
@@ -469,6 +508,7 @@ fn snapshot_window_after_horizontal_scroll_with_display_options(
             unit: egui::MouseWheelUnit::Point,
             delta: egui::vec2(-horizontal_offset, 0.0),
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
             modifiers: egui::Modifiers::default(),
         });
         harness.step();

@@ -10,7 +10,6 @@ use components::{
     ConfirmationDialogKind, ConfirmationDialogWarning, ErrorDialog, Prose,
 };
 use egui::{Align, Id, Ui};
-use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 
 const HEADER: BoardHeader<'static> = BoardHeader {
@@ -38,7 +37,7 @@ fn confirmation(
     labels: (&'static str, &'static str),
 ) -> ConfirmationDialog<'static> {
     ConfirmationDialog {
-        id: Id::new(id),
+        id: Id::unique(id),
         icon,
         title,
         message,
@@ -122,7 +121,7 @@ fn c11_scene(ui: &mut Ui, typed: &mut String) {
             );
             section(ui, "Error", |ui| {
                 ErrorDialog {
-                    id: Id::new("terminal-error"),
+                    id: Id::unique("terminal-error"),
                     title: "Couldn’t launch the terminal",
                     message: "No terminal emulator was found. Choose one in Application settings.",
                     details: Some("spawn alacritty: No such file or directory (os error 2)"),
@@ -137,7 +136,7 @@ fn c11_scene(ui: &mut Ui, typed: &mut String) {
 
 #[test]
 fn c11_dialogs_board() {
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         |ui, typed: &mut String| c11_scene(ui, typed),
         "important-conf".to_owned(),
     );
@@ -160,7 +159,7 @@ fn typed_confirmation_enables_on_an_exact_match_and_confirms_with_enter() {
         typed: String,
         action: ConfirmationDialogAction,
     }
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = components::test_support::harness_builder().build_ui_state(
         |ui, state: &mut State| {
             let action = ConfirmationDialog {
                 acknowledgement: Some(ConfirmationDialogAcknowledgement {
@@ -227,7 +226,7 @@ fn confirmations_focus_by_tone_and_cancel_on_escape() {
         (ConfirmationDialogKind::Primary, "Restart rollout"),
         (ConfirmationDialogKind::Destructive, "Cancel"),
     ] {
-        let mut harness = Harness::builder().build_ui_state(
+        let mut harness = components::test_support::harness_builder().build_ui_state(
             move |ui, action: &mut ConfirmationDialogAction| {
                 let shown = confirmation(
                     "focus",
@@ -257,7 +256,7 @@ fn confirmations_focus_by_tone_and_cancel_on_escape() {
 /// message.
 #[test]
 fn dialogs_are_alert_dialogs_named_by_their_title() {
-    let mut harness = Harness::builder().build_ui(|ui| {
+    let mut harness = components::test_support::harness_builder().build_ui(|ui| {
         confirmation(
             "a11y",
             Icon::ArrowPath,
@@ -283,7 +282,7 @@ fn dialogs_are_alert_dialogs_named_by_their_title() {
 /// focused.
 #[test]
 fn destructive_confirmation_modal_over_the_scrim() {
-    let mut harness = Harness::builder()
+    let mut harness = components::test_support::harness_builder()
         .with_size(egui::vec2(640.0, 400.0))
         .build_ui(|ui| {
             let theme = components::design::theme::ThemeExt::tokens(ui);
@@ -330,10 +329,10 @@ fn error_dialog_focuses_close_and_reports_its_actions() {
             (Some(label), action)
         })
     }) {
-        let mut harness = Harness::builder().build_ui_state(
+        let mut harness = components::test_support::harness_builder().build_ui_state(
             |ui, action: &mut ErrorDialogAction| {
                 let shown = ErrorDialog {
-                    id: Id::new("error-dialog"),
+                    id: Id::unique("error-dialog"),
                     title: "Couldn’t launch the terminal",
                     message: "No terminal emulator was found.",
                     details: Some("spawn alacritty: No such file or directory (os error 2)"),

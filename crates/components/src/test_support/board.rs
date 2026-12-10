@@ -207,7 +207,7 @@ pub fn captioned(ui: &mut Ui, demo_height: f32, caption: &str, demo: impl FnOnce
 #[track_caller]
 pub fn snapshot_board(name: &str, scene: impl FnMut(&mut Ui) + 'static) {
     use super::UiHarnessSnapshot as _;
-    let mut harness = egui_kittest::Harness::builder().build_ui(scene);
+    let mut harness = crate::test_support::harness_builder().build_ui(scene);
     super::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness(format!("boards/{name}"));
@@ -339,8 +339,9 @@ pub fn keyed_paragraph(
     let galley = role.galley_from_job(ui.ctx(), job);
     let (rect, response) =
         ui.allocate_exact_size(vec2(width, galley.rect.height()), egui::Sense::hover());
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, galley.text()));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, galley.text())
+    });
     let ppp = ui.pixels_per_point();
     // The keycap's text sits on the line's baseline.
     let key_baseline = (crate::design::size::KEY_HEIGHT - type_scale::KEY.line_height()) / 2.0

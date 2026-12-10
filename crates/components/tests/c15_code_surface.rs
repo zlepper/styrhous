@@ -230,7 +230,7 @@ fn editor(ui: &mut Ui) {
             });
             // Popovers and the tooltip float above the surface, as in the app.
             let at = |ui: &mut Ui, offset: Vec2, add: &mut dyn FnMut(&mut Ui)| {
-                egui::Area::new(egui::Id::new(("c15-overlay", offset.x as u32)))
+                egui::Area::new(egui::Id::unique(("c15-overlay", offset.x as u32)))
                     .order(egui::Order::Foreground)
                     .fixed_pos(surface.min + offset)
                     .show(ui.ctx(), |ui| add(ui));

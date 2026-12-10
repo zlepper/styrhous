@@ -520,7 +520,7 @@ pub fn labelled_chips_with_label_width<R>(
         let pos = pos2(rect.left(), rect.center().y - galley.rect.height() / 2.0);
         type_scale::text_at(
             ui,
-            ui.id().with(("chip-label", label)),
+            ui.scope_id().with(("chip-label", label)),
             pos,
             galley,
             label,
@@ -555,7 +555,7 @@ mod tests {
 
     fn harness(add: impl FnMut(&mut Ui) + 'static) -> Harness<'static> {
         let mut add = add;
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| add(ui));
         });
         setup_egui(&mut harness);
@@ -715,7 +715,7 @@ mod tests {
     #[test]
     fn copyable_chips_wrap_like_plain_ones() {
         const ARGS: [&str; 4] = ["--first-flag", "--second-flag", "--third-flag", "--fourth"];
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.set_max_width(240.0);
             chip_flow(ui, |ui| {
                 for arg in ARGS {

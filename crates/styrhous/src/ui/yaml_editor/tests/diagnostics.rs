@@ -40,7 +40,7 @@ fn yaml_editor_diagnostic_tooltip_snapshot() {
     // The Problems row carries the message too; the tooltip adds a second.
     let shown = |harness: &Harness<'_, _>| harness.query_all_by_label(message).count();
     assert_eq!(shown(&harness), 1, "not before the delay");
-    harness.run_steps(2);
+    harness.run();
     assert_eq!(shown(&harness), 2);
     harness.ui_harness("yaml_editor/yaml_editor_diagnostic_tooltip_snapshot/diagnostics_tooltip");
 }

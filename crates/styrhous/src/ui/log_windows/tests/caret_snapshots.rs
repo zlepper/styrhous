@@ -12,7 +12,7 @@ fn pod_log_viewer_keyboard_caret_after_arrow_down_snapshot() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -44,7 +44,7 @@ fn pod_log_viewer_keyboard_caret_after_arrow_up_snapshot() {
     let caret_has_focus_for_ui = caret_has_focus.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -53,7 +53,7 @@ fn pod_log_viewer_keyboard_caret_after_arrow_up_snapshot() {
             &mut close_requested,
         );
         *caret_has_focus_for_ui.borrow_mut() =
-            ctx.memory(|memory| memory.has_focus(egui::Id::new(("pod-log-caret", 1))));
+            ctx.memory(|memory| memory.has_focus(egui::Id::unique(("pod-log-caret", 1))));
     });
     components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
@@ -83,7 +83,7 @@ fn pod_log_viewer_keyboard_caret_snapshot() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),

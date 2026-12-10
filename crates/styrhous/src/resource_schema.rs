@@ -197,7 +197,7 @@ impl ResourceSchema {
         Ok(validator
             .iter_errors(&value)
             .map(|error| {
-                YamlDiagnostic::at_path(error.instance_path.to_string(), error.to_string())
+                YamlDiagnostic::at_path(error.instance_path().to_string(), error.to_string())
                     .locate_in(yaml)
             })
             .collect())
