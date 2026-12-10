@@ -316,8 +316,6 @@ fn sidebar_items_report_clicks_and_describe_their_counts() {
             },
             Vec::new(),
         );
-    components::test_support::setup_egui(&mut harness);
-    harness.set_size(vec2(320.0, 240.0));
     harness.run();
 
     assert_eq!(
@@ -366,8 +364,6 @@ fn sidebar_groups_report_expansion_and_long_labels_elide() {
             let _ = SideItem::group("Network", false).show(ui);
             let _ = SideItem::api_group(LONG, false).count(3).show(ui);
         });
-    components::test_support::setup_egui(&mut harness);
-    harness.set_size(vec2(320.0, 200.0));
     harness.run();
 
     assert_eq!(
@@ -412,8 +408,6 @@ fn kind_filter_takes_focus_on_g() {
             },
             String::new(),
         );
-    components::test_support::setup_egui(&mut harness);
-    harness.set_size(vec2(320.0, 80.0));
     harness.run();
     let focused = |harness: &Harness<'_, String>| {
         harness
@@ -456,8 +450,6 @@ fn side_item_lamp_marks_its_icon() {
                 },
             );
         });
-    components::test_support::setup_egui(&mut harness);
-    harness.set_size(vec2(size::SIDEBAR, 60.0));
     harness.run();
     harness.ui_harness("c09_sidebar/side_item_lamp");
 }
@@ -490,8 +482,6 @@ fn menu_below_a_trigger_opens_and_closes_on_click() {
             },
             None,
         );
-    components::test_support::setup_egui(&mut harness);
-    harness.set_size(vec2(320.0, 220.0));
     harness.run();
     let expanded = |harness: &Harness<'_, Option<&'static str>>| {
         harness

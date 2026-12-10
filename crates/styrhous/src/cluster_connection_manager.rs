@@ -51,11 +51,11 @@ pub(crate) mod kubeconfig;
 mod resource_data;
 mod resource_yaml;
 
-#[cfg(test)]
-pub(crate) use connection::log_stream_config;
 pub use connection::{
     Cluster, ClusterConnection, kubeconfig_context_references, reload_kubeconfig,
 };
+#[cfg(test)]
+pub(crate) use connection::{log_stream_config, without_client_retries};
 pub use discovery::{
     AvailableAksCluster, AvailableEksCluster, AvailableTailscaleCluster, AwsAccount, AwsProfile,
     ClusterDiscovery, ClusterDiscoveryTools, add_aks_cluster, add_eks_cluster,

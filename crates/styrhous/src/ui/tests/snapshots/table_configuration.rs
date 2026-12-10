@@ -193,13 +193,7 @@ fn resource_table_resizes_and_horizontally_scrolls() {
 
     let table_header = resource_table_name_header_left(&harness);
     harness.event(egui::Event::PointerMoved(table_header));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(-1_000.0, 0.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::NONE,
-    });
+    harness.event(components::test_support::wheel(egui::vec2(-1_000.0, 0.0)));
     harness.run_steps(2);
     harness.ui_harness(HarnessSnapshotOptions::one_pixel(
         "resource_tables/resource_table_column_configuration/resized_and_horizontally_scrolled",

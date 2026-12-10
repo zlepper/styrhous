@@ -228,7 +228,6 @@ fn line_numbers_of_seven_digits_and_more_fit_beside_the_time() {
             },
         ));
     });
-    components::test_support::setup_egui(&mut check);
     check.run();
     let layout = layout.borrow().expect("the layout was measured");
     assert!(layout.number_width >= 8.0 * layout.character_width - 0.01);

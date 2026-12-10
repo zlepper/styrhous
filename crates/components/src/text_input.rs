@@ -263,7 +263,7 @@ pub(crate) fn text_row(rect: Rect, margin: Margin) -> Rect {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::UiHarnessSnapshot;
+    use crate::test_support::{UiHarnessSnapshot, harness_builder};
 
     use egui_kittest::kittest::Queryable;
 
@@ -271,7 +271,7 @@ mod tests {
     fn snapshots_empty_filled_and_focused_inputs() {
         let mut empty_value = String::new();
         let mut filled_value = "Application".to_owned();
-        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             ui.set_width(320.0);
             TextInput::new(&mut empty_value)
                 .id_salt("empty-input")
@@ -284,8 +284,6 @@ mod tests {
                 .accessibility_label("Column header")
                 .show(ui);
         });
-        crate::test_support::setup_egui(&mut harness);
-
         harness.run();
         harness.ui_harness("text_inputs/snapshots_empty_filled_and_focused_inputs/unfocused");
 

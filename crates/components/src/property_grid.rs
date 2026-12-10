@@ -522,8 +522,6 @@ impl<'a> Copyable<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
-
     use egui_kittest::kittest::Queryable;
 
     #[test]
@@ -549,7 +547,6 @@ mod tests {
             },
             Vec::new(),
         );
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Copy UID").click();
         harness.run();
@@ -571,7 +568,6 @@ mod tests {
             ];
             let _ = PropertyGrid::new(&properties).show(ui);
         });
-        setup_egui(&mut harness);
         harness.run();
         let kind = harness.get_by_label("Kind").rect();
         let name = harness.get_by_label("Name").rect();
@@ -595,7 +591,6 @@ mod tests {
             ui.set_width(160.0);
             let _ = Copyable::new(VALUE).label("UID").show(ui);
         });
-        setup_egui(&mut harness);
         harness.run();
         let value = harness.get_by_label("Copy UID").rect().center();
         let copied = crate::test_support::click_and_collect_copies(&mut harness, value);

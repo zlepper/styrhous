@@ -371,7 +371,7 @@ fn resource_table_reflows_after_viewport_resize() {
         "resource_tables/resource_table_reflows_after_viewport_resize/resource_table_narrow",
     );
 
-    components::test_support::setup_egui(&mut harness);
+    harness.set_size(components::test_support::EGUI_TEST_SIZE);
     harness.run();
     harness.ui_harness(
         "resource_tables/resource_table_reflows_after_viewport_resize/resource_table_resized",

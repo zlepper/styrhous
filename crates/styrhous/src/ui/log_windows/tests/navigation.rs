@@ -19,7 +19,6 @@ fn completed_fully_loaded_logs_do_not_oscillate_at_the_bottom() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run();
 
     let bottom_offset = scroll_state
@@ -36,13 +35,10 @@ fn completed_fully_loaded_logs_do_not_oscillate_at_the_bottom() {
             .input_mut()
             .events
             .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
-        harness.input_mut().events.push(egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: egui::vec2(0.0, -120.0),
-            phase: egui::TouchPhase::Move,
-            source: egui::MouseWheelSource::Wheel,
-            modifiers: egui::Modifiers::default(),
-        });
+        harness
+            .input_mut()
+            .events
+            .push(components::test_support::wheel(egui::vec2(0.0, -120.0)));
         harness.step();
         let offset = scroll_state
             .borrow()
@@ -80,7 +76,6 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let initial_scroll = scroll_state
@@ -97,13 +92,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
         .inner_rect
         .center();
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 10_000.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, 10_000.0)));
     harness.run_steps(2);
     let scrolled_away_offset = scroll_state
         .borrow()
@@ -151,13 +140,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
     );
 
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -10_000.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, -10_000.0)));
     harness.run_steps(2);
 
     let reattached_offset = scroll_state
@@ -245,7 +228,6 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let initial_offset = scroll_state
@@ -262,13 +244,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
         .inner_rect
         .center();
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 10_000.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, 10_000.0)));
     harness.run_steps(2);
     assert!(!windows.borrow()[&1].tail.is_following());
 
@@ -421,7 +397,6 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let scroll_position = scroll_state
@@ -431,13 +406,7 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
         .inner_rect
         .center();
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 20.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, 20.0)));
     harness.run_steps(2);
     assert!(!windows.borrow()[&1].tail.is_following());
 
@@ -474,13 +443,7 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
         },
     );
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -24.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, -24.0)));
     harness.step();
     assert!(windows.borrow()[&1].tail.is_following());
 
@@ -593,7 +556,6 @@ fn problem_navigation_scrolls_the_viewer_and_snapshots_the_destination() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     window.borrow_mut().search.active_display_row = Some(511);
@@ -712,7 +674,6 @@ fn resolved_match_navigation_scrolls_the_viewer_and_snapshots_the_destination() 
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     {

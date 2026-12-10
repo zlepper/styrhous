@@ -542,7 +542,6 @@ pub fn well_frame(theme: &Theme) -> Frame {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
     use egui::epaint::{RectShape, Shape};
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
@@ -558,7 +557,6 @@ mod tests {
         let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| add(ui));
         });
-        setup_egui(&mut harness);
         harness.run();
         harness
     }
@@ -723,7 +721,6 @@ mod tests {
                 }
             });
         });
-        setup_egui(&mut harness);
         harness.run();
         let rects: Vec<Rect> = ARGS
             .iter()

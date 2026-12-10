@@ -351,7 +351,6 @@ fn problem_row_contents(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
 
@@ -383,7 +382,6 @@ mod tests {
             },
             (None, true),
         );
-        setup_egui(&mut harness);
         harness.run();
         harness
     }
@@ -420,7 +418,6 @@ mod tests {
             let mut open = true;
             let _ = ProblemsPanel::new("labels", &problems).show(ui, &mut open);
         });
-        setup_egui(&mut harness);
         harness.run();
         for line in [4, 7, 19] {
             harness.get_by_label(&format!("Ln {line}"));

@@ -17,7 +17,6 @@ fn clicking_a_log_row_focuses_the_keyboard_caret() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("clickable log line").click();
     harness.step();
@@ -56,7 +55,6 @@ fn hovering_a_log_row_uses_a_text_cursor() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let hover_position = harness.get_by_label("hoverable log line").rect().center();
     harness.event(egui::Event::PointerMoved(hover_position));
@@ -85,7 +83,6 @@ fn focused_log_caret_moves_between_rows_in_the_ui() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("first row").click();
     harness.step();
@@ -122,7 +119,6 @@ fn clicking_a_prefixed_log_row_places_the_caret_in_its_message() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let label = harness.get_by_label_contains("focused caret line");
     let character_width = label.rect().width() / "focused caret line".chars().count() as f32;
@@ -182,7 +178,6 @@ fn dragging_right_to_left_in_a_prefixed_log_row_keeps_the_caret_at_the_released_
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let label = harness.get_by_label_contains("--RELEASE--selected-text--ANCHOR--");
     let character_width = *character_width.borrow();
@@ -265,7 +260,6 @@ fn pressing_a_second_log_row_immediately_replaces_the_previous_caret() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("first log row").click();
     harness.step();
@@ -317,7 +311,6 @@ fn dragging_between_prefixed_log_rows_tracks_the_message_columns() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let character_width = *character_width.borrow();
     let first_label = harness.get_by_label(first_message);
@@ -393,17 +386,10 @@ fn clicking_a_horizontally_scrolled_log_row_uses_the_original_text_column() {
         *scroll_state_for_ui.borrow_mut() = Some(output.state);
         *viewport_for_ui.borrow_mut() = output.inner_rect;
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.event(egui::Event::PointerMoved(viewport.borrow().center()));
     harness.step();
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(-500.0, 0.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::NONE,
-    });
+    harness.event(components::test_support::wheel(egui::vec2(-500.0, 0.0)));
     harness.step();
     harness.run_steps(2);
 

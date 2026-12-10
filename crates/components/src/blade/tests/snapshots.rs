@@ -41,7 +41,6 @@ fn popup_option_overlapping_the_input_scrim_receives_a_pointer_click() {
         );
         *dismissed_for_ui.borrow_mut() = response.dismissed;
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     harness
@@ -106,7 +105,6 @@ fn snapshots_a_single_blade_and_its_visible_history() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness("blades/snapshots_a_single_blade_and_its_visible_history/single");
 
@@ -148,8 +146,6 @@ fn overlap_detection_ignores_intentionally_stacked_blade_layers() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
-
     for (id, title) in [(2, "Second"), (3, "Third")] {
         navigator.borrow_mut().push(TestBlade { id, title });
     }
@@ -192,8 +188,6 @@ fn snapshots_history_order_when_a_blade_returns_to_the_display_stack() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
-
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
         navigator.borrow_mut().push(TestBlade { id, title });
     }
@@ -223,7 +217,6 @@ fn snapshots_history_order_after_crossing_the_display_cap_repeatedly() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     for (id, title) in [
@@ -269,7 +262,6 @@ fn snapshots_an_interrupted_back_to_forward_transition() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -315,7 +307,6 @@ fn snapshots_an_interrupted_forward_to_back_transition() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -372,7 +363,6 @@ fn snapshots_a_reopened_stack_without_stale_layers() {
             );
         }
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     navigator.borrow_mut().take();
@@ -408,7 +398,6 @@ fn snapshots_restored_history_after_resizing_the_viewport() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
         navigator.borrow_mut().push(TestBlade { id, title });

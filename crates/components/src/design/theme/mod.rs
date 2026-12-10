@@ -71,7 +71,7 @@ pub use visuals::visuals;
 /// application fonts.
 ///
 /// Call this once when the egui context is created; the component test
-/// harness ([`crate::test_support::setup_egui`]) uses it too.
+/// harness ([`crate::test_support::harness_builder`]) uses it too.
 pub fn configure_default(ctx: &egui::Context) {
     super::fonts::install(ctx);
     switch(ctx, Arc::new(Theme::default()));

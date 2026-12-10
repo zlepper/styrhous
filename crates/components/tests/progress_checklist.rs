@@ -1,5 +1,5 @@
 use components::design::space;
-use components::test_support::{UiHarnessSnapshot, setup_egui};
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{ChecklistStep, ChecklistStepState, ProgressChecklist};
 use egui_kittest::kittest::Queryable;
 
@@ -19,7 +19,7 @@ fn every_step_state_has_an_icon_label_and_detail() {
         step("Load namespaces", ChecklistStepState::Pending, None),
         step("Open workspace", ChecklistStepState::Failed, None),
     ];
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(egui::vec2(400.0, 220.0))
         .build_ui(move |ui| {
             ui.add_space(space::S16);
@@ -28,8 +28,6 @@ fn every_step_state_has_an_icon_label_and_detail() {
                 ProgressChecklist::new("Connecting to dev", &steps).show(ui);
             });
         });
-    setup_egui(&mut harness);
-    harness.set_size(egui::vec2(400.0, 220.0));
     // The in-progress spinner keeps repainting.
     harness.run_steps(2);
 

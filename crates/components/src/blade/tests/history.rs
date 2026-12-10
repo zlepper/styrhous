@@ -22,7 +22,6 @@ fn discarded_forward_history_is_never_rendered_again() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third")] {
         navigator.borrow_mut().push(TestBlade { id, title });
@@ -87,7 +86,6 @@ fn snapshots_the_most_recently_rendered_stack_above_other_stacks() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness(
         "blades/snapshots_the_most_recently_rendered_stack_above_other_stacks/concurrent_stacks",
@@ -111,7 +109,6 @@ fn restored_history_keeps_focus_and_keyboard_navigation_on_the_active_blade() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
         navigator.borrow_mut().push(TestBlade { id, title });
@@ -152,7 +149,6 @@ fn snapshots_opening_and_forward_animation_frames() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -212,7 +208,6 @@ fn snapshots_history_overflow_delayed_removal_and_direct_two_step_back_animation
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -269,7 +264,6 @@ fn snapshots_custom_header_content_with_shared_controls() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness("blades/snapshots_custom_header_content_with_shared_controls/custom_header");
 }
@@ -296,7 +290,6 @@ fn only_the_two_most_recent_history_blades_are_rendered() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
         navigator.borrow_mut().push(TestBlade { id, title });
@@ -346,7 +339,6 @@ fn stable_content_ids_preserve_child_state_through_history_navigation() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     navigator.borrow_mut().push(TestBlade {
         id: 2,
@@ -389,7 +381,6 @@ fn content_ids_are_synthesized_from_stack_positions() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     navigator.borrow_mut().push(TestBlade {
         id: 2,
@@ -446,7 +437,6 @@ fn hidden_history_blades_restore_their_existing_child_state() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
@@ -508,7 +498,6 @@ fn inspector_style_blades_draw_their_own_header_and_navigate_through_it() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     harness.get_by_label("Body of Second");

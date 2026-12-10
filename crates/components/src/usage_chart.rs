@@ -569,7 +569,6 @@ mod tests {
                 .format(&format)
                 .show(ui);
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         let plot = harness.get_by_label("CPU over the last 10 minutes").rect();
         harness.hover_at(pos2(plot.center().x + 2.0, plot.center().y));

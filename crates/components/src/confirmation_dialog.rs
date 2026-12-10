@@ -336,7 +336,6 @@ mod tests {
             },
             DialogState::default(),
         );
-        crate::test_support::setup_egui(&mut harness);
         harness.state_mut().visible = true;
         harness.run();
 

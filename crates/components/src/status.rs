@@ -188,7 +188,7 @@ pub fn container_square(ui: &mut Ui, tone: Tone, label: &str) -> Response {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::install_distinct_role_theme;
+    use crate::test_support::{harness_builder, install_distinct_role_theme};
     use egui::epaint::{RectShape, Shape};
 
     use egui_kittest::kittest::Queryable;
@@ -221,7 +221,7 @@ mod tests {
 
     #[test]
     fn lit_lamps_glow_and_neutral_lamps_do_not() {
-        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             ui.horizontal(|ui| {
                 status_dot(ui, Tone::Success, "Available");
                 status_dot(ui, Tone::Neutral, "Offline");
@@ -245,10 +245,9 @@ mod tests {
 
     #[test]
     fn status_labels_put_the_lamp_before_the_words_in_a_line_box() {
-        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             StatusLabel::new("Running", Tone::Success).show(ui);
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         let label = harness.get_by_label("Running");
         let bounds = label.rect();
@@ -270,11 +269,10 @@ mod tests {
     /// How many accessibility nodes read `text` after hovering the status
     /// label reading it, in a 120 point wide column.
     fn nodes_after_hovering(text: &'static str) -> usize {
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.set_max_width(120.0);
             StatusLabel::new(text, Tone::Danger).show(ui);
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         harness.get_by_label(text).hover();
         harness.run();
@@ -297,7 +295,7 @@ mod tests {
 
     #[test]
     fn status_labels_in_an_egui_row_share_the_baseline_of_egui_labels() {
-        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new("api-pod").font(type_scale::BODY.font_id(ui.ctx())));
                 StatusLabel::new("Running", Tone::Success)
@@ -306,7 +304,6 @@ mod tests {
                     .show(ui);
             });
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         let neighbour = harness.get_by_label("api-pod").rect();
         let status = harness.get_by_label("Running").rect();
@@ -330,10 +327,9 @@ mod tests {
 
     #[test]
     fn a_lamp_on_its_own_is_read_as_its_words() {
-        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             status_dot(ui, Tone::Success, "Online");
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         let lamp = harness.get_by_label("Online");
         assert_eq!(lamp.rect().size(), Vec2::splat(size::STATUS_DOT));

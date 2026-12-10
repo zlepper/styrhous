@@ -184,11 +184,7 @@ pub(in crate::ui::tests::kind) fn latest_operation_failure(
 /// for a frame. Blades slide in and tables re-lay out as watches sync, so a
 /// real pointer click is only reliable on settled geometry.
 #[track_caller]
-pub(in crate::ui::tests::kind) fn wait_for_settled_clickable(
-    harness: &mut Harness<MyEguiApp<Worker>>,
-    label: &str,
-    max_ms: u64,
-) {
+fn wait_for_settled_clickable(harness: &mut Harness<MyEguiApp<Worker>>, label: &str, max_ms: u64) {
     use egui_kittest::kittest::{NodeT, Queryable};
     let mut previous_rect = None;
     wait_for_harness(
@@ -205,6 +201,20 @@ pub(in crate::ui::tests::kind) fn wait_for_settled_clickable(
         },
         max_ms,
     );
+}
+
+/// Clicks `label` with a real pointer click once it is enabled and settled
+/// ([`wait_for_settled_clickable`]), and runs the frame that handles it.
+#[track_caller]
+pub(in crate::ui::tests::kind) fn click_when_settled(
+    harness: &mut Harness<MyEguiApp<Worker>>,
+    label: &str,
+    max_ms: u64,
+) {
+    use egui_kittest::kittest::Queryable;
+    wait_for_settled_clickable(harness, label, max_ms);
+    harness.get_by_label(label).click();
+    harness.run_steps(1);
 }
 
 #[track_caller]

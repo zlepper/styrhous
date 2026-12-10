@@ -1,5 +1,5 @@
 use super::*;
-use crate::test_support::{UiHarnessSnapshot, primary_click, setup_egui};
+use crate::test_support::{UiHarnessSnapshot, harness_builder, primary_click};
 use egui::accesskit::{Role, Toggled};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
@@ -22,7 +22,7 @@ struct Settings {
 }
 
 fn labelled_controls(settings: Rc<RefCell<Settings>>) -> Harness<'static> {
-    let mut harness = crate::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(egui::vec2(420.0, 220.0))
         .build_ui(move |ui| {
             let mut settings = settings.borrow_mut();
@@ -40,7 +40,6 @@ fn labelled_controls(settings: Rc<RefCell<Settings>>) -> Harness<'static> {
             .show(ui);
             Switch::new(&mut settings.updates, "Check for updates automatically").show(ui);
         });
-    setup_egui(&mut harness);
     harness.run();
     harness
 }
@@ -116,7 +115,7 @@ fn controls_expose_their_role_and_checked_state() {
 fn a_mixed_checkbox_reports_mixed_and_leaves_the_update_to_its_caller() {
     let clicks = Rc::new(Cell::new(0));
     let counter = clicks.clone();
-    let mut harness = crate::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(egui::vec2(240.0, 40.0))
         .build_ui(move |ui| {
             if Checkbox::with_state(CheckState::Mixed, "All namespaces")
@@ -126,7 +125,6 @@ fn a_mixed_checkbox_reports_mixed_and_leaves_the_update_to_its_caller() {
                 counter.set(counter.get() + 1);
             }
         });
-    setup_egui(&mut harness);
     harness.run();
     assert_eq!(
         harness
@@ -144,14 +142,13 @@ fn a_mixed_checkbox_reports_mixed_and_leaves_the_update_to_its_caller() {
 fn space_toggles_a_focused_switch() {
     let on = Rc::new(Cell::new(false));
     let state = on.clone();
-    let mut harness = crate::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(egui::vec2(320.0, 40.0))
         .build_ui(move |ui| {
             let mut value = state.get();
             Switch::new(&mut value, "Check for updates automatically").show(ui);
             state.set(value);
         });
-    setup_egui(&mut harness);
     harness.run();
     harness
         .get_by_label("Check for updates automatically")
@@ -166,7 +163,7 @@ fn space_toggles_a_focused_switch() {
 fn disabled_controls_ignore_clicks() {
     let on = Rc::new(Cell::new(false));
     let state = on.clone();
-    let mut harness = crate::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(egui::vec2(320.0, 40.0))
         .build_ui(move |ui| {
             let mut value = state.get();
@@ -175,7 +172,6 @@ fn disabled_controls_ignore_clicks() {
                 .show(ui);
             state.set(value);
         });
-    setup_egui(&mut harness);
     harness.run();
     harness.get_by_label("Include terminated pods").click();
     harness.run();
@@ -186,7 +182,7 @@ fn disabled_controls_ignore_clicks() {
 fn radio_cards_select_on_a_click_anywhere_on_the_card_and_show_their_body() {
     let selected = Rc::new(Cell::new(0));
     let state = selected.clone();
-    let mut harness = crate::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(egui::vec2(520.0, 240.0))
         .build_ui(move |ui| {
             ui.spacing_mut().item_spacing.y = space::S12;
@@ -216,7 +212,6 @@ fn radio_cards_select_on_a_click_anywhere_on_the_card_and_show_their_body() {
                 }
             }
         });
-    setup_egui(&mut harness);
     harness.run();
     assert!(harness.query_by_label("alacritty -e {command}").is_none());
 

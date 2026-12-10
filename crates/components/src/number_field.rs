@@ -226,7 +226,7 @@ impl<'a> NumberField<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{UiHarnessSnapshot, setup_egui};
+    use crate::test_support::{UiHarnessSnapshot, harness_builder};
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
     use std::cell::RefCell;
@@ -242,7 +242,7 @@ mod tests {
         range: std::ops::RangeInclusive<i64>,
         steps: Rc<std::cell::Cell<usize>>,
     ) -> Harness<'static> {
-        let mut harness = crate::test_support::harness_builder()
+        let mut harness = harness_builder()
             .with_size(egui::vec2(200.0, 48.0))
             .build_ui(move |ui| {
                 let response = NumberField::new(&mut text.borrow_mut())
@@ -252,7 +252,6 @@ mod tests {
                     .show(ui);
                 steps.set(steps.get() + usize::from(response.stepped));
             });
-        setup_egui(&mut harness);
         harness.run();
         harness
     }

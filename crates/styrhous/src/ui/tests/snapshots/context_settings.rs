@@ -117,13 +117,7 @@ fn context_settings_tenth_context_can_be_scrolled_into_view_and_edited() {
         .rect()
         .center();
     harness.event(egui::Event::PointerMoved(first));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -1200.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: Default::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, -1200.0)));
     harness.run();
     let last = harness.get_by_label("Edit context docker-desktop").rect();
     assert!(
@@ -192,13 +186,7 @@ fn context_editor_scrolls_only_its_form_when_needed() {
             .get_by_role_and_label(egui::accesskit::Role::TextInput, "Badge")
             .rect();
         harness.event(egui::Event::PointerMoved(egui::pos2(1000.0, 250.0)));
-        harness.event(egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: egui::vec2(0.0, -1200.0),
-            phase: egui::TouchPhase::Move,
-            source: egui::MouseWheelSource::Wheel,
-            modifiers: Default::default(),
-        });
+        harness.event(components::test_support::wheel(egui::vec2(0.0, -1200.0)));
         harness.run();
         assert_eq!(harness.get_by_label("Edit context").rect(), header);
         assert_eq!(harness.get_by_label("Save changes").rect(), save);
@@ -496,13 +484,7 @@ fn context_settings_list_scrolls_at_a_shorter_window_height() {
         .rect()
         .center();
     harness.event(egui::Event::PointerMoved(position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -1600.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: Default::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, -1600.0)));
     harness.run();
     harness.get_by_label("10 contexts");
     harness.ui_harness("settings/contexts/scrolled_list_short_window");

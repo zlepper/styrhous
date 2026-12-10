@@ -3,7 +3,7 @@
 //! the worker results the editor really receives, then driven with keys and pointer clicks.
 
 use super::*;
-use components::test_support::{BOARD_SIZE, click_label, rest_pointer};
+use components::test_support::{BOARD_SIZE, click_label, harness_builder, rest_pointer};
 
 /// The UI state holding one editor, rendered the way its window renders it.
 struct BoardState {
@@ -17,27 +17,24 @@ const EDITOR_ID: u64 = 1;
 fn board_harness(editor: YamlEditorWindowState) -> Harness<'static, BoardState> {
     let mut ui = UiState::default();
     ui.yaml_editors.insert(editor.id, editor);
-    let mut harness = components::test_support::harness_builder()
-        .with_size(BOARD_SIZE)
-        .build_ui_state(
-            |ctx, state: &mut BoardState| {
-                state.ctx = Some(ctx.clone());
-                let editor = state
-                    .ui
-                    .yaml_editors
-                    .get_mut(&EDITOR_ID)
-                    .expect("the board's editor stays open");
-                // The harness insets its root; a window fills its viewport.
-                let mut screen = ctx.new_child(egui::UiBuilder::new().max_rect(ctx.content_rect()));
-                show_editor_window(&mut screen, editor, &mut state.commands);
-            },
-            BoardState {
-                ui,
-                commands: Vec::new(),
-                ctx: None,
-            },
-        );
-    components::test_support::setup_egui(&mut harness);
+    let mut harness = harness_builder().with_size(BOARD_SIZE).build_ui_state(
+        |ctx, state: &mut BoardState| {
+            state.ctx = Some(ctx.clone());
+            let editor = state
+                .ui
+                .yaml_editors
+                .get_mut(&EDITOR_ID)
+                .expect("the board's editor stays open");
+            // The harness insets its root; a window fills its viewport.
+            let mut screen = ctx.new_child(egui::UiBuilder::new().max_rect(ctx.content_rect()));
+            show_editor_window(&mut screen, editor, &mut state.commands);
+        },
+        BoardState {
+            ui,
+            commands: Vec::new(),
+            ctx: None,
+        },
+    );
     // See `snapshot_editor`: let the panels measure themselves with the theme.
     harness.run_steps(1);
     harness.run();

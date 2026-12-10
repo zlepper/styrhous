@@ -227,7 +227,6 @@ pub fn list_group<R>(ui: &mut Ui, add_rows: impl FnOnce(&mut ListGroup<'_>) -> R
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
 
@@ -252,7 +251,6 @@ mod tests {
             },
             0,
         );
-        setup_egui(&mut harness);
         harness.run();
         let row = harness.get_by_label("Contexts Display names 10 contexts");
         assert_eq!(row.rect().height(), size::LIST_ROW);
@@ -286,7 +284,6 @@ mod tests {
             },
             0,
         );
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Contexts").focus();
         harness.run();

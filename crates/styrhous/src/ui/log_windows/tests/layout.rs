@@ -1,6 +1,6 @@
 use super::*;
 use crate::ansi::AnsiStyleSpan;
-use components::test_support::distinct_role_theme;
+use components::test_support::{distinct_role_theme, wheel};
 
 #[test]
 fn horizontal_fragment_uses_byte_boundaries_for_utf8_text() {
@@ -162,13 +162,7 @@ fn wide_log_rows_are_not_wrapped_and_need_horizontal_scrolling() {
     let mut scroll_input = input();
     scroll_input.events = vec![
         egui::Event::PointerMoved(first_output.inner_rect.center()),
-        egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: egui::vec2(-120.0, 0.0),
-            phase: egui::TouchPhase::Move,
-            source: egui::MouseWheelSource::Wheel,
-            modifiers: egui::Modifiers::default(),
-        },
+        wheel(egui::vec2(-120.0, 0.0)),
     ];
     let mut second_scroll_output = None;
     let mut second_output_frame = context.run_ui(scroll_input, |context| {

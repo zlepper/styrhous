@@ -17,7 +17,6 @@ fn extra_mouse_buttons_do_not_navigate_without_available_history() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     for button in [egui::PointerButton::Extra1, egui::PointerButton::Extra2] {
@@ -56,7 +55,6 @@ fn extra_mouse_buttons_immediately_replace_blade_transitions() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -130,7 +128,6 @@ fn extra_mouse_buttons_navigate_only_the_topmost_blade_stack() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     harness.event(egui::Event::PointerButton {
@@ -184,7 +181,6 @@ fn extra_mouse_buttons_navigate_the_remaining_stack_after_the_foreground_closes(
             );
         }
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     *show_foreground.borrow_mut() = false;
@@ -221,7 +217,6 @@ fn extra_mouse_buttons_are_ignored_while_a_blade_is_closing() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     assert!(navigator.borrow_mut().begin_close());
@@ -265,7 +260,6 @@ fn body_receives_the_fixed_blade_content_width() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     assert_eq!(*observed_width.borrow(), Some(content_width(WIDTH)));
@@ -288,7 +282,6 @@ fn blade_scrolls_only_when_its_content_overflows() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     assert_eq!(
         harness

@@ -268,7 +268,6 @@ fn clicking_the_scrim_closes_the_switcher() {
 #[test]
 fn an_empty_kubeconfig_has_a_landing_page_and_an_empty_switcher() {
     let mut harness = application_harness::<MockWorker>();
-    harness.set_size(BOARD_SIZE);
     harness.run();
     harness.get_by_label("No contexts in your kubeconfig. Find clusters in your cloud accounts.");
     press_command(&mut harness, egui::Key::Num1);

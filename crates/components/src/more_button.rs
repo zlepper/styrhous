@@ -141,7 +141,7 @@ impl MoreButton {
 mod tests {
     use std::{cell::RefCell, rc::Rc};
 
-    use crate::test_support::UiHarnessSnapshot;
+    use crate::test_support::{UiHarnessSnapshot, harness_builder};
     use egui_kittest::kittest::Queryable;
 
     use super::*;
@@ -150,7 +150,7 @@ mod tests {
     fn more_button_actions_are_accessible_and_close_the_menu() {
         let selected_action = Rc::new(RefCell::new(None));
         let selected_action_in_ui = selected_action.clone();
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             MoreButton::new("More actions for coredns").show(ui, |menu| {
                 if menu.action("Edit").clicked() {
                     *selected_action_in_ui.borrow_mut() = Some("edit");
@@ -161,8 +161,6 @@ mod tests {
                 }
             });
         });
-
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("More actions for coredns").click();
         harness.run();
@@ -182,7 +180,7 @@ mod tests {
     fn more_button_supports_accessible_nested_actions() {
         let selected = Rc::new(RefCell::new(None));
         let selected_in_ui = selected.clone();
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             MoreButton::new("More actions for api-pod").show(ui, |menu| {
                 menu.submenu("View logs", |menu| {
                     if menu.action("api — Container").clicked() {
@@ -191,8 +189,6 @@ mod tests {
                 });
             });
         });
-
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("More actions for api-pod").click();
         harness.run();

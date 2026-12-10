@@ -531,8 +531,6 @@ pub fn paint_squiggle(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
-
     use egui_kittest::kittest::Queryable;
 
     #[test]
@@ -543,7 +541,6 @@ mod tests {
             let wider = CodeSurface::gutter_width(ui, 10_000);
             assert!((wider - size::CODE_GUTTER - char_width(ui)).abs() < 1e-3);
         });
-        setup_egui(&mut harness);
         harness.run();
     }
 
@@ -565,7 +562,6 @@ mod tests {
             },
             None,
         );
-        setup_egui(&mut harness);
         harness.run();
         let line = harness.get_by_label("second").rect();
         let caret = harness.state().expect("the second line has a caret");

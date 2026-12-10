@@ -22,11 +22,7 @@ pub(super) type AppHarness = Harness<'static, MyEguiApp<crate::worker::MockWorke
 const APP_MAX_STEPS: u64 = 8;
 
 pub(super) fn application_harness<W: WorkerTrait + 'static>() -> Harness<'static, MyEguiApp<W>> {
-    let mut harness = components::test_support::harness_builder()
-        .with_max_steps(APP_MAX_STEPS)
-        .build_eframe(|cc| MyEguiApp::<W>::new_for_test(cc));
-    components::test_support::setup_egui(&mut harness);
-    harness
+    application_harness_with_terminal()
 }
 
 pub(super) fn application_harness_with_state(
@@ -54,11 +50,9 @@ pub(super) fn application_harness_with_terminal<
     W: WorkerTrait + 'static,
     L: TerminalLauncher + 'static,
 >() -> Harness<'static, MyEguiApp<W, L>> {
-    let mut harness = components::test_support::harness_builder()
+    components::test_support::harness_builder()
         .with_max_steps(APP_MAX_STEPS)
-        .build_eframe(|cc| MyEguiApp::<W, L>::new_for_test(cc));
-    components::test_support::setup_egui(&mut harness);
-    harness
+        .build_eframe(|cc| MyEguiApp::<W, L>::new_for_test(cc))
 }
 
 pub(super) fn fixture_cluster(cluster_key: i32, name: &str) -> ClusterState {

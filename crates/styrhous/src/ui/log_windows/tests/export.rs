@@ -22,7 +22,6 @@ fn window_harness(window: PodLogWindowState, display_options: LogDisplayOptions)
         },
         (window, display_options),
     );
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(6);
     harness
 }

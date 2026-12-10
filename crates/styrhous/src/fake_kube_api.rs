@@ -143,16 +143,17 @@ impl FakeKubeApi {
         Self::start(|_| Reply::Stalled).await
     }
 
+    /// The URL this server answers on.
+    pub(crate) fn url(&self) -> String {
+        format!("http://{}", self.address)
+    }
+
     /// A `kube` configuration pointing at this server, without client-side
     /// retries, like the application's.
     pub(crate) fn config(&self) -> kube::Config {
-        let mut config = kube::Config::new(
-            format!("http://{}", self.address)
-                .parse()
-                .expect("the test server URL is valid"),
-        );
-        config.default_retry = false;
-        config
+        crate::cluster_connection_manager::without_client_retries(kube::Config::new(
+            self.url().parse().expect("the test server URL is valid"),
+        ))
     }
 
     pub(crate) fn client(&self) -> kube::Client {

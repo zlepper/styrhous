@@ -1,4 +1,4 @@
-viewport: width=1536.0 height=1024.0 points, pixels_per_point=1.0
+viewport: width=200.0 height=48.0 points, pixels_per_point=1.0
 Window state=[focused] rect=<none>
   GenericContainer rect=<none>
     GenericContainer rect=<none>

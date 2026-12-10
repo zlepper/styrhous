@@ -446,7 +446,9 @@ mod tests {
     #[test]
     fn dragging_a_grip_lifts_the_row_and_drops_it_at_the_gap() {
         use crate::TableRowBuilder;
-        use crate::test_support::{UiHarnessSnapshot, primary_press, primary_release};
+        use crate::test_support::{
+            UiHarnessSnapshot, harness_builder, primary_press, primary_release,
+        };
 
         use egui_kittest::kittest::Queryable;
         use std::cell::RefCell;
@@ -454,7 +456,7 @@ mod tests {
 
         let items = Rc::new(RefCell::new(vec!["Busybox", "Ubuntu", "Netshoot"]));
         let items_in_ui = items.clone();
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.set_max_width(392.0);
             ReorderableTable::new("presets")
                 .column("name", "Name", |col| col.fill_remaining())
@@ -467,7 +469,6 @@ mod tests {
                     },
                 );
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
 
         let grip = harness.get_by_label("Reorder Busybox").rect().center();

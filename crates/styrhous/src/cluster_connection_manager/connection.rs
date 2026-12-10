@@ -136,19 +136,34 @@ async fn build_client(config: kube::Config) -> Result<kube::Client> {
 
 /// Reads the kubeconfig and the certificate files it references for one context.
 async fn load_context_config(context_name: &str) -> Result<kube::Config> {
+    let context_name = context_name.to_owned();
+    run_blocking("creating the Kubernetes config", move || {
+        let kubeconfig = Kubeconfig::read()?;
+        // Nothing in it awaits I/O; it is async only by signature.
+        tokio::runtime::Handle::current().block_on(context_config(kubeconfig, &context_name))
+    })
+    .await
+}
+
+/// The client configuration of the context `context_name` in `kubeconfig`.
+async fn context_config(
+    kubeconfig: Kubeconfig,
+    context_name: &str,
+) -> std::result::Result<kube::Config, kube::config::KubeconfigError> {
     let options = KubeConfigOptions {
         context: Some(context_name.to_owned()),
         ..Default::default()
     };
-    let mut config = run_blocking("creating the Kubernetes config", move || {
-        // Nothing in it awaits I/O; it is async only by signature.
-        tokio::runtime::Handle::current().block_on(kube::Config::from_kubeconfig(&options))
-    })
-    .await?;
-    // kube retries 429, 503 and 504 replies for up to 15 attempts by default. Discovery and the
-    // watchers retry on their own schedule and report what is unavailable meanwhile.
+    let config = kube::Config::from_custom_kubeconfig(kubeconfig, &options).await?;
+    Ok(without_client_retries(config))
+}
+
+/// `config` without kube's client-side retries: kube retries 429, 503 and 504 replies for up
+/// to 15 attempts by default. Discovery and the watchers retry on their own schedule and
+/// report what is unavailable meanwhile.
+pub(crate) fn without_client_retries(mut config: kube::Config) -> kube::Config {
     config.default_retry = false;
-    Ok(config)
+    config
 }
 
 impl Debug for ClusterConnection {
@@ -337,6 +352,69 @@ mod tests {
 #[cfg(test)]
 mod kubeconfig_tests {
     use super::*;
+    use std::time::Duration;
+
+    #[tokio::test]
+    async fn a_context_missing_from_the_kubeconfig_has_no_config() {
+        let kubeconfig = Kubeconfig::from_yaml(
+            r#"
+apiVersion: v1
+kind: Config
+clusters: []
+users: []
+contexts: []
+"#,
+        )
+        .expect("the kubeconfig parses");
+
+        let error = context_config(kubeconfig, "removed")
+            .await
+            .expect_err("a context the kubeconfig no longer has");
+
+        assert!(error.to_string().contains("removed"), "{error}");
+    }
+
+    #[tokio::test]
+    async fn the_client_leaves_retrying_an_unavailable_server_to_its_callers() {
+        let api = crate::fake_kube_api::FakeKubeApi::start(|_| {
+            crate::fake_kube_api::Reply::json(
+                503,
+                r#"{"kind":"Status","apiVersion":"v1","status":"Failure","reason":"ServiceUnavailable","code":503}"#,
+            )
+        })
+        .await;
+        let kubeconfig = Kubeconfig::from_yaml(&format!(
+            r#"
+apiVersion: v1
+kind: Config
+clusters:
+- name: fake
+  cluster:
+    server: {}
+users:
+- name: anonymous
+  user: {{}}
+contexts:
+- name: fake
+  context:
+    cluster: fake
+    user: anonymous
+"#,
+            api.url()
+        ))
+        .expect("the kubeconfig parses");
+        let config = context_config(kubeconfig, "fake")
+            .await
+            .expect("the context has a config");
+        let client = kube::Client::try_from(config).expect("the client builds");
+
+        let version = tokio::time::timeout(Duration::from_secs(5), client.apiserver_version())
+            .await
+            .expect("the request fails without waiting to retry");
+
+        assert!(version.is_err());
+        assert_eq!(api.requests().len(), 1, "the 503 is not retried");
+    }
 
     #[test]
     fn a_context_carries_the_server_of_the_cluster_it_names() {

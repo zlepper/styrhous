@@ -6,7 +6,7 @@
 
 use components::design::theme::{self, ThemeExt, ThemeScope};
 use components::design::{radius, space, type_scale};
-use components::test_support::UiHarnessSnapshot;
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{
     Card, Combobox, Table, TableRowBuilder, TextInput, overlay_frame, popover_frame, raised_frame,
 };
@@ -163,9 +163,7 @@ fn gallery(ui: &mut Ui, values: &mut [String; 8]) {
 #[test]
 fn scoped_surfaces_gallery() {
     let mut values: [String; 8] = std::array::from_fn(|_| "value".to_owned());
-    let mut harness =
-        components::test_support::harness_builder().build_ui(move |ui| gallery(ui, &mut values));
-    components::test_support::setup_egui(&mut harness);
+    let mut harness = harness_builder().build_ui(move |ui| gallery(ui, &mut values));
     harness.run();
     harness
         .get_by_role_and_label(egui::accesskit::Role::ComboBox, "Blade card select")

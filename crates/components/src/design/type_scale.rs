@@ -1418,7 +1418,6 @@ mod tests {
                 Color32::WHITE,
             );
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         let single = harness.get_by_label("Container start");
         assert_eq!(single.accesskit_node().role(), egui::accesskit::Role::Label);

@@ -208,7 +208,6 @@ pub fn captioned(ui: &mut Ui, demo_height: f32, caption: &str, demo: impl FnOnce
 pub fn snapshot_board(name: &str, scene: impl FnMut(&mut Ui) + 'static) {
     use super::UiHarnessSnapshot as _;
     let mut harness = crate::test_support::harness_builder().build_ui(scene);
-    super::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness(format!("boards/{name}"));
 }

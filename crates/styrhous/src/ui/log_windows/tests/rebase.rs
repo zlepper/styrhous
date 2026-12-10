@@ -61,27 +61,23 @@ fn pod_log_viewer_rebase_keeps_scrolled_wide_text_in_place() {
         *rendered_scroll_offset_for_ui.borrow_mut() = output.state.clamped_offset();
         *rendered_scroll_id_for_ui.borrow_mut() = Some(output.id);
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness
         .input_mut()
         .events
         .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
     harness.step();
-    harness.input_mut().events.push(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::Vec2::ZERO,
-        phase: egui::TouchPhase::Start,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
-    harness.input_mut().events.push(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(-600.0, -700.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness
+        .input_mut()
+        .events
+        .push(components::test_support::wheel_in_phase(
+            egui::Vec2::ZERO,
+            egui::TouchPhase::Start,
+        ));
+    harness
+        .input_mut()
+        .events
+        .push(components::test_support::wheel(egui::vec2(-600.0, -700.0)));
     harness.run_steps(3);
 
     // Snap the fixture to a physical-pixel x offset before capturing the
@@ -194,13 +190,10 @@ fn pod_log_viewer_rebase_keeps_scrolled_wide_text_in_place() {
         .events
         .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
     harness.step();
-    harness.input_mut().events.push(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 10_000.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Wheel,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness
+        .input_mut()
+        .events
+        .push(components::test_support::wheel(egui::vec2(0.0, 10_000.0)));
     harness.run_steps(3);
     let history_scroll_offset = *rendered_scroll_offset.borrow();
     assert!(

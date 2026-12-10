@@ -8,7 +8,7 @@ use components::icons::Icon;
 use components::test_support::board::{
     BoardHeader, board, cell, column, row, section, snapshot_board,
 };
-use components::test_support::{UiHarnessSnapshot, setup_egui};
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{Banner, Callout, EmptyState, Spinner, TOAST_WIDTH, Toast};
 use egui::{Align, Layout, Ui, vec2};
 use egui_kittest::Harness;
@@ -161,7 +161,7 @@ fn toast_and_banner_report_their_buttons() {
         banner_action: bool,
         banner_dismissed: bool,
     }
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(vec2(720.0, 240.0))
         .build_ui_state(
             |ui, clicks: &mut Clicks| {
@@ -182,8 +182,6 @@ fn toast_and_banner_report_their_buttons() {
             },
             Clicks::default(),
         );
-    setup_egui(&mut harness);
-    harness.set_size(vec2(720.0, 240.0));
     harness.run();
     harness.ui_harness("feedback/toast_and_banner");
 
@@ -205,7 +203,7 @@ fn toast_and_banner_report_their_buttons() {
 /// area it replaces.
 #[test]
 fn empty_state_centres_and_reports_its_action() {
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(vec2(480.0, 320.0))
         .build_ui_state(
             |ui, retried: &mut bool| {
@@ -218,8 +216,6 @@ fn empty_state_centres_and_reports_its_action() {
             },
             false,
         );
-    setup_egui(&mut harness);
-    harness.set_size(vec2(480.0, 320.0));
     harness.run();
     harness.ui_harness("feedback/empty_state_error");
     let title = harness.get_by_label("Couldn’t watch pods").rect();
@@ -241,7 +237,7 @@ fn canvas(ui: &Ui) {
 /// other, as long as each has its own id.
 #[test]
 fn toasts_with_the_same_title_dismiss_independently() {
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(vec2(480.0, 320.0))
         .build_ui_state(
             |ui, dismissed: &mut Vec<usize>| {
@@ -258,8 +254,6 @@ fn toasts_with_the_same_title_dismiss_independently() {
             },
             Vec::new(),
         );
-    setup_egui(&mut harness);
-    harness.set_size(vec2(480.0, 320.0));
     harness.run();
     let dismisses = harness.get_all_by_label("Dismiss").collect::<Vec<_>>();
     assert_eq!(dismisses.len(), 2);
@@ -273,7 +267,7 @@ fn toasts_with_the_same_title_dismiss_independently() {
 #[test]
 fn alert_callouts_are_alerts_named_by_their_title() {
     use egui_kittest::kittest::NodeT;
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(vec2(480.0, 240.0))
         .build_ui(|ui| {
             Callout::new(Tone::Danger, "The Kubernetes API rejected this resource")
@@ -281,7 +275,6 @@ fn alert_callouts_are_alerts_named_by_their_title() {
                 .show(ui);
             Callout::new(Tone::Info, "Use {command} as the placeholder").show(ui);
         });
-    setup_egui(&mut harness);
     harness.run();
     harness.get_by_role_and_label(
         egui::accesskit::Role::Alert,
@@ -309,21 +302,17 @@ fn toast_stack_stays_on_its_corner_as_toasts_arrive() {
 
     const WINDOW: egui::Vec2 = vec2(480.0, 320.0);
     let stack = |toasts: Vec<&'static str>| {
-        let mut harness = components::test_support::harness_builder()
-            .with_size(WINDOW)
-            .build_ui_state(
-                |ui, toasts: &mut Vec<&'static str>| {
-                    canvas(ui);
-                    show_toast_stack(ui.ctx(), egui::Id::unique("toasts"), |ui| {
-                        for title in toasts.iter() {
-                            let _ = Toast::new(Tone::Success, title).show(ui);
-                        }
-                    });
-                },
-                toasts,
-            );
-        setup_egui(&mut harness);
-        harness.set_size(WINDOW);
+        let mut harness = harness_builder().with_size(WINDOW).build_ui_state(
+            |ui, toasts: &mut Vec<&'static str>| {
+                canvas(ui);
+                show_toast_stack(ui.ctx(), egui::Id::unique("toasts"), |ui| {
+                    for title in toasts.iter() {
+                        let _ = Toast::new(Tone::Success, title).show(ui);
+                    }
+                });
+            },
+            toasts,
+        );
         harness.run();
         harness
     };

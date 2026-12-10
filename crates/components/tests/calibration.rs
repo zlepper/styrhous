@@ -11,7 +11,7 @@ use components::design::theme::{Theme, ThemeExt};
 use components::design::type_scale::{self, TextRole, Weight};
 use components::design::{radius, size, stroke};
 use components::icons::Icon;
-use components::test_support::{UiHarnessSnapshot, setup_egui};
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{BoxLook, paint_box, paint_radio};
 use egui::{Color32, CornerRadius, Painter, Rect, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
 
@@ -374,8 +374,7 @@ fn calibration_scene(ui: &mut Ui) {
 
 #[test]
 fn calibration_board_matches_the_design_apis() {
-    let mut harness = components::test_support::harness_builder().build_ui(calibration_scene);
-    setup_egui(&mut harness);
+    let mut harness = harness_builder().build_ui(calibration_scene);
     harness.run();
     harness.ui_harness("calibration/harbour_calibration");
 }
@@ -385,10 +384,9 @@ fn calibration_board_matches_the_design_apis() {
 /// device scale factor of 2.
 #[test]
 fn calibration_board_at_2x() {
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_pixels_per_point(2.0)
         .build_ui(calibration_scene);
-    setup_egui(&mut harness);
     harness.run();
     assert_eq!(
         harness

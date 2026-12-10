@@ -478,8 +478,6 @@ mod tests {
 
     #[test]
     fn completion_reports_hover_and_click_and_elides_long_options() {
-        use crate::test_support::setup_egui;
-
         use egui_kittest::kittest::Queryable;
         let long = "a-very-long-option-name-that-cannot-fit-the-completion-popover-width";
         let mut harness = crate::test_support::harness_builder().build_ui_state(
@@ -498,7 +496,6 @@ mod tests {
             },
             (None, None),
         );
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Insert: ReadWrite").hover();
         harness.run();

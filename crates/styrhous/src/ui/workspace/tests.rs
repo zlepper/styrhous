@@ -165,7 +165,6 @@ fn command_f_focuses_resource_search_input() {
             show_resource_search(ui, &mut search_for_ui.borrow_mut(), "pods", 300.0);
         });
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run();
     harness.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::F);
     harness.run();

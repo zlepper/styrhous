@@ -309,7 +309,6 @@ fn deployment_editor_completes_match_labels_in_a_selector() {
             commands: Vec::new(),
         },
     );
-    components::test_support::setup_egui(&mut snapshot_harness);
     snapshot_harness.run();
 
     let text_edit_id = egui::Id::unique(("yaml-editor-text", editor_id));

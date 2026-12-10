@@ -161,11 +161,9 @@ mod tests {
     use egui_kittest::Harness;
 
     fn harness(spinner: impl Fn() -> Spinner + 'static) -> Harness<'static> {
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        crate::test_support::harness_builder().build_ui(move |ui| {
             spinner().show(ui);
-        });
-        crate::test_support::setup_egui(&mut harness);
-        harness
+        })
     }
 
     #[test]

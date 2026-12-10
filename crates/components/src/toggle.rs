@@ -726,17 +726,16 @@ mod tests {
     use std::rc::Rc;
 
     use super::*;
-    use crate::test_support::{UiHarnessSnapshot, setup_egui};
+    use crate::test_support::{UiHarnessSnapshot, harness_builder};
     use egui::accesskit::Toggled;
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
     fn harness(add: impl FnMut(&mut Ui) + 'static) -> Harness<'static> {
         let mut add = add;
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| add(ui));
         });
-        setup_egui(&mut harness);
         harness.run();
         harness
     }
@@ -981,7 +980,7 @@ mod tests {
     fn neighbouring_segmented_thumbs_settle_on_their_own_options() {
         let picks = Rc::new(RefCell::new((0, 0)));
         let state = picks.clone();
-        let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| {
                 let (mut first, mut second) = *state.borrow();
                 Segmented::new(&mut first)
@@ -995,7 +994,6 @@ mod tests {
                 *state.borrow_mut() = (first, second);
             });
         });
-        setup_egui(&mut harness);
         // Keep egui's animations on so the thumbs slide.
         harness
             .ctx
@@ -1024,7 +1022,7 @@ mod tests {
 
     #[test]
     fn hovered_toggles_and_segments_by_real_interaction() {
-        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             ui.horizontal(|ui| {
                 ButtonGroup::new("View options")
                     .toggle(ToggleButton::icon(Icon::NumberedList, "Line numbers", true))
@@ -1039,7 +1037,6 @@ mod tests {
                     .show(ui);
             });
         });
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Timestamps").hover();
         harness.run();

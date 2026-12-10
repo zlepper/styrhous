@@ -21,7 +21,6 @@ fn pod_log_viewer_keyboard_caret_after_arrow_down_snapshot() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("first row").click();
     harness.step();
@@ -55,7 +54,6 @@ fn pod_log_viewer_keyboard_caret_after_arrow_up_snapshot() {
         *caret_has_focus_for_ui.borrow_mut() =
             ctx.memory(|memory| memory.has_focus(egui::Id::unique(("pod-log-caret", 1))));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("second row").click();
     harness.step();
@@ -92,7 +90,6 @@ fn pod_log_viewer_keyboard_caret_snapshot() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let label = harness.get_by_label_contains("focused caret line");
     let character_width = label.rect().width()

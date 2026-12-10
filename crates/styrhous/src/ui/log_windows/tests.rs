@@ -4,7 +4,7 @@ use crate::resource_table::ContainerKind;
 use crate::ui::clock::{self, WallClock};
 use crate::ui::log_state::apply_store_result;
 use crate::worker::{MockWorker, PodLogStreamTarget};
-use components::test_support::UiHarnessSnapshot;
+use components::test_support::{UiHarnessSnapshot, harness_builder, wheel};
 use egui_kittest::{Harness, kittest::Queryable};
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -51,7 +51,7 @@ fn window_harness_at(
     let display_options = Rc::new(RefCell::new(display_options));
     let (window_for_ui, options_for_ui) = (window.clone(), display_options.clone());
     let store_for_ui = log_store.clone();
-    let mut harness = components::test_support::harness_builder()
+    let mut harness = harness_builder()
         .with_size(size)
         .with_step_dt(0.05)
         .build_ui(move |ui| {
@@ -66,8 +66,6 @@ fn window_harness_at(
                 &mut false,
             );
         });
-    components::test_support::setup_egui(&mut harness);
-    harness.set_size(size);
     harness.run_steps(3);
     (harness, window, display_options)
 }
@@ -206,7 +204,7 @@ fn log_instance_selector_requests_previous() {
     let window = Rc::new(RefCell::new(log_window(&["one line"])));
     let rendered_window = window.clone();
     let log_store = LogStoreService::default();
-    let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         show_log_window(
             ui,
             &mut rendered_window.borrow_mut(),
@@ -215,7 +213,6 @@ fn log_instance_selector_requests_previous() {
             &mut false,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run();
     let previous = harness.get_by_label("Previous");
     previous.click();
@@ -245,7 +242,7 @@ fn requested_log_instance_is_switched_by_the_window_render_flow() {
     let rendered_state = state.clone();
     let rendered_commands = commands.clone();
     let rendered_store = log_store.clone();
-    let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         show(
             ui.ctx(),
             &mut rendered_state.borrow_mut(),
@@ -253,7 +250,6 @@ fn requested_log_instance_is_switched_by_the_window_render_flow() {
             &mut rendered_commands.borrow_mut(),
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run();
     assert!(state.borrow().log_windows[&1].store_opened);
 
@@ -418,7 +414,7 @@ fn snapshot_window_with_display_options(
     display_options: LogDisplayOptions,
 ) {
     snapshot_window_after_horizontal_scroll_with_display_options(
-        components::test_support::harness_builder(),
+        harness_builder(),
         window,
         name,
         0.0,
@@ -433,7 +429,7 @@ fn snapshot_initial_spool_window(
     display_options: LogDisplayOptions,
 ) {
     snapshot_window_after_horizontal_scroll_with_display_options(
-        components::test_support::harness_builder(),
+        harness_builder(),
         window,
         name,
         0.0,
@@ -448,7 +444,7 @@ fn snapshot_window_after_horizontal_scroll(
     horizontal_offset: f32,
 ) {
     snapshot_window_after_horizontal_scroll_with_display_options(
-        components::test_support::harness_builder(),
+        harness_builder(),
         window,
         name,
         horizontal_offset,
@@ -461,7 +457,7 @@ fn snapshot_window_after_horizontal_scroll(
 /// which egui draws as missing-glyph boxes.
 fn snapshot_window_with_missing_glyphs(window: PodLogWindowState, name: &str) {
     snapshot_window_after_horizontal_scroll_with_display_options(
-        components::test_support::harness_builder().allow_missing_glyphs(),
+        harness_builder().allow_missing_glyphs(),
         window,
         name,
         0.0,
@@ -490,7 +486,6 @@ fn snapshot_window_after_horizontal_scroll_with_display_options(
             &mut close_requested,
         )
     });
-    components::test_support::setup_egui(&mut harness);
     if settle {
         harness.run_steps(6);
     } else {
@@ -504,13 +499,10 @@ fn snapshot_window_after_horizontal_scroll_with_display_options(
             .events
             .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
         harness.step();
-        harness.input_mut().events.push(egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: egui::vec2(-horizontal_offset, 0.0),
-            phase: egui::TouchPhase::Move,
-            source: egui::MouseWheelSource::Wheel,
-            modifiers: egui::Modifiers::default(),
-        });
+        harness
+            .input_mut()
+            .events
+            .push(wheel(egui::vec2(-horizontal_offset, 0.0)));
         harness.step();
         // The wheel event updates ScrollArea state during this frame. Draw
         // a couple more frames so the virtual text fragment observes the

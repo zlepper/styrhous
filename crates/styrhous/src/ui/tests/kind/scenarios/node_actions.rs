@@ -132,11 +132,8 @@ fn wait_for_cordon_shown(
 /// Opens the row menu of `node_name` and clicks `item` in it.
 fn click_node_menu_item(harness: &mut Harness<MyEguiApp<Worker>>, node_name: &str, item: &str) {
     let more = format!("More actions for {node_name}");
-    wait_for_settled_clickable(harness, &more, NODE_ACTION_TIMEOUT_MS);
-    harness.get_by_label(&more).click();
-    wait_for_settled_clickable(harness, item, 5_000);
-    harness.get_by_label(item).click();
-    harness.run_steps(1);
+    click_when_settled(harness, &more, NODE_ACTION_TIMEOUT_MS);
+    click_when_settled(harness, item, 5_000);
 }
 
 /// Waits for the newest outcome titled `title` about `node_name` and returns its details.
@@ -311,9 +308,7 @@ fn test_node_cordon_and_drain_integration() {
 
     let (mut harness, cluster_key) = connected_kind_harness();
     let more = format!("More actions for {node_name}");
-    wait_for_settled_clickable(&mut harness, "Nodes", NODE_ACTION_TIMEOUT_MS);
-    harness.get_by_label("Nodes").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Nodes", NODE_ACTION_TIMEOUT_MS);
     let node_resource = crate::resource_handlers::node::api_resource();
     wait_for_resource_sync(&mut harness, cluster_key, &node_resource, None);
     wait_for(
@@ -355,9 +350,7 @@ fn test_node_cordon_and_drain_integration() {
         Some(node_name.as_str()),
         "Drain… asks for confirmation first"
     );
-    wait_for_settled_clickable(&mut harness, "Drain", 5_000);
-    harness.get_by_label("Drain").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Drain", 5_000);
     let details = wait_for_node_outcome(&mut harness, cluster_key, &node_name, "Node drained");
     assert_eq!(
         details.as_deref(),

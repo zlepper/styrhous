@@ -316,7 +316,6 @@ fn bars_keep_their_sides_apart() {
         },
         Rect::NOTHING,
     );
-    components::test_support::setup_egui(&mut harness);
     harness.run();
     let bar = *harness.state();
     let leading = harness.get_by_label("leading").rect();
@@ -356,7 +355,6 @@ fn bars_relayout_when_the_trailing_side_changes() {
         },
         (Rect::NOTHING, Some("Short")),
     );
-    components::test_support::setup_egui(&mut harness);
     harness.run();
     let bar = harness.state().0;
     assert_eq!(

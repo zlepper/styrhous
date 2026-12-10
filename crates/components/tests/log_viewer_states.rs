@@ -9,7 +9,7 @@ use std::rc::Rc;
 
 use components::design::size;
 use components::design::theme::{ThemeExt, Tone};
-use components::test_support::{UiHarnessSnapshot, setup_egui};
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{
     CodeColor, CodeSpan, EmptyState, FloatingToolbar, LogHeader, LogLevel, LogLine, LogStream,
     ProblemTick, ProblemTicks, SourcePill, ToggleButton, VolumeBar, VolumeBars, VolumeStrip,
@@ -20,12 +20,7 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
 fn harness<'a>(size: egui::Vec2, scene: impl FnMut(&mut Ui) + 'a) -> Harness<'a> {
-    let mut harness = components::test_support::harness_builder()
-        .with_size(size)
-        .build_ui(scene);
-    setup_egui(&mut harness);
-    harness.set_size(size);
-    harness
+    harness_builder().with_size(size).build_ui(scene)
 }
 
 #[test]
