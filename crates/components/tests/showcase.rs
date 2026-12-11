@@ -9,14 +9,14 @@ use std::collections::HashSet;
 use components::design::theme::ThemeExt;
 use components::design::type_scale;
 use components::icons::Icon;
-use components::test_support::UiHarnessSnapshot;
 use components::test_support::board::{BoardHeader, board, cell, column, row};
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{
     Button, ButtonSize, ButtonVariant, CheckState, Combobox, SortDirection, SortState, Table,
     TableRowBuilder, Tabs,
 };
 use egui::{Align, Layout, Ui, Vec2};
-use egui_kittest::{Harness, kittest::Queryable};
+use egui_kittest::kittest::Queryable;
 
 struct Person {
     name: &'static str,
@@ -54,12 +54,8 @@ fn showcase_title(ui: &mut egui::Ui, title: &str) {
     ui.add_space(12.0);
 }
 
-fn apply_reference_theme(harness: &mut Harness<'_>) {
-    components::test_support::setup_egui(harness);
-}
-
 fn show_people_table(ui: &mut egui::Ui, people: &[Person]) {
-    Table::new(ui.id().with("people-table"))
+    Table::new(ui.scope_id().with("people-table"))
         .column("name", "Name", |column| column.initial_width(150.0))
         .column("role", "Role", |column| column.initial_width(100.0))
         .show(ui, people, |ui, person, column_index| {
@@ -74,9 +70,7 @@ fn show_people_table(ui: &mut egui::Ui, people: &[Person]) {
 
 #[test]
 fn showcase_buttons() {
-    let mut harness = Harness::new_ui(show_buttons_showcase);
-
-    apply_reference_theme(&mut harness);
+    let mut harness = harness_builder().build_ui(show_buttons_showcase);
     harness.run();
     harness.ui_harness("showcase/showcase_buttons/buttons");
 }
@@ -205,7 +199,7 @@ fn show_buttons_showcase(ui: &mut Ui) {
 
 #[test]
 fn showcase_comboboxes() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = harness_builder().build_ui(|ui| {
         showcase_title(ui, "Comboboxes");
 
         Combobox::from_label("Empty selection")
@@ -256,8 +250,6 @@ fn showcase_comboboxes() {
                 combobox.item(person.name, person.name == "Emily Selman");
             });
     });
-
-    apply_reference_theme(&mut harness);
     harness.run();
     harness
         .get_by_role_and_label(egui::accesskit::Role::ComboBox, "Multi-select")
@@ -268,7 +260,7 @@ fn showcase_comboboxes() {
 
 #[test]
 fn showcase_tables() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = harness_builder().build_ui(|ui| {
         showcase_title(ui, "Tables");
         ui.columns(2, |columns| {
             columns[0].label(egui::RichText::new("Standard").strong());
@@ -338,15 +330,13 @@ fn showcase_tables() {
                 );
         });
     });
-
-    apply_reference_theme(&mut harness);
     harness.run();
     harness.ui_harness("showcase/showcase_tables/tables");
 }
 
 #[test]
 fn showcase_tabs() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = harness_builder().build_ui(|ui| {
         showcase_title(ui, "Tabs");
         ui.label(egui::RichText::new("Text tabs").strong());
         Tabs::new("showcase-text-tabs").show(ui, |tabs| {
@@ -375,8 +365,6 @@ fn showcase_tabs() {
             });
         });
     });
-
-    apply_reference_theme(&mut harness);
     harness.run();
     harness.ui_harness("showcase/showcase_tabs/tabs");
 }

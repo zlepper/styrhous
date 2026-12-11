@@ -25,7 +25,7 @@ fn property_grid_in_two_columns() {
         Card::new().show(ui, |ui| {
             let properties = [
                 Property::text("Name", "coredns-66bc5c9577-ffw2s-with-a-very-long-suffix"),
-                Property::link("Node", "kind-control-plane", Id::new("node")),
+                Property::link("Node", "kind-control-plane", Id::unique("node")),
                 Property::unavailable("Pod IP"),
                 Property::status("Status", "Pending", Tone::Warning),
                 Property::mono("Image", "registry.k8s.io/coredns/coredns:v1.11.1").copyable(),

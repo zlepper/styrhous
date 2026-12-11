@@ -191,7 +191,7 @@ impl<'a> SearchPill<'a> {
             regex: None,
             status: SearchStatus::Idle,
             request_focus: false,
-            id_salt: egui::Id::new("search-pill"),
+            id_salt: egui::Id::unique("search-pill"),
             placeholder: "Find a pod, label or /regex/".to_owned(),
             accessibility_label: "Search".to_owned(),
             width: size::SEARCH_PILL,
@@ -223,7 +223,7 @@ impl<'a> SearchPill<'a> {
 
     /// A stable ID salt for the pill's state.
     pub fn id_salt(mut self, id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id_salt = egui::Id::new(id_salt);
+        self.id_salt = egui::Id::unique(id_salt);
         self
     }
 
@@ -334,7 +334,7 @@ impl ScopePill {
     fn new(scope: Scope) -> Self {
         Self {
             scope,
-            id_salt: egui::Id::new("scope-pill"),
+            id_salt: egui::Id::unique("scope-pill"),
             width: size::SCOPE_PILL,
             forced_state: None,
         }
@@ -364,7 +364,7 @@ impl ScopePill {
 
     /// A stable ID salt for the pill's combobox.
     pub fn id_salt(mut self, id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id_salt = egui::Id::new(id_salt);
+        self.id_salt = egui::Id::unique(id_salt);
         self
     }
 

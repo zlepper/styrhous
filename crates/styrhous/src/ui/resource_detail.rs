@@ -405,9 +405,9 @@ impl GlobalBladeEffect for ResourceDetailEffect {
 #[allow(clippy::items_after_test_module)]
 mod tests {
     use super::*;
-    use components::test_support::{UiHarnessSnapshot, setup_egui};
+    use components::test_support::{UiHarnessSnapshot, harness_builder};
     use egui::accesskit::Role;
-    use egui_kittest::Harness;
+
     use egui_kittest::kittest::Queryable;
 
     fn container(requests: PodResourceThresholds) -> PodContainerDetail {
@@ -524,7 +524,7 @@ mod tests {
                 optional: false,
             },
         }];
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.push_id("first-resource", |ui| {
                 let secret_reveal_scope =
                     ui.make_persistent_id(("environment-variable-secret-scope", "app"));
@@ -536,7 +536,6 @@ mod tests {
                 environment_variables(ui, secret_reveal_scope, &second_variables);
             });
         });
-        setup_egui(&mut harness);
         harness.run();
 
         assert!(harness.query_by_label("first-secret").is_none());
@@ -619,7 +618,7 @@ mod tests {
                 source: crate::resource_detail::PodEnvironmentVariableSource::Unspecified,
             },
         ];
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.set_max_width(560.0);
             environment_variables(
                 ui,
@@ -627,7 +626,6 @@ mod tests {
                 &variables,
             );
         });
-        setup_egui(&mut harness);
         harness.run();
 
         harness.get_by_label("8 variables");

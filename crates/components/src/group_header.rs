@@ -140,7 +140,7 @@ impl<'a> GroupHeader<'a> {
         let enabled = ui.is_enabled();
         chip.widget_info(|| {
             egui::WidgetInfo::labeled(
-                egui::WidgetType::Button,
+                egui::accesskit::Role::Button,
                 enabled,
                 format!("{verb} {}", self.name),
             )

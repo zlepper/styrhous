@@ -8,7 +8,7 @@ fn clicking_a_log_row_focuses_the_keyboard_caret() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -17,7 +17,6 @@ fn clicking_a_log_row_focuses_the_keyboard_caret() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("clickable log line").click();
     harness.step();
@@ -47,7 +46,7 @@ fn hovering_a_log_row_uses_a_text_cursor() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -56,7 +55,6 @@ fn hovering_a_log_row_uses_a_text_cursor() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let hover_position = harness.get_by_label("hoverable log line").rect().center();
     harness.event(egui::Event::PointerMoved(hover_position));
@@ -76,7 +74,7 @@ fn focused_log_caret_moves_between_rows_in_the_ui() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -85,7 +83,6 @@ fn focused_log_caret_moves_between_rows_in_the_ui() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("first row").click();
     harness.step();
@@ -113,7 +110,7 @@ fn clicking_a_prefixed_log_row_places_the_caret_in_its_message() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -122,7 +119,6 @@ fn clicking_a_prefixed_log_row_places_the_caret_in_its_message() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let label = harness.get_by_label_contains("focused caret line");
     let character_width = label.rect().width() / "focused caret line".chars().count() as f32;
@@ -172,7 +168,7 @@ fn dragging_right_to_left_in_a_prefixed_log_row_keeps_the_caret_at_the_released_
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         *character_width_for_ui.borrow_mut() = log_character_width(ctx.ctx());
         show_log_window(
             ctx,
@@ -182,7 +178,6 @@ fn dragging_right_to_left_in_a_prefixed_log_row_keeps_the_caret_at_the_released_
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let label = harness.get_by_label_contains("--RELEASE--selected-text--ANCHOR--");
     let character_width = *character_width.borrow();
@@ -256,7 +251,7 @@ fn pressing_a_second_log_row_immediately_replaces_the_previous_caret() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -265,7 +260,6 @@ fn pressing_a_second_log_row_immediately_replaces_the_previous_caret() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.get_by_label("first log row").click();
     harness.step();
@@ -307,7 +301,7 @@ fn dragging_between_prefixed_log_rows_tracks_the_message_columns() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         *character_width_for_ui.borrow_mut() = log_character_width(ctx.ctx());
         show_log_window(
             ctx,
@@ -317,7 +311,6 @@ fn dragging_between_prefixed_log_rows_tracks_the_message_columns() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     let character_width = *character_width.borrow();
     let first_label = harness.get_by_label(first_message);
@@ -381,7 +374,7 @@ fn clicking_a_horizontally_scrolled_log_row_uses_the_original_text_column() {
     let character_width_for_ui = character_width.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         *character_width_for_ui.borrow_mut() = log_character_width(ctx.ctx());
         let output = show_log_window_with_scroll_state(
             ctx,
@@ -393,16 +386,10 @@ fn clicking_a_horizontally_scrolled_log_row_uses_the_original_text_column() {
         *scroll_state_for_ui.borrow_mut() = Some(output.state);
         *viewport_for_ui.borrow_mut() = output.inner_rect;
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.event(egui::Event::PointerMoved(viewport.borrow().center()));
     harness.step();
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(-500.0, 0.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::NONE,
-    });
+    harness.event(components::test_support::wheel(egui::vec2(-500.0, 0.0)));
     harness.step();
     harness.run_steps(2);
 
@@ -411,7 +398,7 @@ fn clicking_a_horizontally_scrolled_log_row_uses_the_original_text_column() {
         .borrow()
         .as_ref()
         .expect("the log scroll area was rendered")
-        .offset;
+        .clamped_offset();
     assert!(
         scroll_offset.x > 0.0,
         "the log view was horizontally scrolled"

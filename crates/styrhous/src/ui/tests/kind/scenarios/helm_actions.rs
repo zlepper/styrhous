@@ -102,15 +102,10 @@ fn roll_back_through_the_inspector(test_name: &str, storage: StorageDriver) {
     assert_eq!(latest_revision(harness.state()), Some((2, storage)));
 
     let inspect_label = format!("Inspect Helm release {RELEASE_NAME}");
-    wait_for_settled_clickable(&mut harness, &inspect_label, 5_000);
-    harness.get_by_label(&inspect_label).click();
-    wait_for_settled_clickable(&mut harness, "Select revision 1", 5_000);
-    harness.get_by_label("Select revision 1").click();
-    wait_for_settled_clickable(&mut harness, "Roll back to revision 1", 5_000);
-    harness.get_by_label("Roll back to revision 1").click();
-    wait_for_settled_clickable(&mut harness, "Roll back", 5_000);
-    harness.get_by_label("Roll back").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, &inspect_label, 5_000);
+    click_when_settled(&mut harness, "Select revision 1", 5_000);
+    click_when_settled(&mut harness, "Roll back to revision 1", 5_000);
+    click_when_settled(&mut harness, "Roll back", 5_000);
     let cluster = &harness.state().ui_state.clusters[&cluster_key];
     assert!(
         cluster.pending_helm_rollback.is_none() && !cluster.helm_rollbacks.ids().is_empty(),

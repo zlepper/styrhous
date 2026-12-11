@@ -44,7 +44,7 @@ fn property_grid(ui: &mut Ui) {
                 Property::text("Name", "coredns-66bc5c9577-ffw2s"),
                 Property::text("Namespace", "kube-system"),
                 Property::status("Status", "Running", Tone::Success),
-                Property::link("Node", "kind-control-plane", Id::new("node")),
+                Property::link("Node", "kind-control-plane", Id::unique("node")),
                 Property::text("QoS class", "Burstable"),
                 Property::mono("Pod IP", "10.244.0.3"),
                 Property::text("Age", "220d"),

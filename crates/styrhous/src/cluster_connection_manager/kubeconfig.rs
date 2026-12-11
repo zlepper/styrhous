@@ -268,10 +268,12 @@ fn decode(bytes: &[u8]) -> Result<(String, Encoding)> {
                 "Kubeconfig has invalid text encoding"
             );
             let words = payload
-                .chunks_exact(2)
-                .map(|p| match encoding {
-                    Encoding::Utf16Le => u16::from_le_bytes([p[0], p[1]]),
-                    _ => u16::from_be_bytes([p[0], p[1]]),
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|&bytes| match encoding {
+                    Encoding::Utf16Le => u16::from_le_bytes(bytes),
+                    _ => u16::from_be_bytes(bytes),
                 })
                 .collect::<Vec<_>>();
             String::from_utf16(&words).ok()

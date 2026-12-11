@@ -9,7 +9,7 @@ fn extra_mouse_buttons_do_not_navigate_without_available_history() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-extra-mouse-navigation-unavailable");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -17,7 +17,6 @@ fn extra_mouse_buttons_do_not_navigate_without_available_history() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     for button in [egui::PointerButton::Extra1, egui::PointerButton::Extra2] {
@@ -48,7 +47,7 @@ fn extra_mouse_buttons_immediately_replace_blade_transitions() {
     });
     let stack = BladeStack::new("blade-extra-mouse-navigation-transition");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -56,7 +55,6 @@ fn extra_mouse_buttons_immediately_replace_blade_transitions() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -116,7 +114,7 @@ fn extra_mouse_buttons_navigate_only_the_topmost_blade_stack() {
     let foreground_stack = BladeStack::new("foreground-blade-stack");
     let background_for_ui = Rc::clone(&background);
     let foreground_for_ui = Rc::clone(&foreground);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         background_stack.show_with_title(
             ui.ctx(),
             &mut background_for_ui.borrow_mut(),
@@ -130,7 +128,6 @@ fn extra_mouse_buttons_navigate_only_the_topmost_blade_stack() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     harness.event(egui::Event::PointerButton {
@@ -168,7 +165,7 @@ fn extra_mouse_buttons_navigate_the_remaining_stack_after_the_foreground_closes(
     let background_for_ui = Rc::clone(&background);
     let foreground_for_ui = Rc::clone(&foreground);
     let show_foreground_for_ui = Rc::clone(&show_foreground);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         background_stack.show_with_title(
             ui.ctx(),
             &mut background_for_ui.borrow_mut(),
@@ -184,7 +181,6 @@ fn extra_mouse_buttons_navigate_the_remaining_stack_after_the_foreground_closes(
             );
         }
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     *show_foreground.borrow_mut() = false;
@@ -213,7 +209,7 @@ fn extra_mouse_buttons_are_ignored_while_a_blade_is_closing() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-extra-mouse-navigation-closing");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -221,7 +217,6 @@ fn extra_mouse_buttons_are_ignored_while_a_blade_is_closing() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     assert!(navigator.borrow_mut().begin_close());
@@ -255,7 +250,7 @@ fn body_receives_the_fixed_blade_content_width() {
     let navigator_for_ui = Rc::clone(&navigator);
     let observed_width = Rc::new(RefCell::new(None));
     let observed_width_for_ui = Rc::clone(&observed_width);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -265,7 +260,6 @@ fn body_receives_the_fixed_blade_content_width() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     assert_eq!(*observed_width.borrow(), Some(content_width(WIDTH)));
@@ -278,7 +272,7 @@ fn blade_scrolls_only_when_its_content_overflows() {
         title: "First",
     });
     navigator.clear_transition();
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         BladeStack::new("blade-scroll-overflow").show_with_title(
             ui.ctx(),
             &mut navigator,
@@ -288,7 +282,6 @@ fn blade_scrolls_only_when_its_content_overflows() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     assert_eq!(
         harness

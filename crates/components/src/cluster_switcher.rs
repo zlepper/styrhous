@@ -137,7 +137,7 @@ impl<'e, 'a> ClusterTile<'e, 'a> {
         let highlighted = self.highlighted;
         response.widget_info(|| {
             egui::WidgetInfo::selected(
-                egui::WidgetType::Button,
+                egui::accesskit::Role::Button,
                 ui.is_enabled(),
                 highlighted,
                 &label,
@@ -329,7 +329,7 @@ impl<'s, 'a> ClusterSwitcher<'s, 'a> {
     /// [`MODAL_TOP`] below the window's top edge. A click on the scrim
     /// closes it, like Esc.
     pub fn show_modal(mut self, ctx: &Context) -> Option<ClusterAction> {
-        let id = Id::new("cluster-switcher-modal");
+        let id = Id::unique("cluster-switcher-modal");
         self.width = self
             .width
             .min((ctx.content_rect().width() - 2.0 * MODAL_MARGIN).max(0.0));
@@ -407,8 +407,8 @@ impl<'s, 'a> ClusterSwitcher<'s, 'a> {
                 let tile_width = (inner - GRID_GAP * (COLUMNS - 1) as f32) / COLUMNS as f32;
                 // The sections scroll when the window is too short for them; the
                 // title, search, strip and footer stay.
-                let fixed_id = ui.id().with("cluster-switcher-fixed");
-                let seen_id = ui.id().with("cluster-switcher-highlight");
+                let fixed_id = ui.scope_id().with("cluster-switcher-fixed");
+                let seen_id = ui.scope_id().with("cluster-switcher-highlight");
                 let fixed = remembered_height(ui, fixed_id).unwrap_or(FIXED_ESTIMATE);
                 let room = ui.ctx().content_rect().height()
                     - MODAL_TOP
@@ -682,7 +682,7 @@ fn readout_strip(ui: &mut Ui, entry: &ClusterEntry<'_>, summary: &ClusterSummary
         size::CLUSTER_STRIP_NAME,
         1,
     );
-    let id = ui.id().with(("cluster-strip", entry.name));
+    let id = ui.scope_id().with(("cluster-strip", entry.name));
     type_scale::text_at(
         ui,
         id.with("name"),

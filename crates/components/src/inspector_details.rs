@@ -2,7 +2,8 @@
 
 use std::borrow::Cow;
 
-use egui::{Align, Id, Label, Layout, RichText, Ui, WidgetInfo, WidgetType};
+use egui::accesskit::Role;
+use egui::{Align, Id, Label, Layout, RichText, Ui, WidgetInfo};
 
 use crate::PointingHand;
 use crate::design::theme::{ThemeExt, Tone};

@@ -409,7 +409,7 @@ pub(crate) fn spaced_style(ui: &Ui, item_spacing: Vec2) -> Arc<egui::Style> {
     if parent.spacing.item_spacing == item_spacing {
         return Arc::clone(parent);
     }
-    let id = egui::Id::new((
+    let id = egui::Id::unique((
         "components::table::spaced_style",
         item_spacing.x.to_bits(),
         item_spacing.y.to_bits(),

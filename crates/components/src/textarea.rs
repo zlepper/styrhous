@@ -53,7 +53,7 @@ impl<'a> TextArea<'a> {
 
     /// A stable ID salt for the editor's state.
     pub fn id_salt(mut self, id_salt: impl Hash + std::fmt::Debug) -> Self {
-        self.id_salt = Some(Id::new(id_salt));
+        self.id_salt = Some(Id::unique(id_salt));
         self
     }
 

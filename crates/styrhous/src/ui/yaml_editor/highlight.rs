@@ -59,14 +59,13 @@ pub(super) fn yaml_layout_job(
         ..Default::default()
     };
     for (range, token) in tokenize_yaml(yaml) {
-        job.sections.push(egui::text::LayoutSection {
-            leading_space: 0.0,
-            byte_range: egui::text::ByteIndex(range.start)..egui::text::ByteIndex(range.end),
-            format: egui::TextFormat {
+        job.sections.push(egui::text::LayoutSection::new(
+            egui::text::ByteIndex(range.start)..egui::text::ByteIndex(range.end),
+            egui::TextFormat {
                 line_height: Some(components::design::type_scale::MONO.line_height()),
                 ..egui::TextFormat::simple(font_id.clone(), token.color(theme))
             },
-        });
+        ));
     }
     job
 }

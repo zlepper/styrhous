@@ -5,7 +5,8 @@
 //! radius. The chosen one wears the focus ring, a gap in the canvas colour
 //! and then the ring, as a focused control does.
 
-use egui::{CursorIcon, Rect, Sense, Ui, Vec2, WidgetInfo, WidgetType};
+use egui::accesskit::Role;
+use egui::{CursorIcon, Rect, Sense, Ui, Vec2, WidgetInfo};
 
 use crate::design::theme::ThemeExt;
 use crate::design::{radius, size, space, stroke};
@@ -46,14 +47,15 @@ impl<'a> Swatches<'a> {
             .selected
             .filter(|index| *index < self.colours.len())
             .unwrap_or(0);
-        let group = ui.id().with("swatches-focus");
+        let group = ui.scope_id().with("swatches-focus");
         if let Some(next) = ui.data_mut(|data| data.remove_temp::<usize>(group))
-            && let Some(id) = (next < self.colours.len()).then(|| ui.id().with(("swatch", next)))
+            && let Some(id) =
+                (next < self.colours.len()).then(|| ui.scope_id().with(("swatch", next)))
         {
             ui.memory_mut(|memory| memory.request_focus(id));
         }
         let ids = (0..self.colours.len())
-            .map(|index| ui.id().with(("swatch", index)))
+            .map(|index| ui.scope_id().with(("swatch", index)))
             .collect::<Vec<_>>();
         for (index, colour) in self.colours.iter().enumerate() {
             let left = row.left() + index as f32 * (size::SWATCH + GAP);
@@ -72,7 +74,7 @@ impl<'a> Swatches<'a> {
             let chosen = self.selected == Some(index);
             let label = format!("{} {}", self.label, index + 1);
             response.widget_info(|| {
-                WidgetInfo::selected(WidgetType::RadioButton, ui.is_enabled(), chosen, &label)
+                WidgetInfo::selected(Role::RadioButton, ui.is_enabled(), chosen, &label)
             });
             if chosen {
                 stroke::paint_focus_ring(

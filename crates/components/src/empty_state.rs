@@ -221,10 +221,17 @@ impl<'a> EmptyState<'a> {
             Media::Glyph(icon) => icon.paint(ui, media_rect, theme.text.muted),
             Media::Spinner(spinner) => {
                 spinner.paint(ui, media_rect);
-                let response =
-                    ui.interact(media_rect, ui.id().with("empty-spinner"), Sense::hover());
+                let response = ui.interact(
+                    media_rect,
+                    ui.scope_id().with("empty-spinner"),
+                    Sense::hover(),
+                );
                 response.widget_info(|| {
-                    egui::WidgetInfo::labeled(egui::WidgetType::ProgressIndicator, true, "Loading")
+                    egui::WidgetInfo::labeled(
+                        egui::accesskit::Role::ProgressIndicator,
+                        true,
+                        "Loading",
+                    )
                 });
             }
         }

@@ -14,6 +14,14 @@ pub const CONTROL_LG: f32 = 36.0;
 /// tall around a 16 point UI text row.
 pub const BUTTON_PADDING_SM: egui::Vec2 = egui::vec2(11.0, (CONTROL_SM - 16.0) / 2.0);
 
+/// Gap between stock egui widgets, set as egui's `item_spacing` by the theme.
+/// Screens were laid out with the gap egui used before 0.38 (`8 × 3`).
+pub const ITEM_SPACING: egui::Vec2 = egui::vec2(8.0, 3.0);
+
+/// Minimum size of stock egui widgets, set as egui's `interact_size` by the
+/// theme: egui's size before 0.38 (`40 × 18`), which screens were laid out with.
+pub const INTERACT_SIZE: egui::Vec2 = egui::vec2(40.0, 18.0);
+
 /// Horizontal padding of a medium field (C04 `.inp`, C05 `.sel` left side).
 pub const FIELD_PADDING_X: f32 = 14.0;
 /// Horizontal padding of a small field (`.inp.sm`).

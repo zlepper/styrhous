@@ -99,7 +99,7 @@ pub(super) struct MouseNavigationState {
 }
 
 pub(super) fn topmost_blade_stack_id() -> Id {
-    Id::new("topmost-blade-stack")
+    Id::unique("topmost-blade-stack")
 }
 
 pub(super) fn record_topmost_blade_stack(

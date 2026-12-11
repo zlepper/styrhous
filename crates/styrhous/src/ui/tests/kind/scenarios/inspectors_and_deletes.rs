@@ -260,9 +260,7 @@ fn test_resource_actions_integration() {
     }
     let actions_label = format!("More actions for {test_configmap_name}");
     harness.get_by_label(&actions_label).click();
-    harness.run_steps(1);
-    harness.get_by_label("Edit YAML").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Edit YAML", 5_000);
     let yaml_editor_id = wait_for_yaml_editor(&mut harness, &test_configmap_name, 5_000);
 
     let yaml_editor = harness
@@ -298,9 +296,7 @@ fn test_resource_actions_integration() {
         harness.run_steps(1);
     }
     harness.get_by_label(&actions_label).click();
-    harness.run_steps(1);
-    harness.get_by_label("Delete").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Delete", 5_000);
     assert!(
         harness.state().ui_state.clusters[&cluster_key]
             .pending_delete
@@ -311,9 +307,7 @@ fn test_resource_actions_integration() {
     // The button enables once its confirmation delay has elapsed. egui hit-tests a click against
     // the previous frame, so wait for a frame that rendered it enabled rather than for the delay.
     let confirm_delete_label = format!("Delete {test_configmap_name}");
-    wait_for_settled_clickable(&mut harness, &confirm_delete_label, 5_000);
-    harness.get_by_label(&confirm_delete_label).click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, &confirm_delete_label, 5_000);
     wait_for_resource_watch(
         &mut harness,
         &format!("ConfigMap {test_configmap_name} to disappear from the resource watch"),

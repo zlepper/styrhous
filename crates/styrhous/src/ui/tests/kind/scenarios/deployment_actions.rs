@@ -69,11 +69,7 @@ fn test_force_delete_resource_with_finalizer_integration() {
     harness
         .get_by_label(&format!("More actions for {resource_name}"))
         .click();
-    harness.run_steps(1);
-    harness
-        .get_by_label("Force delete (remove finalizers)")
-        .click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Force delete (remove finalizers)", 5_000);
     let acknowledgement_label = format!("Type {resource_name} to confirm");
     let mut previous_input_rect = None;
     wait_for_harness(
@@ -202,9 +198,7 @@ fn test_deployment_match_labels_completion_integration() {
     let actions_label = format!("More actions for {deployment_name}");
     harness.get_by_label(&actions_label).click();
     harness.run_steps(1);
-    wait_for_settled_clickable(&mut harness, "Edit YAML", 5_000);
-    harness.get_by_label("Edit YAML").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Edit YAML", 5_000);
     let (schema, yaml) = wait_for_yaml_editor_with_schema(&mut harness, &deployment_name, 10_000);
 
     let key_start = yaml
@@ -266,12 +260,8 @@ fn test_coredns_deployment_property_completion_integration() {
         Some("kube-system"),
     );
 
-    wait_for_settled_clickable(&mut harness, "More actions for coredns", 5_000);
-    harness.get_by_label("More actions for coredns").click();
-    harness.run_steps(1);
-    wait_for_settled_clickable(&mut harness, "Edit YAML", 5_000);
-    harness.get_by_label("Edit YAML").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "More actions for coredns", 5_000);
+    click_when_settled(&mut harness, "Edit YAML", 5_000);
     let (schema, yaml) = wait_for_yaml_editor_with_schema(&mut harness, "coredns", 10_000);
 
     let failures = yaml_mapping_key_positions(&yaml)
@@ -497,10 +487,8 @@ fn test_deployment_rollback_integration() {
         Some(&fixture.namespace),
     );
     let actions_label = format!("More actions for {deployment_name}");
-    wait_for_settled_clickable(&mut harness, &actions_label, 5_000);
-    harness.get_by_label(&actions_label).click();
-    wait_for_settled_clickable(&mut harness, "Roll back…", 5_000);
-    harness.get_by_label("Roll back…").click();
+    click_when_settled(&mut harness, &actions_label, 5_000);
+    click_when_settled(&mut harness, "Roll back…", 5_000);
     let history = wait_for_with_terminal_and_timeout_diagnostic(
         &mut harness,
         "the rollback dialog to load revision 1 as the default target",
@@ -564,9 +552,7 @@ fn test_deployment_rollback_integration() {
     );
     assert!(!previous.other_changes);
     assert!(previous.created.is_some());
-    wait_for_settled_clickable(&mut harness, "Roll back to revision 1", 5_000);
-    harness.get_by_label("Roll back to revision 1").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Roll back to revision 1", 5_000);
     let cluster = &harness.state().ui_state.clusters[&cluster_key];
     assert!(
         cluster.pending_deployment_rollback.is_none()

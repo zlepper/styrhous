@@ -23,21 +23,21 @@ Window state=[focused] rect=<none>
                       GenericContainer rect=<none>
                         GenericContainer rect=<none>
                           TextInput name="Rest" value="" rect=(x=48.0 y=196.0 width=260.0 height=32.0 center_x=178.0 center_y=212.0)
-                            TextRun value="" rect=(x=62.0 y=204.0 width=0.0 height=20.0 center_x=62.0 center_y=214.0)
+                            TextRun value="" rect=(x=62.0 y=201.0 width=0.0 height=20.0 center_x=62.0 center_y=211.0)
                         Label value="Rest" rect=(x=48.0 y=236.0 width=24.2 height=16.0 center_x=60.1 center_y=244.0)
                           TextRun value="Rest" rect=(x=48.0 y=236.0 width=24.2 height=16.0 center_x=60.1 center_y=244.0)
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         GenericContainer rect=<none>
                           TextInput name="Hover" value="" rect=(x=336.0 y=196.0 width=260.0 height=32.0 center_x=466.0 center_y=212.0)
-                            TextRun value="" rect=(x=350.0 y=204.0 width=0.0 height=20.0 center_x=350.0 center_y=214.0)
+                            TextRun value="" rect=(x=350.0 y=201.0 width=0.0 height=20.0 center_x=350.0 center_y=211.0)
                         Label value="Hover" rect=(x=336.0 y=236.0 width=32.5 height=16.0 center_x=352.3 center_y=244.0)
                           TextRun value="Hover" rect=(x=336.0 y=236.0 width=32.5 height=16.0 center_x=352.3 center_y=244.0)
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         GenericContainer rect=<none>
                           TextInput name="Focus" value="Styrhous on linux" rect=(x=624.0 y=196.0 width=260.0 height=32.0 center_x=754.0 center_y=212.0)
-                            TextRun value="Styrhous on linux" rect=(x=638.0 y=204.0 width=100.0 height=20.0 center_x=688.0 center_y=214.0)
+                            TextRun value="Styrhous on linux" rect=(x=638.0 y=201.0 width=100.0 height=20.0 center_x=688.0 center_y=211.0)
                         Label value="Focus" rect=(x=624.0 y=236.0 width=32.2 height=16.0 center_x=640.1 center_y=244.0)
                           TextRun value="Focus" rect=(x=624.0 y=236.0 width=32.2 height=16.0 center_x=640.1 center_y=244.0)
                   GenericContainer rect=<none>
@@ -45,21 +45,21 @@ Window state=[focused] rect=<none>
                       GenericContainer rect=<none>
                         GenericContainer rect=<none>
                           TextInput name="Filled" value="Styrhous on linux" rect=(x=48.0 y=272.0 width=260.0 height=32.0 center_x=178.0 center_y=288.0)
-                            TextRun value="Styrhous on linux" rect=(x=62.0 y=280.0 width=100.0 height=20.0 center_x=112.0 center_y=290.0)
+                            TextRun value="Styrhous on linux" rect=(x=62.0 y=277.0 width=100.0 height=20.0 center_x=112.0 center_y=287.0)
                         Label value="Filled" rect=(x=48.0 y=312.0 width=28.2 height=16.0 center_x=62.1 center_y=320.0)
                           TextRun value="Filled" rect=(x=48.0 y=312.0 width=28.2 height=16.0 center_x=62.1 center_y=320.0)
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         GenericContainer rect=<none>
                           TextInput name="Error" value="Styrhous on linux" rect=(x=336.0 y=272.0 width=260.0 height=32.0 center_x=466.0 center_y=288.0)
-                            TextRun value="Styrhous on linux" rect=(x=350.0 y=280.0 width=100.0 height=20.0 center_x=400.0 center_y=290.0)
+                            TextRun value="Styrhous on linux" rect=(x=350.0 y=277.0 width=100.0 height=20.0 center_x=400.0 center_y=287.0)
                         Label value="Error" rect=(x=336.0 y=312.0 width=26.2 height=16.0 center_x=349.1 center_y=320.0)
                           TextRun value="Error" rect=(x=336.0 y=312.0 width=26.2 height=16.0 center_x=349.1 center_y=320.0)
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         GenericContainer rect=<none>
                           TextInput name="Disabled" value="Styrhous on linux" state=[disabled] rect=(x=624.0 y=272.0 width=260.0 height=32.0 center_x=754.0 center_y=288.0)
-                            TextRun value="Styrhous on linux" rect=(x=638.0 y=280.0 width=100.0 height=20.0 center_x=688.0 center_y=290.0)
+                            TextRun value="Styrhous on linux" rect=(x=638.0 y=277.0 width=100.0 height=20.0 center_x=688.0 center_y=287.0)
                         Label value="Disabled" rect=(x=624.0 y=312.0 width=46.0 height=16.0 center_x=647.0 center_y=320.0)
                           TextRun value="Disabled" rect=(x=624.0 y=312.0 width=46.0 height=16.0 center_x=647.0 center_y=320.0)
               GenericContainer rect=<none>
@@ -69,7 +69,7 @@ Window state=[focused] rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
                       TextInput name="Empty" value="" rect=(x=48.0 y=384.0 width=219.0 height=32.0 center_x=157.5 center_y=400.0)
-                        TextRun value="" rect=(x=84.0 y=392.0 width=0.0 height=20.0 center_x=84.0 center_y=402.0)
+                        TextRun value="" rect=(x=84.0 y=389.0 width=0.0 height=20.0 center_x=84.0 center_y=399.0)
                     Button name="Previous match" state=[disabled] rect=(x=280.0 y=388.0 width=24.0 height=24.0 center_x=292.0 center_y=400.0)
                     Button name="Next match" state=[disabled] rect=(x=310.0 y=388.0 width=24.0 height=24.0 center_x=322.0 center_y=400.0)
                     CheckBox name="Regular expression" state=[toggled=False] rect=(x=340.0 y=388.0 width=24.0 height=24.0 center_x=352.0 center_y=400.0)
@@ -78,7 +78,7 @@ Window state=[focused] rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
                       TextInput name="Typing — 150 ms debounce, count updates as the scan progresses" value="http" rect=(x=48.0 y=458.0 width=133.8 height=32.0 center_x=114.9 center_y=474.0)
-                        TextRun value="http" rect=(x=84.0 y=466.0 width=24.8 height=20.0 center_x=96.4 center_y=476.0)
+                        TextRun value="http" rect=(x=84.0 y=463.0 width=24.8 height=20.0 center_x=96.4 center_y=473.0)
                     Label value="Searching… 4" rect=(x=187.8 y=464.0 width=79.2 height=20.0 center_x=227.4 center_y=474.0)
                       TextRun value="Searching… 4" rect=(x=187.8 y=464.0 width=79.2 height=20.0 center_x=227.4 center_y=474.0)
                     Button name="Previous match" rect=(x=280.0 y=462.0 width=24.0 height=24.0 center_x=292.0 center_y=474.0)
@@ -89,7 +89,7 @@ Window state=[focused] rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
                       TextInput name="Results — current / total; ↑ ↓ move between matches" value="http" rect=(x=48.0 y=532.0 width=143.4 height=32.0 center_x=119.7 center_y=548.0)
-                        TextRun value="http" rect=(x=84.0 y=540.0 width=24.8 height=20.0 center_x=96.4 center_y=550.0)
+                        TextRun value="http" rect=(x=84.0 y=537.0 width=24.8 height=20.0 center_x=96.4 center_y=547.0)
                     Label value="3 / 12" rect=(x=197.4 y=538.0 width=39.6 height=20.0 center_x=217.2 center_y=548.0)
                       TextRun value="3 / 12" rect=(x=197.4 y=538.0 width=39.6 height=20.0 center_x=217.2 center_y=548.0)
                     Button name="Clear search" rect=(x=243.0 y=536.0 width=24.0 height=24.0 center_x=255.0 center_y=548.0)
@@ -101,7 +101,7 @@ Window state=[focused] rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
                       TextInput name="No matches" value="timeout" rect=(x=48.0 y=606.0 width=123.6 height=32.0 center_x=109.8 center_y=622.0)
-                        TextRun value="timeout" rect=(x=84.0 y=614.0 width=45.8 height=20.0 center_x=106.9 center_y=624.0)
+                        TextRun value="timeout" rect=(x=84.0 y=611.0 width=45.8 height=20.0 center_x=106.9 center_y=621.0)
                     Label value="0 results" rect=(x=177.6 y=612.0 width=59.4 height=20.0 center_x=207.3 center_y=622.0)
                       TextRun value="0 results" rect=(x=177.6 y=612.0 width=59.4 height=20.0 center_x=207.3 center_y=622.0)
                     Button name="Clear search" rect=(x=243.0 y=610.0 width=24.0 height=24.0 center_x=255.0 center_y=622.0)
@@ -113,7 +113,7 @@ Window state=[focused] rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
                       TextInput name="Regex on" value="GET /v1/.*" rect=(x=48.0 y=680.0 width=150.0 height=32.0 center_x=123.0 center_y=696.0)
-                        TextRun value="GET /v1/.*" rect=(x=84.0 y=688.0 width=59.2 height=20.0 center_x=113.6 center_y=698.0)
+                        TextRun value="GET /v1/.*" rect=(x=84.0 y=685.0 width=59.2 height=20.0 center_x=113.6 center_y=695.0)
                     Label value="5 / 5" rect=(x=204.0 y=686.0 width=33.0 height=20.0 center_x=220.5 center_y=696.0)
                       TextRun value="5 / 5" rect=(x=204.0 y=686.0 width=33.0 height=20.0 center_x=220.5 center_y=696.0)
                     Button name="Clear search" rect=(x=243.0 y=684.0 width=24.0 height=24.0 center_x=255.0 center_y=696.0)
@@ -125,7 +125,7 @@ Window state=[focused] rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
                       TextInput name="Invalid regex — message below, field keeps focus" value="coredns[a-z" rect=(x=48.0 y=754.0 width=219.0 height=32.0 center_x=157.5 center_y=770.0)
-                        TextRun value="coredns[a-z" rect=(x=84.0 y=762.0 width=69.7 height=20.0 center_x=118.8 center_y=772.0)
+                        TextRun value="coredns[a-z" rect=(x=84.0 y=759.0 width=69.7 height=20.0 center_x=118.8 center_y=769.0)
                     Button name="Previous match" state=[disabled] rect=(x=280.0 y=758.0 width=24.0 height=24.0 center_x=292.0 center_y=770.0)
                     Button name="Next match" state=[disabled] rect=(x=310.0 y=758.0 width=24.0 height=24.0 center_x=322.0 center_y=770.0)
                     CheckBox name="Regular expression" state=[toggled=True] rect=(x=340.0 y=758.0 width=24.0 height=24.0 center_x=352.0 center_y=770.0)
@@ -143,7 +143,7 @@ Window state=[focused] rect=<none>
                       TextRun value="Display name" rect=(x=944.0 y=196.0 width=72.7 height=16.0 center_x=980.3 center_y=204.0)
                     GenericContainer rect=<none>
                       TextInput name="Display name" value="Production Europe" rect=(x=944.0 y=218.0 width=360.0 height=32.0 center_x=1124.0 center_y=234.0)
-                        TextRun value="Production Europe" rect=(x=958.0 y=226.0 width=108.9 height=20.0 center_x=1012.5 center_y=236.0)
+                        TextRun value="Production Europe" rect=(x=958.0 y=223.0 width=108.9 height=20.0 center_x=1012.5 center_y=233.0)
                     Label value="Leave blank to use the kubeconfig context name." rect=(x=944.0 y=256.0 width=262.6 height=16.0 center_x=1075.3 center_y=264.0)
                       TextRun value="Leave blank to use the kubeconfig context name." rect=(x=944.0 y=256.0 width=262.6 height=16.0 center_x=1075.3 center_y=264.0)
                   GenericContainer rect=<none>
@@ -151,7 +151,7 @@ Window state=[focused] rect=<none>
                       TextRun value="Badge" rect=(x=944.0 y=292.0 width=34.5 height=16.0 center_x=961.2 center_y=300.0)
                     GenericContainer rect=<none>
                       TextInput name="Badge" value="PRX" rect=(x=944.0 y=314.0 width=120.0 height=32.0 center_x=1004.0 center_y=330.0)
-                        TextRun value="PRX" rect=(x=958.0 y=322.0 width=23.7 height=20.0 center_x=969.8 center_y=332.0)
+                        TextRun value="PRX" rect=(x=958.0 y=319.0 width=23.7 height=20.0 center_x=969.8 center_y=329.0)
                     Label value="Use one or two characters." rect=(x=944.0 y=352.0 width=161.6 height=16.0 center_x=1024.8 center_y=360.0)
                       TextRun value="Use one or two characters." rect=(x=962.0 y=352.0 width=143.6 height=16.0 center_x=1033.8 center_y=360.0)
                   GenericContainer rect=<none>
@@ -159,7 +159,7 @@ Window state=[focused] rect=<none>
                       TextRun value="Command template" rect=(x=944.0 y=388.0 width=108.6 height=16.0 center_x=998.3 center_y=396.0)
                     GenericContainer rect=<none>
                       MultilineTextInput name="Command template" value="alacritty -e {command}" rect=(x=944.0 y=410.0 width=360.0 height=56.0 center_x=1124.0 center_y=438.0)
-                        TextRun value="alacritty -e {command}" rect=(x=958.0 y=422.0 width=158.4 height=20.0 center_x=1037.2 center_y=432.0)
+                        TextRun value="alacritty -e {command}" rect=(x=958.0 y=419.0 width=158.4 height=20.0 center_x=1037.2 center_y=429.0)
                     Label value="Use {command} as the placeholder." rect=(x=944.0 y=472.0 width=190.3 height=16.0 center_x=1039.1 center_y=480.0)
                       TextRun value="Use {command} as the placeholder." rect=(x=944.0 y=472.0 width=190.3 height=16.0 center_x=1039.1 center_y=480.0)
                   GenericContainer rect=<none>
@@ -168,7 +168,7 @@ Window state=[focused] rect=<none>
                     GenericContainer rect=<none>
                       GenericContainer rect=<none>
                         TextInput name="Replicas" value="3" rect=(x=944.0 y=530.0 width=70.0 height=32.0 center_x=979.0 center_y=546.0)
-                          TextRun value="3" rect=(x=958.0 y=538.0 width=7.1 height=20.0 center_x=961.5 center_y=548.0)
+                          TextRun value="3" rect=(x=958.0 y=535.0 width=7.1 height=20.0 center_x=961.5 center_y=545.0)
                       Button name="Decrease" rect=(x=1014.0 y=530.0 width=32.0 height=32.0 center_x=1030.0 center_y=546.0)
                       Button name="Increase" rect=(x=1046.0 y=530.0 width=32.0 height=32.0 center_x=1062.0 center_y=546.0)
                     Label value="Current: 2 · Min 0" rect=(x=944.0 y=568.0 width=93.2 height=16.0 center_x=990.6 center_y=576.0)

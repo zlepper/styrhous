@@ -79,6 +79,6 @@ fn show_profile_select(ui: &mut egui::Ui, preset: &mut DebugImagePreset, index: 
             }
         });
     response.response.widget_info(|| {
-        egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, ui.is_enabled(), &label)
+        egui::WidgetInfo::labeled(egui::accesskit::Role::ComboBox, ui.is_enabled(), &label)
     });
 }

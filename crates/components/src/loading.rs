@@ -7,10 +7,9 @@
 
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, TAU};
 
+use egui::accesskit::Role;
 use egui::emath::GuiRounding as _;
-use egui::{
-    Color32, Pos2, Rect, Response, Sense, Shape, Stroke, Ui, Vec2, WidgetInfo, WidgetType, vec2,
-};
+use egui::{Color32, Pos2, Rect, Response, Sense, Shape, Stroke, Ui, Vec2, WidgetInfo, vec2};
 
 use crate::design::theme::ThemeExt;
 use crate::design::{radius, size};
@@ -88,7 +87,7 @@ impl Spinner {
         let (rect, response) = ui.allocate_exact_size(Vec2::splat(self.size), Sense::hover());
         self.paint(ui, rect);
         response.widget_info(|| {
-            WidgetInfo::labeled(WidgetType::ProgressIndicator, ui.is_enabled(), "Loading")
+            WidgetInfo::labeled(Role::ProgressIndicator, ui.is_enabled(), "Loading")
         });
         response
     }
@@ -162,11 +161,9 @@ mod tests {
     use egui_kittest::Harness;
 
     fn harness(spinner: impl Fn() -> Spinner + 'static) -> Harness<'static> {
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        crate::test_support::harness_builder().build_ui(move |ui| {
             spinner().show(ui);
-        });
-        crate::test_support::setup_egui(&mut harness);
-        harness
+        })
     }
 
     #[test]

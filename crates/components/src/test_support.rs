@@ -25,11 +25,58 @@ pub const BOARD_SIZE: Vec2 = EGUI_TEST_SIZE;
 /// allowing no pixels to exceed the threshold.
 pub const DEFAULT_PIXEL_THRESHOLD: f32 = 2.1;
 
-/// Configure a test harness for component tests and snapshots.
-pub fn setup_egui<State>(harness: &mut Harness<'_, State>) {
-    crate::design::theme::configure_default(&harness.ctx);
-    egui_extras::install_image_loaders(&harness.ctx);
-    harness.set_size(EGUI_TEST_SIZE);
+/// One step of a mouse wheel scrolling by `delta` points (negative `y`
+/// scrolls down, negative `x` right).
+pub fn wheel(delta: Vec2) -> egui::Event {
+    wheel_in_phase(delta, egui::TouchPhase::Move)
+}
+
+/// [`wheel`] in `phase`: `Start` begins a gesture, as a touchpad does.
+pub fn wheel_in_phase(delta: Vec2, phase: egui::TouchPhase) -> egui::Event {
+    egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta,
+        phase,
+        source: egui::MouseWheelSource::Wheel,
+        modifiers: egui::Modifiers::NONE,
+    }
+}
+
+/// A harness builder for component tests and snapshots: [`EGUI_TEST_SIZE`]
+/// unless the test sets another size, with the Harbour theme, fonts and image
+/// loaders in its context before the harness runs its first frame.
+/// egui_kittest panics on a glyph no installed font can draw, and egui's own
+/// fonts cannot draw the design's symbols or the placeholder of an icon that
+/// has no loader yet.
+pub fn harness_builder<State>() -> egui_kittest::HarnessBuilder<State> {
+    Harness::builder()
+        .with_size(EGUI_TEST_SIZE)
+        .with_context_setup(prepare_context)
+}
+
+fn prepare_context(ctx: &egui::Context) {
+    crate::design::theme::configure_default(ctx);
+    egui_extras::install_image_loaders(ctx);
+    ctx.add_plugin(SteadyTextCursor);
+}
+
+/// Keeps text cursors from blinking, so whether a snapshot shows the caret
+/// does not depend on how many frames the harness happened to run. Applied at
+/// the start of every pass because applying a theme resets egui's visuals.
+struct SteadyTextCursor;
+
+impl egui::Plugin for SteadyTextCursor {
+    fn debug_name(&self) -> &'static str {
+        "components::test_support::SteadyTextCursor"
+    }
+
+    fn on_begin_pass(&mut self, ui: &mut egui::Ui) {
+        if ui.visuals().text_cursor.blink {
+            ui.ctx()
+                .all_styles_mut(|style| style.visuals.text_cursor.blink = false);
+            ui.set_style(ui.ctx().global_style());
+        }
+    }
 }
 
 /// A theme in which every role and every component override has its own
@@ -579,29 +626,29 @@ pub fn canvas_harness(
 ) -> Harness<'static> {
     use crate::design::space;
     use crate::design::theme::ThemeExt as _;
-    let mut harness = Harness::builder().build_ui(move |ui| {
-        let canvas = ui.tokens().surface.canvas;
-        ui.ctx()
-            .layer_painter(egui::LayerId::background())
-            .rect_filled(ui.ctx().content_rect(), 0, canvas);
-        match padding {
-            Some(padding) => {
-                egui::Frame::new()
-                    .inner_margin(egui::Margin::same(padding as i8))
-                    .show(ui, |ui| {
-                        ui.set_min_size(ui.available_size());
-                        ui.spacing_mut().item_spacing = egui::vec2(space::S8, space::S12);
-                        scene(ui);
-                    });
+    let mut harness = harness_builder()
+        .with_size(egui::vec2(width, height))
+        .build_ui(move |ui| {
+            let canvas = ui.tokens().surface.canvas;
+            ui.ctx()
+                .layer_painter(egui::LayerId::background())
+                .rect_filled(ui.ctx().content_rect(), 0, canvas);
+            match padding {
+                Some(padding) => {
+                    egui::Frame::new()
+                        .inner_margin(egui::Margin::same(padding as i8))
+                        .show(ui, |ui| {
+                            ui.set_min_size(ui.available_size());
+                            ui.spacing_mut().item_spacing = egui::vec2(space::S8, space::S12);
+                            scene(ui);
+                        });
+                }
+                None => {
+                    ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
+                    scene(ui);
+                }
             }
-            None => {
-                ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
-                scene(ui);
-            }
-        }
-    });
-    setup_egui(&mut harness);
-    harness.set_size(egui::vec2(width, height));
+        });
     harness.run();
     harness
 }

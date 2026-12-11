@@ -22,7 +22,7 @@ pub(crate) fn show_deployment_restart_confirmation(
         .strong(pending.namespace.as_str())
         .plain(". Pods are replaced one at a time according to the rollout strategy.");
     let action = ConfirmationDialog {
-        id: egui::Id::new("restart-deployment-rollout-confirmation"),
+        id: egui::Id::unique("restart-deployment-rollout-confirmation"),
         icon: components::icons::Icon::ArrowPath,
         title: "Restart rollout?",
         message,
@@ -74,7 +74,7 @@ pub(crate) fn show_cron_job_run_confirmation(
         .strong(pending.namespace.as_str())
         .plain(".");
     let action = ConfirmationDialog {
-        id: egui::Id::new("run-cron-job-confirmation"),
+        id: egui::Id::unique("run-cron-job-confirmation"),
         icon: components::icons::Icon::Play,
         title: "Run CronJob now?",
         message,

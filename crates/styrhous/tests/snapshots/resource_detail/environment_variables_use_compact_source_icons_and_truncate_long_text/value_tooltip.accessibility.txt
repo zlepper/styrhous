@@ -26,6 +26,12 @@ Window state=[focused] rect=<none>
                 GenericContainer rect=<none>
                   Label value="https://api.example.test/v1/very/long/environment/variable/value" rect=(x=256.0 y=95.5 width=216.8 height=17.0 center_x=364.4 center_y=104.0)
                     TextRun value="https://api.example.test/v1…" rect=(x=256.0 y=95.5 width=216.8 height=17.0 center_x=364.4 center_y=104.0)
+                    Tooltip rect=<none>
+                      GenericContainer rect=<none>
+                        GenericContainer rect=<none>
+                          Label value="https://api.example.test/v1/very/long/environment/variable/value" rect=(x=234.0 y=52.0 width=260.0 height=32.0 center_x=364.0 center_y=68.0)
+                            TextRun value="https://api.example.test/v1/very/long/" rect=(x=234.0 y=52.0 width=206.8 height=16.0 center_x=337.4 center_y=60.0)
+                            TextRun value="environment/variable/value" rect=(x=234.0 y=68.0 width=148.6 height=16.0 center_x=308.3 center_y=76.0)
             GenericContainer rect=<none>
               Image name="Literal" rect=(x=488.0 y=96.0 width=64.0 height=16.0 center_x=520.0 center_y=104.0)
           GenericContainer rect=<none>
@@ -106,9 +112,3 @@ Window state=[focused] rect=<none>
                     TextRun value="Unavailable" rect=(x=256.0 y=403.5 width=85.8 height=17.0 center_x=298.9 center_y=412.0)
             GenericContainer rect=<none>
               Image name="Unspecified source" rect=(x=488.0 y=404.0 width=64.0 height=16.0 center_x=520.0 center_y=412.0)
-  GenericContainer rect=<none>
-    GenericContainer rect=<none>
-      GenericContainer rect=<none>
-        Label value="https://api.example.test/v1/very/long/environment/variable/value" rect=(x=234.0 y=52.0 width=260.0 height=32.0 center_x=364.0 center_y=68.0)
-          TextRun value="https://api.example.test/v1/very/long/" rect=(x=234.0 y=52.0 width=206.8 height=16.0 center_x=337.4 center_y=60.0)
-          TextRun value="environment/variable/value" rect=(x=234.0 y=68.0 width=148.6 height=16.0 center_x=308.3 center_y=76.0)

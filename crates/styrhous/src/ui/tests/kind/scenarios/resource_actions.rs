@@ -372,8 +372,7 @@ fn test_resource_scale_integration() {
     }
     let actions_label = format!("More actions for {deployment_name}");
     harness.get_by_label(&actions_label).click();
-    harness.run_steps(1);
-    harness.get_by_label("Scale…").click();
+    click_when_settled(&mut harness, "Scale…", 5_000);
     wait_for_with_diagnostic(
         &mut harness,
         &format!("the scale dialog for Deployment {deployment_name} to load"),
@@ -486,9 +485,7 @@ fn test_yaml_editor_removes_an_externally_owned_cpu_limit_integration() {
     harness
         .get_by_label(&format!("More actions for {deployment_name}"))
         .click();
-    harness.run_steps(1);
-    harness.get_by_label("Edit YAML").click();
-    harness.run_steps(1);
+    click_when_settled(&mut harness, "Edit YAML", 5_000);
     let editor_id = wait_for_yaml_editor(&mut harness, &deployment_name, 5_000);
     let editor = harness
         .state_mut()

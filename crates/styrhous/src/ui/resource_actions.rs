@@ -379,8 +379,6 @@ fn pod_image_presets(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use components::test_support::setup_egui;
-    use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
     fn api_resource(group: &str, kind: &str, name: &str) -> ApiResource {
@@ -420,7 +418,7 @@ mod tests {
             image: "busybox".into(),
             profile: crate::terminal_launcher::DebugProfile::General,
         }];
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = components::test_support::harness_builder().build_ui(move |ui| {
             components::menu::preview(ui, 240.0, "Actions", |menu| {
                 show_resource_action_items(
                     menu,
@@ -433,7 +431,6 @@ mod tests {
                 );
             });
         });
-        setup_egui(&mut harness);
         harness.run();
         let mut items = harness
             .query_all_by_role(egui::accesskit::Role::MenuItem)

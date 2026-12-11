@@ -43,7 +43,7 @@ fn pod_log_viewer_rebase_keeps_scrolled_wide_text_in_place() {
     let rendered_scroll_id_for_ui = rendered_scroll_id.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         let mut state = state_for_ui.borrow_mut();
         let UiState {
             log_windows,
@@ -58,28 +58,26 @@ fn pod_log_viewer_rebase_keeps_scrolled_wide_text_in_place() {
             &log_store,
             &mut close_requested,
         );
-        *rendered_scroll_offset_for_ui.borrow_mut() = output.state.offset;
+        *rendered_scroll_offset_for_ui.borrow_mut() = output.state.clamped_offset();
         *rendered_scroll_id_for_ui.borrow_mut() = Some(output.id);
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness
         .input_mut()
         .events
         .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
     harness.step();
-    harness.input_mut().events.push(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::Vec2::ZERO,
-        phase: egui::TouchPhase::Start,
-        modifiers: egui::Modifiers::default(),
-    });
-    harness.input_mut().events.push(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(-600.0, -700.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness
+        .input_mut()
+        .events
+        .push(components::test_support::wheel_in_phase(
+            egui::Vec2::ZERO,
+            egui::TouchPhase::Start,
+        ));
+    harness
+        .input_mut()
+        .events
+        .push(components::test_support::wheel(egui::vec2(-600.0, -700.0)));
     harness.run_steps(3);
 
     // Snap the fixture to a physical-pixel x offset before capturing the
@@ -88,10 +86,7 @@ fn pod_log_viewer_rebase_keeps_scrolled_wide_text_in_place() {
     let scroll_id = rendered_scroll_id
         .borrow()
         .expect("log scroll area was rendered");
-    let mut scroll_state = egui::scroll_area::State::load(&harness.ctx, scroll_id)
-        .expect("log scroll state was persisted");
-    scroll_state.offset.x = 600.0;
-    scroll_state.store(&harness.ctx, scroll_id);
+    update_stored_scroll_offset(&harness.ctx, scroll_id, |offset| offset.x = 600.0);
     harness.run_steps(2);
 
     let before_offset = *rendered_scroll_offset.borrow();
@@ -195,12 +190,10 @@ fn pod_log_viewer_rebase_keeps_scrolled_wide_text_in_place() {
         .events
         .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
     harness.step();
-    harness.input_mut().events.push(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 10_000.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness
+        .input_mut()
+        .events
+        .push(components::test_support::wheel(egui::vec2(0.0, 10_000.0)));
     harness.run_steps(3);
     let history_scroll_offset = *rendered_scroll_offset.borrow();
     assert!(

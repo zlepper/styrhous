@@ -340,10 +340,12 @@ fn show_cell(
             );
             let rect = Rect::from_min_size(value_rect.min, galley.rect.size());
             let link = value_ui
-                .interact(rect, value_ui.id().with("link"), Sense::click())
+                .interact(rect, value_ui.scope_id().with("link"), Sense::click())
                 .with_pointing_hand();
             let name = format!("Open details for {} {text}", property.label);
-            link.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Link, true, &name));
+            link.widget_info(|| {
+                egui::WidgetInfo::labeled(egui::accesskit::Role::Link, true, &name)
+            });
             let elided = galley.elided;
             type_scale::paint_text_as(
                 value_ui,
@@ -379,7 +381,7 @@ fn selectable_text(ui: &mut Ui, galley: std::sync::Arc<egui::Galley>, text: &str
     // interaction, and the text keeps its exact position.
     let sense = (Sense::click_and_drag() - Sense::FOCUSABLE) | Sense::hover();
     let (rect, response) = ui.allocate_exact_size(galley.rect.size(), sense);
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, text));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, text));
     let elided = galley.elided;
     let color = galley
         .job
@@ -520,8 +522,6 @@ impl<'a> Copyable<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
-    use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
 
     #[test]
@@ -535,7 +535,7 @@ mod tests {
 
     #[test]
     fn copying_a_value_reports_it_and_confirms() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, copied: &mut Vec<String>| {
                 ui.set_width(640.0);
                 let properties = [
@@ -547,7 +547,6 @@ mod tests {
             },
             Vec::new(),
         );
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Copy UID").click();
         harness.run();
@@ -560,7 +559,7 @@ mod tests {
 
     #[test]
     fn cells_flow_into_rows_of_columns() {
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.set_width(500.0);
             let properties = [
                 Property::text("Kind", "Pod"),
@@ -569,7 +568,6 @@ mod tests {
             ];
             let _ = PropertyGrid::new(&properties).show(ui);
         });
-        setup_egui(&mut harness);
         harness.run();
         let kind = harness.get_by_label("Kind").rect();
         let name = harness.get_by_label("Name").rect();
@@ -589,11 +587,10 @@ mod tests {
     #[test]
     fn the_copied_confirmation_shows_then_expires() {
         const VALUE: &str = "d1f2c3a4-b5e6-47f8-9a0b-1c2d3e4f5a6b-and-a-long-suffix";
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.set_width(160.0);
             let _ = Copyable::new(VALUE).label("UID").show(ui);
         });
-        setup_egui(&mut harness);
         harness.run();
         let value = harness.get_by_label("Copy UID").rect().center();
         let copied = crate::test_support::click_and_collect_copies(&mut harness, value);

@@ -326,7 +326,7 @@ pub(super) fn show_data_conflict_dialog(
     use components::icons::Icon;
     use components::{Dialog, Prose};
     let response = Dialog::new(
-        egui::Id::new("resource-data-conflict-dialog"),
+        egui::Id::unique("resource-data-conflict-dialog"),
         Icon::ArrowPath,
         Tone::Warning,
         "Data changed on cluster",

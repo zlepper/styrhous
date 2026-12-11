@@ -780,7 +780,7 @@ fn show_overview(
         _ => None,
     };
     let now = crate::ui::clock::now(ui.ctx());
-    let node_id = ui.id().with("overview-node");
+    let node_id = ui.scope_id().with("overview-node");
     // The controller first, then any other owners; each links to its inspector when the
     // cluster serves its kind.
     let mut owners: Vec<_> = detail.owners.iter().collect();
@@ -792,7 +792,7 @@ fn show_overview(
             let action =
                 resource_owner::navigation_action(navigation, owner, detail.namespace.as_deref());
             (
-                ui.id().with(("overview-owner", index)),
+                ui.scope_id().with(("overview-owner", index)),
                 format!("{} {}", owner.kind, owner.name),
                 action,
             )
@@ -1087,7 +1087,7 @@ fn metadata_card(
 }
 
 fn show_normal_events_id(history_entry_id: u64) -> egui::Id {
-    egui::Id::new(("show-normal-events", history_entry_id))
+    egui::Id::unique(("show-normal-events", history_entry_id))
 }
 
 /// Whether the reader asked for the normal events of this inspector.

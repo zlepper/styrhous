@@ -3,7 +3,7 @@
 //! the worker results the editor really receives, then driven with keys and pointer clicks.
 
 use super::*;
-use components::test_support::{BOARD_SIZE, click_label, rest_pointer};
+use components::test_support::{BOARD_SIZE, click_label, harness_builder, rest_pointer};
 
 /// The UI state holding one editor, rendered the way its window renders it.
 struct BoardState {
@@ -17,7 +17,7 @@ const EDITOR_ID: u64 = 1;
 fn board_harness(editor: YamlEditorWindowState) -> Harness<'static, BoardState> {
     let mut ui = UiState::default();
     ui.yaml_editors.insert(editor.id, editor);
-    let mut harness = Harness::builder().with_size(BOARD_SIZE).build_ui_state(
+    let mut harness = harness_builder().with_size(BOARD_SIZE).build_ui_state(
         |ctx, state: &mut BoardState| {
             state.ctx = Some(ctx.clone());
             let editor = state
@@ -35,7 +35,6 @@ fn board_harness(editor: YamlEditorWindowState) -> Harness<'static, BoardState> 
             ctx: None,
         },
     );
-    components::test_support::setup_egui(&mut harness);
     // See `snapshot_editor`: let the panels measure themselves with the theme.
     harness.run_steps(1);
     harness.run();

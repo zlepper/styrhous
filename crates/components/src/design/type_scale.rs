@@ -12,15 +12,16 @@
 //! helpers here reproduce:
 //!
 //! - **Line boxes with half-leading.** A CSS line is `line-height` tall and
-//!   the glyph box (ascent + descent) sits centred in it. egui puts glyphs at
-//!   the top of a row. [`TextRole::galley`] and [`TextRole::label`] lay text
-//!   out in CSS line boxes, baseline exactly where Chromium puts it, for text
-//!   that is positioned by its top edge (block flow, painter code).
+//!   the glyph box (ascent + descent) sits centred in it. egui centres it
+//!   too, but rounds ascent, descent and baseline differently, which can put
+//!   the baseline a device pixel off. [`TextRole::galley`] and
+//!   [`TextRole::label`] lay text out in CSS line boxes, baseline exactly
+//!   where Chromium puts it, for text that is positioned by its top edge
+//!   (block flow, painter code).
 //! - **Centred single lines.** Inside a flex box with `align-items: center`
 //!   (buttons, pills, rows) CSS centres the line box. Painter code centres a
-//!   [`TextRole::galley`] rect, which is that line box. For egui widgets,
-//!   [`TextRole::rich_text`] shrinks the row symmetrically so egui's own
-//!   centring lands the baseline on the same pixel.
+//!   [`TextRole::galley`] rect, which is that line box; egui widgets given
+//!   the galley as their text centre it the same way.
 //! - **Tracking and case.** `letter-spacing` is applied after every
 //!   character, including the last; egui only spaces between characters, so
 //!   [`TextRole::galley`] adds the trailing space to its width. Upper-case
@@ -277,8 +278,8 @@ impl TextRole {
     ///
     /// Rows keep egui's own height (the font's glyph box), so this suits
     /// text whose vertical position egui decides. For text that must sit on
-    /// the design's baseline use [`Self::rich_text`] (single centred lines)
-    /// or [`Self::galley`] (blocks).
+    /// the design's baseline use [`Self::galley`]: as a widget's text, egui
+    /// centres its line box as CSS does.
     pub fn text(&self, ctx: &Context, text: &str, color: Color32) -> RichText {
         RichText::new(self.apply_case(text))
             .font(self.font_id(ctx))
@@ -286,31 +287,9 @@ impl TextRole {
             .color(color)
     }
 
-    /// Single-line rich text in this role's font, tracking and case, for egui
-    /// widgets and layouts that centre their text (buttons, checkboxes,
-    /// horizontal rows).
-    ///
-    /// CSS centres the line box; egui centres the galley, whose glyphs sit
-    /// at its top. The row height is therefore shrunk symmetrically by the
-    /// half-leading shift ([`Self::centred_row_height`]), which puts the
-    /// baseline exactly where Chromium does once centred. Use
-    /// [`Self::galley`] for multi-line or top-aligned text.
-    pub fn rich_text(&self, ctx: &Context, text: &str) -> RichText {
-        RichText::new(self.apply_case(text))
-            .font(self.font_id(ctx))
-            .extra_letter_spacing(self.letter_spacing())
-            .line_height(Some(self.centred_row_height(ctx)))
-    }
-
-    /// The galley height [`Self::rich_text`] uses: the line height minus
-    /// twice the half-leading shift.
-    pub fn centred_row_height(&self, ctx: &Context) -> f32 {
-        self.line_height - 2.0 * self.half_leading_shift(ctx)
-    }
-
     /// A text format with the role's font, tracking and line height, for
     /// building multi-section [`LayoutJob`]s. Lay such jobs out with
-    /// [`Self::galley_from_job`] to get CSS half-leading.
+    /// [`Self::galley_from_job`] to put the baseline where Chromium does.
     pub fn text_format(&self, ctx: &Context, color: Color32) -> TextFormat {
         TextFormat {
             font_id: self.font_id(ctx),
@@ -374,7 +353,7 @@ impl TextRole {
     /// The trailing letter spacing is reserved before wrapping, so the
     /// galley never ends up wider than the job's wrap width.
     pub fn galley_from_job(&self, ctx: &Context, mut job: LayoutJob) -> Arc<Galley> {
-        let shift = self.half_leading_shift(ctx);
+        let shift = self.baseline_shift(ctx);
         let trailing = self.letter_spacing();
         if job.wrap.max_width.is_finite() {
             job.wrap.max_width = (job.wrap.max_width - trailing).max(0.0);
@@ -447,28 +426,39 @@ impl TextRole {
         ((line_height - ascent - descent) / 2.0 + ascent).floor() / pixels_per_point
     }
 
-    /// How far egui's glyphs must move down from the top of an egui row (whose height is
-    /// the line height) to sit where Chromium puts them in a line box, for text laid out
-    /// by egui itself (an editable [`egui::TextEdit`]) rather than with [`Self::galley`].
+    /// How far egui's glyphs must move down from where egui puts them in a row whose
+    /// height is the line height to sit where Chromium puts them in a line box, for text
+    /// laid out by egui itself (an editable [`egui::TextEdit`]) rather than with
+    /// [`Self::galley`].
     pub fn row_shift(&self, ctx: &Context) -> f32 {
-        self.half_leading_shift(ctx)
+        self.baseline_shift(ctx)
     }
 
-    /// How far egui's glyphs must move down from the top of an egui row
+    /// How far egui's glyphs must move down from their place in an egui row
     /// ([`Self::text_format`] sets the row height to the line height) to sit
-    /// on [`Self::css_baseline`].
-    fn half_leading_shift(&self, ctx: &Context) -> f32 {
+    /// on [`Self::css_baseline`]: at most a device pixel either way.
+    fn baseline_shift(&self, ctx: &Context) -> f32 {
         if !fonts::are_active(ctx) {
             return 0.0;
         }
-        self.half_leading_shift_at(ctx.pixels_per_point())
+        self.baseline_shift_at(ctx.pixels_per_point())
     }
 
-    fn half_leading_shift_at(&self, pixels_per_point: f32) -> f32 {
-        // egui rounds the ascent to 1/32 pt, then the baseline to a device pixel.
-        let ascent = (self.face().metrics.ascent * self.size * 32.0).round() / 32.0;
-        let egui_baseline = (ascent * pixels_per_point).round() / pixels_per_point;
-        self.css_baseline(pixels_per_point) - egui_baseline
+    fn baseline_shift_at(&self, pixels_per_point: f32) -> f32 {
+        self.css_baseline(pixels_per_point) - self.egui_baseline(pixels_per_point)
+    }
+
+    /// Distance from the top of an egui row of [`Self::line_height`] to the
+    /// baseline egui puts the glyphs on: it rounds ascent and descent to
+    /// 1/32 pt, centres the font's height in the line height, and rounds the
+    /// baseline to a device pixel.
+    fn egui_baseline(&self, pixels_per_point: f32) -> f32 {
+        let metrics = self.face().metrics;
+        let round_ui = |value: f32| (value * 32.0).round() / 32.0;
+        let ascent = round_ui(metrics.ascent * self.size);
+        let descent = round_ui(metrics.descent * self.size);
+        let baseline = ascent + (self.line_height - ascent - descent) / 2.0;
+        (baseline * pixels_per_point).round() / pixels_per_point
     }
 }
 
@@ -652,8 +642,9 @@ pub(crate) fn text_at(
 }
 
 fn describe_text(ui: &Ui, response: &Response, text: &str) {
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, ui.is_enabled(), text));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Label, ui.is_enabled(), text)
+    });
 }
 
 /// Paint `galley` at `pos` ([`paint_galley`]) as the text of `response`'s
@@ -728,8 +719,8 @@ pub(crate) fn paint_selectable_text(
 }
 
 /// Expose `galley`, painted at `pos`, as the accessibility text runs of
-/// `response`'s label. The runs cover the CSS line boxes: the half-leading
-/// shift that moved the rows' glyphs down ([`TextRole::galley`]) is undone.
+/// `response`'s label. The runs cover the CSS line boxes: the baseline
+/// shift that moved the rows ([`TextRole::galley`]) is undone.
 pub(crate) fn expose_text_runs(ui: &Ui, response: &Response, pos: egui::Pos2, galley: &Galley) {
     expose_text_runs_as(ui, response, pos, galley, egui::accesskit::Role::Label);
 }
@@ -749,10 +740,12 @@ pub(crate) fn expose_text_runs_as(
         ui.ctx(),
         response.id,
         None,
-        role,
         egui::emath::TSTransform::from_translation(pos.to_vec2()),
         galley,
     );
+    // egui no longer sets the widget's role along with its text runs.
+    ui.ctx()
+        .accesskit_node_builder(response.id, |node| node.set_role(role));
 }
 
 /// Display · 28/36 · 700, −0.01 em. Board titles and log viewer headers.
@@ -873,6 +866,7 @@ pub const ALL: [TextRole; 28] = [
 #[cfg(test)]
 mod tests {
     use super::*;
+
     use crate::design::fonts::family;
 
     #[test]
@@ -1007,7 +1001,7 @@ mod tests {
     fn galleys_put_the_baseline_where_chromium_does_at_any_scale() {
         let ctx = Context::default();
         crate::design::theme::configure_default(&ctx);
-        for pixels_per_point in [1.0, 2.0] {
+        for pixels_per_point in [1.0, 1.25, 1.5, 2.0] {
             // The first pass at a new scale may still use the old font atlas.
             run_at(&ctx, pixels_per_point, |_| {});
             run_at(&ctx, pixels_per_point, |ui| {
@@ -1415,7 +1409,7 @@ mod tests {
     #[test]
     fn labels_are_read_as_their_text_with_text_runs() {
         use egui_kittest::kittest::{NodeT as _, Queryable as _};
-        let mut harness = egui_kittest::Harness::builder().build_ui(|ui| {
+        let mut harness = crate::test_support::harness_builder().build_ui(|ui| {
             ui.set_width(120.0);
             BODY.label(ui, "Container start", Color32::WHITE);
             BODY.label(
@@ -1424,7 +1418,6 @@ mod tests {
                 Color32::WHITE,
             );
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
         let single = harness.get_by_label("Container start");
         assert_eq!(single.accesskit_node().role(), egui::accesskit::Role::Label);

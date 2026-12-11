@@ -6,9 +6,10 @@
 //! rings the control, not its label. Disabled controls fade to the theme's
 //! disabled opacity as one group.
 
+use egui::accesskit::Role;
 use egui::{
     Color32, CornerRadius, Painter, Rect, Response, Sense, Stroke, StrokeKind, Ui, Vec2,
-    WidgetInfo, WidgetType, pos2, vec2,
+    WidgetInfo, pos2, vec2,
 };
 
 use crate::PointingHand;
@@ -48,13 +49,13 @@ impl CheckState {
     pub(crate) fn describe(self, response: &Response, enabled: bool, label: &str) {
         match self {
             Self::Mixed => {
-                response.widget_info(|| WidgetInfo::labeled(WidgetType::Checkbox, enabled, label));
+                response.widget_info(|| WidgetInfo::labeled(Role::CheckBox, enabled, label));
                 response.ctx.accesskit_node_builder(response.id, |node| {
                     node.set_toggled(egui::accesskit::Toggled::Mixed);
                 });
             }
             state => response.widget_info(|| {
-                WidgetInfo::selected(WidgetType::Checkbox, enabled, state == Self::On, label)
+                WidgetInfo::selected(Role::CheckBox, enabled, state == Self::On, label)
             }),
         }
     }
@@ -267,11 +268,11 @@ impl Kind {
     fn describe(self, response: &Response, enabled: bool, label: &str) {
         match self {
             Self::Checkbox(state) => state.describe(response, enabled, label),
-            Self::Radio(selected) => response.widget_info(|| {
-                WidgetInfo::selected(WidgetType::RadioButton, enabled, selected, label)
-            }),
-            Self::Switch(on) => response
-                .widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, enabled, on, label)),
+            Self::Radio(selected) => response
+                .widget_info(|| WidgetInfo::selected(Role::RadioButton, enabled, selected, label)),
+            Self::Switch(on) => {
+                response.widget_info(|| WidgetInfo::selected(Role::CheckBox, enabled, on, label))
+            }
         }
     }
 
@@ -716,7 +717,7 @@ impl<'a> RadioCard<'a> {
             .with_pointing_hand();
         response.widget_info(|| {
             WidgetInfo::selected(
-                WidgetType::RadioButton,
+                Role::RadioButton,
                 ui.is_enabled(),
                 self.selected,
                 self.title,

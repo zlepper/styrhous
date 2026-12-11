@@ -9,7 +9,7 @@ use std::rc::Rc;
 
 use components::design::theme::{ThemeExt, Tone};
 use components::design::{radius, size, space};
-use components::test_support::{UiHarnessSnapshot, setup_egui};
+use components::test_support::{UiHarnessSnapshot, harness_builder, wheel};
 use components::{
     BladeNavigation, Button, ButtonSize, ClusterAction, ClusterEntry, ClusterSwitcher,
     ClusterSwitcherState, ClusterTarget, ClusterTile, CodeMark, CodeSpan, ControlState, FilterChip,
@@ -24,9 +24,7 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 
 fn harness<'a>(size: egui::Vec2, scene: impl FnMut(&mut Ui) + 'a) -> Harness<'a> {
-    let mut harness = Harness::builder().with_size(size).build_ui(scene);
-    setup_egui(&mut harness);
-    harness.set_size(size);
+    let mut harness = harness_builder().with_size(size).build_ui(scene);
     harness.run();
     harness
 }
@@ -778,12 +776,7 @@ fn inspector_body_lights_the_last_section_at_the_end_of_the_scroll() {
     let body = vec2(400.0, 200.0).to_pos2();
     harness.event(egui::Event::PointerMoved(body));
     for _ in 0..8 {
-        harness.event(egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: vec2(0.0, -400.0),
-            modifiers: Modifiers::NONE,
-            phase: egui::TouchPhase::Move,
-        });
+        harness.event(wheel(vec2(0.0, -400.0)));
         harness.run();
     }
     assert_eq!(
@@ -951,12 +944,7 @@ fn a_rail_with_more_sections_than_room_scrolls() {
     );
     harness.event(egui::Event::PointerMoved(vec2(100.0, 120.0).to_pos2()));
     for _ in 0..4 {
-        harness.event(egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: vec2(0.0, -300.0),
-            modifiers: Modifiers::NONE,
-            phase: egui::TouchPhase::Move,
-        });
+        harness.event(wheel(vec2(0.0, -300.0)));
         harness.run();
     }
     assert!(last_top(&harness) < 220.0, "scrolling brings it into view");

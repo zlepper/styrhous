@@ -121,7 +121,7 @@ pub(super) fn show_revision_history(
                 if column_id == "revision" {
                     response.widget_info(|| {
                         egui::WidgetInfo::selected(
-                            egui::WidgetType::Button,
+                            egui::accesskit::Role::Button,
                             true,
                             release.revision == selected_revision,
                             format!("Select revision {}", release.revision),

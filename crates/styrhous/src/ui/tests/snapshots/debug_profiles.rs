@@ -373,7 +373,7 @@ fn a_menu_from_the_front_blade_draws_above_the_whole_stack() {
     let layer = harness.ctx.layer_id_at(item).expect("a layer at the item");
     // The topmost layer at the item belongs to the menu: none of the stack's
     // blades or scrims covers it.
-    let stack = egui::Id::new("global-blade-stack");
+    let stack = egui::Id::unique("global-blade-stack");
     let stack_layers: Vec<egui::Id> = (0..=2)
         .map(|index| stack.with(("blade", index)))
         .chain([stack.with("scrim")])

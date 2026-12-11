@@ -39,7 +39,7 @@ pub(crate) fn show_delete_confirmation(
             .plain("."),
     };
     let action = ConfirmationDialog {
-        id: egui::Id::new("delete-resource-confirmation"),
+        id: egui::Id::unique("delete-resource-confirmation"),
         icon: components::icons::Icon::Trash,
         title: "Delete resource?",
         message: scope_text,
@@ -111,7 +111,7 @@ pub(crate) fn show_bulk_delete_confirmation(
         )
     });
     let action = ConfirmationDialog {
-        id: egui::Id::new("bulk-delete-resources-confirmation"),
+        id: egui::Id::unique("bulk-delete-resources-confirmation"),
         icon: components::icons::Icon::Trash,
         title: &title,
         message: (&message).into(),
@@ -203,7 +203,7 @@ pub(crate) fn show_force_delete_confirmation(
     // The dialog checks the typed name itself, after this frame's typing.
     let confirm_enabled = delay_elapsed;
     let action = ConfirmationDialog {
-        id: egui::Id::new("force-delete-resource-confirmation"),
+        id: egui::Id::unique("force-delete-resource-confirmation"),
         icon: components::icons::Icon::Trash,
         title: "Force delete resource?",
         message: Prose::new()

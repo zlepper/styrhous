@@ -2,7 +2,7 @@ use super::*;
 use crate::ansi::AnsiStyleSpan;
 use crate::worker::PodLogStreamTarget;
 use components::LogStream;
-use components::test_support::distinct_role_theme;
+use components::test_support::{distinct_role_theme, harness_builder};
 
 #[test]
 fn ansi_styling_is_rendered_or_left_plain_by_the_colours_toggle() {
@@ -41,7 +41,7 @@ fn display_toggles_update_the_shared_options() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -50,7 +50,6 @@ fn display_toggles_update_the_shared_options() {
             &mut close_requested,
         )
     });
-    components::test_support::setup_egui(&mut harness);
     // The floating toolbar sizes itself in its first frames.
     harness.run_steps(3);
 
@@ -128,13 +127,12 @@ fn source_columns_line_the_messages_of_all_sources_up() {
     ));
     let measured = Rc::new(RefCell::new(None));
     let (window_for_ui, measured_for_ui) = (window.clone(), measured.clone());
-    let mut harness = Harness::builder().build_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         let layout = RowLayout::new(ui, &window_for_ui.borrow(), LogDisplayOptions::default());
         let longest = components::LogLine::source_name_width(ui, "a-much-longer-worker-name-0");
         let shortest = components::LogLine::source_name_width(ui, "api-0");
         *measured_for_ui.borrow_mut() = Some((layout, longest, shortest));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let (layout, longest, shortest) = measured.borrow().expect("the layout was measured");
@@ -243,7 +241,7 @@ fn source_label_visibility_is_per_window() {
     let first_options_for_ui = first_options.clone();
     let first_store = LogStoreService::default();
     let mut first_close_requested = false;
-    let mut first_harness = Harness::builder().build_ui(move |ctx| {
+    let mut first_harness = harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut first_for_ui.borrow_mut(),
@@ -257,7 +255,7 @@ fn source_label_visibility_is_per_window() {
     let second_options_for_ui = second_options.clone();
     let second_store = LogStoreService::default();
     let mut second_close_requested = false;
-    let mut second_harness = Harness::builder().build_ui(move |ctx| {
+    let mut second_harness = harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut second_for_ui.borrow_mut(),
@@ -266,8 +264,6 @@ fn source_label_visibility_is_per_window() {
             &mut second_close_requested,
         )
     });
-    components::test_support::setup_egui(&mut first_harness);
-    components::test_support::setup_egui(&mut second_harness);
     first_harness.run();
     second_harness.run();
 
@@ -555,7 +551,7 @@ fn pod_log_viewer_utf8_grapheme_selection_snapshot() {
         },
     });
 
-    snapshot_window(
+    snapshot_window_with_missing_glyphs(
         window,
         "pod_logs/pod_log_viewer_utf8_grapheme_selection_snapshot/utf8_grapheme_selection",
     );
@@ -609,7 +605,7 @@ fn command_f_focuses_log_search_input() {
     let display_options_for_ui = display_options.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = harness_builder().build_ui(move |ctx| {
         show_log_window(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -618,7 +614,6 @@ fn command_f_focuses_log_search_input() {
             &mut close_requested,
         );
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
     harness.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::F);
     harness.step();

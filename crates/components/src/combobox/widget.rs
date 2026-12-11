@@ -4,7 +4,7 @@ impl Combobox<NoFilter> {
     /// A combobox with an explicit ID.
     pub fn new(id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
         Combobox {
-            id_salt: Id::new(id_salt),
+            id_salt: Id::unique(id_salt),
             label: None,
             accessibility_label: None,
             placeholder: None,
@@ -33,7 +33,7 @@ impl Combobox<NoFilter> {
     pub fn from_label(label: impl Into<WidgetText>) -> Self {
         let label = label.into();
         Combobox {
-            id_salt: Id::new(label.text()),
+            id_salt: Id::unique(label.text()),
             label: Some(label),
             ..Self::new(())
         }
@@ -345,7 +345,11 @@ impl<F> Combobox<WithFilter<F>> {
             });
         trigger.widget_info(|| egui::WidgetInfo {
             current_text_value: value.clone(),
-            ..egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, enabled, &accessibility_label)
+            ..egui::WidgetInfo::labeled(
+                egui::accesskit::Role::ComboBox,
+                enabled,
+                &accessibility_label,
+            )
         });
         ui.ctx().accesskit_node_builder(trigger.id, |node| {
             if read_only {
@@ -546,20 +550,21 @@ impl<F> Combobox<WithFilter<F>> {
             let response =
                 crate::frames::show_anchored_popover(ui, &theme, |ui| body(ui, &mut state))
                     .response;
-            ui.ctx().accesskit_node_builder(response.id, |builder| {
-                builder.set_label(popup_label);
-            });
-        } else if let Some(popup) = Popup::menu(&trigger)
-            .width(popup_width)
-            .gap(size::POPOVER_GAP)
-            .frame(egui::Frame::NONE)
-            .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
-            .show(|ui| crate::frames::show_anchored_popover(ui, &theme, |ui| body(ui, &mut state)))
-        {
-            ui.ctx()
-                .accesskit_node_builder(popup.response.id, |builder| {
-                    builder.set_label(popup_label);
+            crate::a11y::describe_menu(&response, None, &popup_label);
+        } else {
+            let mut node = None;
+            let popup = Popup::menu(&trigger)
+                .width(popup_width)
+                .gap(size::POPOVER_GAP)
+                .frame(egui::Frame::NONE)
+                .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
+                .show(|ui| {
+                    node = crate::a11y::popup_node(ui);
+                    crate::frames::show_anchored_popover(ui, &theme, |ui| body(ui, &mut state))
                 });
+            if let Some(popup) = popup {
+                crate::a11y::describe_menu(&popup.response, node, &popup_label);
+            }
         }
 
         if keyboard.close_requested {

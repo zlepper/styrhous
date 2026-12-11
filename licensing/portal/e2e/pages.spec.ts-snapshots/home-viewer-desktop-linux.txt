@@ -34,7 +34,7 @@
     - paragraph: Status, restarts, CPU and memory, updated live. Group by namespace. Filter to problems and step through them. CRDs get the same columns as kubectl get.
   - article:
     - 'link "Enlarge screenshot: Cluster switcher"':
-      - /url: /_app/immutable/assets/a16_cluster_switcher.CNzYO4FJ.png
+      - /url: /_app/immutable/assets/a16_cluster_switcher.Bxy1dA6F.png
       - img "Cluster switcher with pinned, recent and cloud-discovered clusters"
     - heading "Cluster switcher" [level=3]
     - paragraph: Pinned and recent clusters, one shortcut each. Unreachable clusters are marked before you switch.
@@ -46,13 +46,13 @@
     - paragraph: Finds clusters in AWS, Azure and Tailscale and adds them to your kubeconfig.
   - article:
     - 'link "Enlarge screenshot: Logs"':
-      - /url: /_app/immutable/assets/l01_logs_following_with_search.C4moYuwL.png
+      - /url: /_app/immutable/assets/l01_logs_following_with_search.Btg8DYc0.png
       - img "Log viewer with a volume chart, highlighted search matches and error lines"
     - heading "Logs" [level=3]
     - paragraph: Several pods in one timeline. Large logs stay fast. Regex search. Logs from before the last restart.
   - article:
     - 'link "Enlarge screenshot: YAML editor"':
-      - /url: /_app/immutable/assets/y02_editor_completion_problems.C9ekU5Fh.png
+      - /url: /_app/immutable/assets/y02_editor_completion_problems.D07XjrbJ.png
       - img "YAML editor suggesting imagePullPolicy values with documentation"
     - heading "YAML editor" [level=3]
     - paragraph: Completion from your cluster's schema, CRDs included. Errors as you type. Dry run before apply.

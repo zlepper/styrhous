@@ -38,7 +38,10 @@ pub fn visuals(theme: &Theme, pixels_per_point: f32) -> Visuals {
         faint_bg_color: theme.surface.panel,
         extreme_bg_color: theme.components.field_bg,
         text_edit_bg_color: Some(theme.components.field_bg),
-        code_bg_color: theme.code.surface,
+        code: egui::CodeVisuals {
+            bg_color: theme.code.surface,
+            ..base.code
+        },
         panel_fill: theme.surface.canvas,
         window_fill: theme.surface.raised,
         window_stroke: raised_ring,
@@ -105,8 +108,9 @@ fn widgets(theme: &Theme, pixels_per_point: f32) -> Widgets {
 }
 
 /// Apply `theme` to egui: select its dark or light mode, replace that mode's
-/// visuals with [`visuals`], set the text styles from the type scale and give
-/// stock buttons the design's small control padding.
+/// visuals with [`visuals`], set the text styles from the type scale, give
+/// stock widgets the design's spacing and small control padding and keep
+/// scroll areas inside their content.
 ///
 /// Text styles use the Harbour font families; install them with
 /// [`crate::design::fonts::install`] (as [`super::configure_default`] does).
@@ -123,6 +127,11 @@ pub(crate) fn apply_theme(ctx: &Context, theme: &Theme) {
     ctx.style_mut_of(mode, |style| {
         style.visuals = visuals(theme, pixels_per_point);
         style.spacing.button_padding = size::BUTTON_PADDING_SM;
+        style.spacing.item_spacing = size::ITEM_SPACING;
+        style.spacing.interact_size = size::INTERACT_SIZE;
+        // egui would otherwise also spring back an offset requested past the
+        // end instead of clamping it, and drift with content added meanwhile.
+        style.spacing.scroll.kinetic.rubber_band = false;
         crate::tooltip::configure_style(style);
         for (text_style, role) in [
             (TextStyle::Small, type_scale::META),
@@ -158,10 +167,11 @@ mod tests {
         assert_eq!(visuals.panel_fill, theme.surface.canvas);
         assert_eq!(visuals.window_fill, theme.surface.raised);
         assert_eq!(visuals.extreme_bg_color, theme.components.field_bg);
-        assert_eq!(visuals.code_bg_color, theme.code.surface);
+        assert_eq!(visuals.code.bg_color, theme.code.surface);
         assert_eq!(visuals.override_text_color, Some(theme.text.primary));
         assert_eq!(visuals.hyperlink_color, theme.accent.text);
         assert_eq!(visuals.selection.bg_fill, theme.accent.tint);
+        assert!(!style.spacing.scroll.kinetic.rubber_band);
         // Buttons fill with `weak_bg_fill`.
         assert_eq!(visuals.widgets.inactive.weak_bg_fill, theme.control.fill);
         assert_eq!(
@@ -232,13 +242,13 @@ mod tests {
     }
 
     #[test]
-    fn stock_buttons_get_the_small_control_padding() {
+    fn stock_widgets_get_the_design_spacing() {
         let ctx = Context::default();
         switch(&ctx, Arc::new(Theme::default()));
-        assert_eq!(
-            ctx.global_style().spacing.button_padding,
-            size::BUTTON_PADDING_SM
-        );
+        let spacing = &ctx.global_style().spacing;
+        assert_eq!(spacing.button_padding, size::BUTTON_PADDING_SM);
+        assert_eq!(spacing.item_spacing, size::ITEM_SPACING);
+        assert_eq!(spacing.interact_size, size::INTERACT_SIZE);
     }
 
     /// Runs one pass at `pixels_per_point` and returns the inactive border width

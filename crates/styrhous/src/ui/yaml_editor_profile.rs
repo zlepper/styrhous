@@ -123,12 +123,7 @@ impl YamlEditorProfile {
         let initial_offset = self.scroll_metrics.offset.y;
         self.input.events = vec![
             egui::Event::PointerMoved(pointer_position),
-            egui::Event::MouseWheel {
-                unit: egui::MouseWheelUnit::Point,
-                delta: egui::vec2(0.0, self.next_scroll_delta_y),
-                phase: egui::TouchPhase::Move,
-                modifiers: egui::Modifiers::NONE,
-            },
+            components::test_support::wheel(egui::vec2(0.0, self.next_scroll_delta_y)),
         ];
         let result = self.run_frame();
         debug_assert!((self.scroll_metrics.offset.y - initial_offset).abs() > f32::EPSILON);

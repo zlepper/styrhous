@@ -73,7 +73,7 @@ pub(super) fn show_log_window_with_scroll_state(
 
 /// The focus id of the window's text canvas, which the caret lives on.
 fn caret_focus_id(window_id: u64) -> egui::Id {
-    egui::Id::new(("pod-log-caret", window_id))
+    egui::Id::unique(("pod-log-caret", window_id))
 }
 
 /// Alt+Up and Alt+Down step to the previous and next displayed line, from
@@ -149,10 +149,10 @@ fn show_problem_ticks(
     );
     let content = output.content_size.y.max(1.0);
     let visible = (output.inner_rect.height() / content).clamp(0.0, 1.0);
-    let start = (output.state.offset.y / content).clamp(0.0, 1.0 - visible);
+    let start = (output.state.clamped_offset().y / content).clamp(0.0, 1.0 - visible);
     // The track floats over the lines like a scroll bar, so it is a layer of
     // its own rather than a sibling of their text.
-    let response = egui::Area::new(egui::Id::new(("pod-log-problems", window.id)))
+    let response = egui::Area::new(egui::Id::unique(("pod-log-problems", window.id)))
         .order(egui::Order::Middle)
         .fixed_pos(track.min)
         .constrain(false)
@@ -290,7 +290,7 @@ fn show_log_lines(
     // raster positions during a source rebase.
     let row_step = (size::LOG_ROW * pixels_per_point).round() / pixels_per_point;
     let row_height = row_step;
-    let scroll_area_salt = egui::Id::new(("pod-log-lines", window.id));
+    let scroll_area_salt = egui::Id::unique(("pod-log-lines", window.id));
     // A log with no lines to show says why, over an empty scroll area.
     let empty_state = if initial_spool_is_pending(window) {
         request_page_for_display_row(window, log_store, window.total_lines.saturating_sub(1));
@@ -314,14 +314,15 @@ fn show_log_lines(
     // `ScrollArea::id_salt` hashes the salt into an `IdSalt` before it
     // scopes it to this UI. Mirror both steps when reading its state.
     let scroll_id = ui.make_persistent_id(egui::IdSalt::new(scroll_area_salt));
-    let scroll_state = egui::scroll_area::State::load(&ctx, scroll_id);
-    let horizontal_offset = scroll_state.as_ref().map_or(0.0, |state| state.offset.x);
+    let offset = egui::scroll_area::State::load(&ctx, scroll_id)
+        .map_or(egui::Vec2::ZERO, |state| state.clamped_offset());
+    let horizontal_offset = offset.x;
     // The virtual fragment renderer rounds its content origin to the
     // physical pixel grid. Store that same normalized value so a rebase
     // cannot turn a fractional wheel offset into a one-pixel horizontal text
     // jump on its next frame.
     let horizontal_offset = (horizontal_offset * pixels_per_point).round() / pixels_per_point;
-    let vertical_offset = scroll_state.as_ref().map_or(0.0, |state| state.offset.y);
+    let vertical_offset = offset.y;
     window.visible_top_display_row = (vertical_offset / row_step).max(0.0).floor() as usize;
     window.visible_rows = (ui.available_height() / row_step).ceil() as usize;
     let viewport_width = ui.available_width();
@@ -489,7 +490,7 @@ fn show_log_lines(
                 let interaction_response = ui
                     .interact(
                         shown.response.rect,
-                        egui::Id::new(("pod-log-line", window.id, display_row)),
+                        egui::Id::unique(("pod-log-line", window.id, display_row)),
                         egui::Sense::click_and_drag(),
                     )
                     .on_hover_cursor(egui::CursorIcon::Text);
@@ -592,20 +593,26 @@ fn show_log_lines(
             ctx.request_repaint();
         }
     }
-    update_tail_follow_state(&ctx, window, &output, requested_offset.is_none());
+    update_tail_follow_state(
+        &ctx,
+        window,
+        output.state.clamped_offset().y,
+        (output.content_size.y - output.inner_rect.height()).max(0.0),
+        requested_offset.is_none(),
+    );
     output
 }
 
 pub(super) fn update_tail_follow_state(
     ctx: &egui::Context,
     window: &mut PodLogWindowState,
-    output: &egui::scroll_area::ScrollAreaOutput<()>,
+    vertical_offset: f32,
+    maximum_offset: f32,
     may_attach_to_near_tail: bool,
 ) {
-    let maximum_offset = (output.content_size.y - output.inner_rect.height()).max(0.0);
     if window.tail.observe_scroll(
         maximum_offset,
-        output.state.offset.y,
+        vertical_offset,
         may_attach_to_near_tail,
         TAIL_BOTTOM_TOLERANCE_POINTS,
     ) {

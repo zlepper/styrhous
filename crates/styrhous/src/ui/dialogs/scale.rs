@@ -33,7 +33,7 @@ pub(crate) fn show_scale_dialog(
     // The body edits the count; the footer reads it after this frame's edit.
     let edited = std::cell::Cell::new(None);
     let response = Dialog::new(
-        egui::Id::new("resource-scale-dialog"),
+        egui::Id::unique("resource-scale-dialog"),
         components::icons::Icon::ArrowsUpDown,
         components::design::theme::Tone::Accent,
         &title,

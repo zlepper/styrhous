@@ -490,7 +490,8 @@ fn show_templates(ui: &mut egui::Ui, settings: &mut NamespaceSelectorSettings) {
         if reordered {
             ui.ctx().memory_mut(|memory| {
                 for index in 0..settings.templates.len() {
-                    memory.surrender_focus(egui::Id::new(("namespace-identity-template", index)));
+                    memory
+                        .surrender_focus(egui::Id::unique(("namespace-identity-template", index)));
                 }
             });
         }

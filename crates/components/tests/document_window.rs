@@ -5,7 +5,7 @@
 use components::design::theme::Tone;
 use components::design::{size, space};
 use components::icons::Icon;
-use components::test_support::{UiHarnessSnapshot, canvas_harness};
+use components::test_support::{UiHarnessSnapshot, canvas_harness, harness_builder};
 use components::{
     Banner, BannerButton, Button, ButtonVariant, CodeColor, CodeLine, CodeSpan, CodeSurface,
     Completion, CompletionDoc, CompletionExpects, Problem, ProblemsPanel, Severity, StatusBar,
@@ -191,7 +191,7 @@ fn banner_buttons_report_their_index() {
             variant: ButtonVariant::DangerQuiet,
         },
     ];
-    let mut harness = egui_kittest::Harness::new_ui_state(
+    let mut harness = harness_builder().build_ui_state(
         move |ui, clicked: &mut Vec<Option<usize>>| {
             let response = Banner::new(Tone::Danger, "Message")
                 .buttons(&buttons)
@@ -203,7 +203,6 @@ fn banner_buttons_report_their_index() {
         },
         Vec::new(),
     );
-    components::test_support::setup_egui(&mut harness);
     harness.run();
     for (label, expected) in [("Second", Some(1)), ("First", Some(0))] {
         let position = harness.get_by_label(label).rect().center();

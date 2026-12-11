@@ -4,7 +4,7 @@ use crate::resource_schema::{
     CompletionContext, CompletionContextKind, CompletionSuggestion, ResourceSchema,
 };
 use crate::worker::ResourceApiError;
-use components::test_support::{HarnessSnapshotOptions, UiHarnessSnapshot};
+use components::test_support::{HarnessSnapshotOptions, UiHarnessSnapshot, harness_builder};
 use egui_kittest::{Harness, kittest::Queryable};
 use k8s_openapi::serde_json::json;
 
@@ -104,7 +104,7 @@ fn snapshot_editor(editor: YamlEditorWindowState, name: &str) {
         editor.validation_revision = editor.validation_revision.max(1);
         editor.validation_due = None;
     }
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = harness_builder().build_ui_state(
         |ctx, state: &mut SnapshotState| {
             show_editor_window(ctx, &mut state.editor, &mut state.commands);
         },
@@ -114,9 +114,7 @@ fn snapshot_editor(editor: YamlEditorWindowState, name: &str) {
             ctx: None,
         },
     );
-    components::test_support::setup_egui(&mut harness);
-    // The harness renders its first frame before `setup_egui` applies the
-    // theme; one more frame lets the panels measure themselves with it.
+    // One more frame lets the panels measure themselves.
     harness.run_steps(1);
     harness.state_mut().editor.confirm_discard = confirm_discard;
     harness.run();
@@ -130,7 +128,7 @@ struct SnapshotState {
 }
 
 fn editor_harness(editor: YamlEditorWindowState) -> Harness<'static, SnapshotState> {
-    let mut harness = Harness::builder().build_ui_state(
+    let mut harness = harness_builder().build_ui_state(
         |ctx, state: &mut SnapshotState| {
             state.ctx = Some(ctx.clone());
             show_editor_window(ctx, &mut state.editor, &mut state.commands);
@@ -141,7 +139,6 @@ fn editor_harness(editor: YamlEditorWindowState) -> Harness<'static, SnapshotSta
             ctx: None,
         },
     );
-    components::test_support::setup_egui(&mut harness);
     // See `snapshot_editor`: let the panels measure themselves with the theme.
     harness.run_steps(1);
     harness.run();

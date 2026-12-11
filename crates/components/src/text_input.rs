@@ -66,7 +66,7 @@ impl<'a> TextInput<'a> {
 
     /// A stable ID for the editor's state.
     pub fn id_salt(mut self, id_salt: impl Hash + Debug) -> Self {
-        self.id = Some(Id::new(id_salt));
+        self.id = Some(Id::unique(id_salt));
         self
     }
 
@@ -263,15 +263,15 @@ pub(crate) fn text_row(rect: Rect, margin: Margin) -> Rect {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::UiHarnessSnapshot;
-    use egui_kittest::Harness;
+    use crate::test_support::{UiHarnessSnapshot, harness_builder};
+
     use egui_kittest::kittest::Queryable;
 
     #[test]
     fn snapshots_empty_filled_and_focused_inputs() {
         let mut empty_value = String::new();
         let mut filled_value = "Application".to_owned();
-        let mut harness = Harness::new_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             ui.set_width(320.0);
             TextInput::new(&mut empty_value)
                 .id_salt("empty-input")
@@ -284,8 +284,6 @@ mod tests {
                 .accessibility_label("Column header")
                 .show(ui);
         });
-        crate::test_support::setup_egui(&mut harness);
-
         harness.run();
         harness.ui_harness("text_inputs/snapshots_empty_filled_and_focused_inputs/unfocused");
 

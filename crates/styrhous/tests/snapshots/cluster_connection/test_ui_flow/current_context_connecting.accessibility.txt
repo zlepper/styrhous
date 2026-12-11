@@ -1,7 +1,7 @@
 viewport: width=1536.0 height=1024.0 points, pixels_per_point=1.0
 Window state=[focused] rect=<none>
   GenericContainer rect=<none>
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         Navigation name="Workspace" rect=(x=12.0 y=12.0 width=268.0 height=1000.0 center_x=146.0 center_y=512.0)
           GenericContainer rect=<none>
@@ -9,7 +9,7 @@ Window state=[focused] rect=<none>
               TextRun value="dev" rect=(x=88.0 y=39.0 width=26.7 height=20.0 center_x=101.3 center_y=49.0)
             GenericContainer rect=<none>
               TextInput name="Filter kinds" value="" rect=(x=26.0 y=98.0 width=240.0 height=34.0 center_x=146.0 center_y=115.0)
-                TextRun value="" rect=(x=62.0 y=107.0 width=0.0 height=20.0 center_x=62.0 center_y=117.0)
+                TextRun value="" rect=(x=62.0 y=104.0 width=0.0 height=20.0 center_x=62.0 center_y=114.0)
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Label value="PINNED" rect=(x=34.0 y=146.0 width=43.9 height=14.0 center_x=55.9 center_y=153.0)
@@ -49,7 +49,7 @@ Window state=[focused] rect=<none>
               TextRun value="Notifications" rect=(x=58.0 y=971.0 width=79.4 height=20.0 center_x=97.7 center_y=981.0)
             Button name="Settings" state=[toggled=False] rect=(x=174.9 y=964.0 width=91.1 height=34.0 center_x=220.4 center_y=981.0)
               TextRun value="Settings" rect=(x=206.9 y=971.0 width=51.1 height=20.0 center_x=232.4 center_y=981.0)
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         GenericContainer rect=<none>
           GenericContainer rect=<none>

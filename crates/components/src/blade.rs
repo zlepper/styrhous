@@ -2,7 +2,8 @@
 
 use crate::design::theme::{self, ThemeExt, ThemeScope};
 use crate::design::{size, space};
-use egui::{Id, Order, Pos2, Rect, Sense, Ui, WidgetInfo, WidgetType};
+use egui::accesskit::Role;
+use egui::{Id, Order, Pos2, Rect, Sense, Ui, WidgetInfo};
 
 /// The preferred width of every foreground and history blade ([`size::BLADE`]).
 pub const BLADE_WIDTH: f32 = size::BLADE;

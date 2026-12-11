@@ -196,7 +196,7 @@ impl<'a> Banner<'a> {
             );
             response.dismissed = MiniButton::dismiss()
                 .color(colors.text_on_tint)
-                .show(ui, mini, ui.id().with("dismiss"))
+                .show(ui, mini, ui.scope_id().with("dismiss"))
                 .clicked();
         }
         (response, message.id)
@@ -240,8 +240,9 @@ fn underlined_action(ui: &mut Ui, label: &str, color: egui::Color32, baseline: f
         galley.rect.size(),
     );
     let response = ui.allocate_rect(rect, Sense::click()).with_pointing_hand();
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Link, ui.is_enabled(), label));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Link, ui.is_enabled(), label)
+    });
     type_scale::expose_text_runs_as(
         ui,
         &response,

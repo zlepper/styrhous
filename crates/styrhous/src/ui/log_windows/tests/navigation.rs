@@ -10,7 +10,7 @@ fn completed_fully_loaded_logs_do_not_oscillate_at_the_bottom() {
     let scroll_state_for_ui = scroll_state.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         *scroll_state_for_ui.borrow_mut() = Some(show_log_window_with_scroll_state(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -19,7 +19,6 @@ fn completed_fully_loaded_logs_do_not_oscillate_at_the_bottom() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run();
 
     let bottom_offset = scroll_state
@@ -27,7 +26,7 @@ fn completed_fully_loaded_logs_do_not_oscillate_at_the_bottom() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(bottom_offset > 0.0);
 
@@ -36,19 +35,17 @@ fn completed_fully_loaded_logs_do_not_oscillate_at_the_bottom() {
             .input_mut()
             .events
             .push(egui::Event::PointerMoved(egui::pos2(400.0, 400.0)));
-        harness.input_mut().events.push(egui::Event::MouseWheel {
-            unit: egui::MouseWheelUnit::Point,
-            delta: egui::vec2(0.0, -120.0),
-            phase: egui::TouchPhase::Move,
-            modifiers: egui::Modifiers::default(),
-        });
+        harness
+            .input_mut()
+            .events
+            .push(components::test_support::wheel(egui::vec2(0.0, -120.0)));
         harness.step();
         let offset = scroll_state
             .borrow()
             .as_ref()
             .expect("log scroll area was rendered")
             .state
-            .offset
+            .clamped_offset()
             .y;
         assert_eq!(offset, bottom_offset);
     }
@@ -68,7 +65,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
     let scroll_state_for_ui = scroll_state.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         let mut windows = windows_for_ui.borrow_mut();
         let window = windows.get_mut(&1).expect("log window exists");
         *scroll_state_for_ui.borrow_mut() = Some(show_log_window_with_scroll_state(
@@ -79,7 +76,6 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let initial_scroll = scroll_state
@@ -87,7 +83,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     let scroll_position = scroll_state
         .borrow()
@@ -96,19 +92,14 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
         .inner_rect
         .center();
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 10_000.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, 10_000.0)));
     harness.run_steps(2);
     let scrolled_away_offset = scroll_state
         .borrow()
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(scrolled_away_offset < initial_scroll);
     assert!(!windows.borrow()[&1].tail.is_following());
@@ -141,7 +132,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(
         (held_offset - scrolled_away_offset).abs() <= TAIL_BOTTOM_TOLERANCE_POINTS,
@@ -149,12 +140,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
     );
 
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -10_000.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, -10_000.0)));
     harness.run_steps(2);
 
     let reattached_offset = scroll_state
@@ -162,7 +148,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(windows.borrow()[&1].tail.is_following());
     assert!(
@@ -201,7 +187,7 @@ fn live_tail_rows_render_after_scrolling_back_to_bottom_before_page_load() {
             .as_ref()
             .expect("log scroll area was rendered")
             .state
-            .offset
+            .clamped_offset()
             .y
             > reattached_offset,
         "an attached tail must advance as new rows arrive"
@@ -231,7 +217,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
     let scroll_state_for_ui = scroll_state.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         let mut windows = windows_for_ui.borrow_mut();
         let window = windows.get_mut(&1).expect("log window exists");
         *scroll_state_for_ui.borrow_mut() = Some(show_log_window_with_scroll_state(
@@ -242,7 +228,6 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let initial_offset = scroll_state
@@ -250,7 +235,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     let scroll_position = scroll_state
         .borrow()
@@ -259,12 +244,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
         .inner_rect
         .center();
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 10_000.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, 10_000.0)));
     harness.run_steps(2);
     assert!(!windows.borrow()[&1].tail.is_following());
 
@@ -282,7 +262,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(windows.borrow()[&1].tail.is_following());
     assert!(locked_offset >= initial_offset);
@@ -318,7 +298,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
             .as_ref()
             .expect("log scroll area was rendered")
             .state
-            .offset
+            .clamped_offset()
             .y
             > locked_offset
     );
@@ -337,7 +317,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     harness.get_by_label("Lock to bottom").click();
     harness.run_steps(2);
@@ -370,7 +350,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(
         (unlocked_offset - following_offset).abs() <= TAIL_BOTTOM_TOLERANCE_POINTS,
@@ -387,7 +367,7 @@ fn tail_lock_toggle_reattaches_a_scrolled_away_live_viewer() {
     assert!(
         (reattached_output.content_size.y
             - reattached_output.inner_rect.height()
-            - reattached_output.state.offset.y)
+            - reattached_output.state.clamped_offset().y)
             <= TAIL_BOTTOM_TOLERANCE_POINTS
     );
 }
@@ -406,7 +386,7 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
     let scroll_state_for_ui = scroll_state.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         let mut windows = windows_for_ui.borrow_mut();
         let window = windows.get_mut(&1).expect("log window exists");
         *scroll_state_for_ui.borrow_mut() = Some(show_log_window_with_scroll_state(
@@ -417,7 +397,6 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     let scroll_position = scroll_state
@@ -427,12 +406,7 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
         .inner_rect
         .center();
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, 20.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, 20.0)));
     harness.run_steps(2);
     assert!(!windows.borrow()[&1].tail.is_following());
 
@@ -444,10 +418,9 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
             output.content_size.y - output.inner_rect.height(),
         )
     };
-    let mut persisted_scroll_state =
-        egui::scroll_area::State::load(&harness.ctx, scroll_id).expect("scroll state is stored");
-    persisted_scroll_state.offset.y = previous_maximum_offset - 1.0;
-    persisted_scroll_state.store(&harness.ctx, scroll_id);
+    update_stored_scroll_offset(&harness.ctx, scroll_id, |offset| {
+        offset.y = previous_maximum_offset - 1.0;
+    });
 
     crate::ui::log_state::apply_store_result(
         &mut windows.borrow_mut(),
@@ -470,12 +443,7 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
         },
     );
     harness.event(egui::Event::PointerMoved(scroll_position));
-    harness.event(egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -24.0),
-        phase: egui::TouchPhase::Move,
-        modifiers: egui::Modifiers::default(),
-    });
+    harness.event(components::test_support::wheel(egui::vec2(0.0, -24.0)));
     harness.step();
     assert!(windows.borrow()[&1].tail.is_following());
 
@@ -483,7 +451,9 @@ fn downward_scroll_attaches_when_a_live_row_arrives_in_the_same_frame() {
     let race_output = scroll_state.borrow();
     let race_output = race_output.as_ref().expect("log scroll area was rendered");
     assert!(
-        (race_output.content_size.y - race_output.inner_rect.height() - race_output.state.offset.y)
+        (race_output.content_size.y
+            - race_output.inner_rect.height()
+            - race_output.state.clamped_offset().y)
             <= TAIL_BOTTOM_TOLERANCE_POINTS
     );
     assert!(
@@ -508,17 +478,7 @@ fn programmatic_scroll_near_the_tail_does_not_attach_following() {
     window
         .tail
         .observe_scroll(400.0, 285.0, true, TAIL_BOTTOM_TOLERANCE_POINTS);
-    let mut state = egui::scroll_area::State::default();
-    state.offset = egui::vec2(0.0, 285.0);
-    let output = egui::scroll_area::ScrollAreaOutput {
-        inner: (),
-        id: egui::Id::new("programmatic-scroll-near-tail"),
-        state,
-        content_size: egui::vec2(300.0, 500.0),
-        inner_rect: egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(300.0, 100.0)),
-    };
-
-    update_tail_follow_state(&context, &mut window, &output, false);
+    update_tail_follow_state(&context, &mut window, 285.0, 400.0, false);
 
     assert!(!window.tail.is_following());
     assert!(!window.tail.scroll_requested());
@@ -539,17 +499,7 @@ fn scrolling_down_without_reaching_a_changed_tail_keeps_manual_unlock() {
     window
         .tail
         .observe_scroll(300.0, 280.0, true, TAIL_BOTTOM_TOLERANCE_POINTS);
-    let mut state = egui::scroll_area::State::default();
-    state.offset = egui::vec2(0.0, 285.0);
-    let output = egui::scroll_area::ScrollAreaOutput {
-        inner: (),
-        id: egui::Id::new("manual-unlock-near-changed-tail"),
-        state,
-        content_size: egui::vec2(300.0, 440.0),
-        inner_rect: egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(300.0, 100.0)),
-    };
-
-    update_tail_follow_state(&context, &mut window, &output, true);
+    update_tail_follow_state(&context, &mut window, 285.0, 340.0, true);
 
     assert!(!window.tail.is_following());
     assert!(!window.tail.scroll_requested());
@@ -559,27 +509,9 @@ fn scrolling_down_without_reaching_a_changed_tail_keeps_manual_unlock() {
 fn following_viewer_rejoins_after_a_live_batch_and_downward_scroll() {
     let context = egui::Context::default();
     let mut window = fully_loaded_log_window(LOG_PAGE_SIZE * 2);
-    let mut settled_state = egui::scroll_area::State::default();
-    settled_state.offset = egui::vec2(0.0, 300.0);
-    let settled_output = egui::scroll_area::ScrollAreaOutput {
-        inner: (),
-        id: egui::Id::new("following-live-batch-settled"),
-        state: settled_state,
-        content_size: egui::vec2(300.0, 400.0),
-        inner_rect: egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(300.0, 100.0)),
-    };
-    update_tail_follow_state(&context, &mut window, &settled_output, false);
+    update_tail_follow_state(&context, &mut window, 300.0, 300.0, false);
 
-    let mut batch_state = egui::scroll_area::State::default();
-    batch_state.offset = egui::vec2(0.0, 330.0);
-    let batch_output = egui::scroll_area::ScrollAreaOutput {
-        inner: (),
-        id: egui::Id::new("following-live-batch-downward-scroll"),
-        state: batch_state,
-        content_size: egui::vec2(300.0, 460.0),
-        inner_rect: egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(300.0, 100.0)),
-    };
-    update_tail_follow_state(&context, &mut window, &batch_output, true);
+    update_tail_follow_state(&context, &mut window, 330.0, 360.0, true);
 
     assert!(window.tail.is_following());
     assert!(
@@ -615,7 +547,7 @@ fn problem_navigation_scrolls_the_viewer_and_snapshots_the_destination() {
     let scroll_state_for_ui = scroll_state.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         *scroll_state_for_ui.borrow_mut() = Some(show_log_window_with_scroll_state(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -624,7 +556,6 @@ fn problem_navigation_scrolls_the_viewer_and_snapshots_the_destination() {
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     window.borrow_mut().search.active_display_row = Some(511);
@@ -640,7 +571,7 @@ fn problem_navigation_scrolls_the_viewer_and_snapshots_the_destination() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     let mut updated_windows = std::collections::BTreeMap::from([(1, window.borrow().clone())]);
     crate::ui::log_state::apply_store_result(
@@ -670,7 +601,7 @@ fn problem_navigation_scrolls_the_viewer_and_snapshots_the_destination() {
         .as_ref()
         .expect("log scroll area was rendered")
         .state
-        .offset
+        .clamped_offset()
         .y;
     assert!(
         (offset_after_live_row - navigation_offset).abs() <= TAIL_BOTTOM_TOLERANCE_POINTS,
@@ -711,7 +642,7 @@ fn problem_navigation_scrolls_the_viewer_and_snapshots_the_destination() {
     assert_eq!(window.borrow().search.active_display_row, Some(400));
     assert_eq!(window.borrow().search.scroll_to_display_row, None);
     assert!(
-        output.state.offset.y > 0.0,
+        output.state.clamped_offset().y > 0.0,
         "navigation must move the viewport"
     );
     assert!(
@@ -734,7 +665,7 @@ fn resolved_match_navigation_scrolls_the_viewer_and_snapshots_the_destination() 
     let scroll_state_for_ui = scroll_state.clone();
     let log_store = LogStoreService::default();
     let mut close_requested = false;
-    let mut harness = Harness::builder().build_ui(move |ctx| {
+    let mut harness = components::test_support::harness_builder().build_ui(move |ctx| {
         *scroll_state_for_ui.borrow_mut() = Some(show_log_window_with_scroll_state(
             ctx,
             &mut window_for_ui.borrow_mut(),
@@ -743,7 +674,6 @@ fn resolved_match_navigation_scrolls_the_viewer_and_snapshots_the_destination() 
             &mut close_requested,
         ));
     });
-    components::test_support::setup_egui(&mut harness);
     harness.run_steps(2);
 
     {
@@ -783,7 +713,7 @@ fn resolved_match_navigation_scrolls_the_viewer_and_snapshots_the_destination() 
     assert_eq!(window.borrow().search.active_display_row, Some(400));
     assert_eq!(window.borrow().search.scroll_to_display_row, None);
     assert!(
-        output.state.offset.y > 0.0,
+        output.state.clamped_offset().y > 0.0,
         "match navigation must move the viewport"
     );
     assert!(
@@ -882,7 +812,10 @@ fn loading_a_wide_page_does_not_move_the_bottom_offset() {
 
     assert_eq!(loading_offset.inner_rect, loaded_offset.inner_rect);
     assert_eq!(loading_offset.content_size, loaded_offset.content_size);
-    assert_eq!(loading_offset.state.offset.y, loaded_offset.state.offset.y);
+    assert_eq!(
+        loading_offset.state.clamped_offset().y,
+        loaded_offset.state.clamped_offset().y
+    );
 }
 
 #[test]
@@ -945,7 +878,10 @@ fn loading_a_narrow_page_does_not_move_the_bottom_offset() {
 
     assert_eq!(loading_offset.inner_rect, loaded_offset.inner_rect);
     assert_eq!(loading_offset.content_size, loaded_offset.content_size);
-    assert_eq!(loading_offset.state.offset.y, loaded_offset.state.offset.y);
+    assert_eq!(
+        loading_offset.state.clamped_offset().y,
+        loaded_offset.state.clamped_offset().y
+    );
 }
 
 #[test]
@@ -1033,5 +969,8 @@ fn first_wide_page_does_not_change_the_vertical_viewport() {
 
     assert_eq!(loaded_offset.inner_rect, loading_offset.inner_rect);
     assert_eq!(loaded_offset.content_size.y, loading_offset.content_size.y);
-    assert_eq!(loaded_offset.state.offset.y, loading_offset.state.offset.y);
+    assert_eq!(
+        loaded_offset.state.clamped_offset().y,
+        loading_offset.state.clamped_offset().y
+    );
 }

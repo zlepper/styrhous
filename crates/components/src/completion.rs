@@ -87,7 +87,7 @@ impl<'a> Completion<'a> {
             type_label: None,
             options,
             active: None,
-            id: egui::Id::new("completion"),
+            id: egui::Id::unique("completion"),
             max_rows_height: f32::INFINITY,
             scroll_to_active: false,
             option_label: None,
@@ -96,7 +96,7 @@ impl<'a> Completion<'a> {
 
     /// Distinguish this popover's scroll state from other completions.
     pub fn id_salt(mut self, id_salt: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id = egui::Id::new(("completion", id_salt));
+        self.id = egui::Id::unique(("completion", id_salt));
         self
     }
 
@@ -162,7 +162,7 @@ impl<'a> Completion<'a> {
             let caption_width = caption.rect.width();
             type_scale::text_at(
                 ui,
-                ui.id().with("expects"),
+                ui.scope_id().with("expects"),
                 pos2(x, top),
                 caption,
                 self.expects.text(),
@@ -174,7 +174,7 @@ impl<'a> Completion<'a> {
                     type_scale::META.galley(ui.ctx(), type_label, theme.text.muted, f32::INFINITY);
                 type_scale::text_at(
                     ui,
-                    ui.id().with("type"),
+                    ui.scope_id().with("type"),
                     pos2(x, top),
                     galley,
                     type_label,
@@ -199,7 +199,7 @@ impl<'a> Completion<'a> {
                 );
                 type_scale::text_at(
                     ui,
-                    ui.id().with("empty"),
+                    ui.scope_id().with("empty"),
                     pos,
                     galley,
                     "No completions",
@@ -262,7 +262,7 @@ fn option_row(ui: &mut Ui, option: &str, name: &str, active: bool) -> (Rect, Res
         Sense::click(),
     );
     response.widget_info(|| {
-        egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, true, active, name)
+        egui::WidgetInfo::selected(egui::accesskit::Role::Button, true, active, name)
     });
     let color = if active {
         ui.painter()
@@ -478,11 +478,9 @@ mod tests {
 
     #[test]
     fn completion_reports_hover_and_click_and_elides_long_options() {
-        use crate::test_support::setup_egui;
-        use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
         let long = "a-very-long-option-name-that-cannot-fit-the-completion-popover-width";
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             move |ui, seen: &mut (Option<usize>, Option<usize>)| {
                 let options = ["ReadOnly", "ReadWrite", long];
                 let response = Completion::new(CompletionExpects::Value, &options)
@@ -498,7 +496,6 @@ mod tests {
             },
             (None, None),
         );
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Insert: ReadWrite").hover();
         harness.run();

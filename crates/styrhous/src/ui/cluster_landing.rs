@@ -215,7 +215,9 @@ fn tiles<'a>(ui: &mut Ui, choices: &'a [ClusterChoice], left: f32) -> Option<&'a
 /// A row of controls centred on the page. Its width is measured on the first
 /// pass and the row laid out again once it is known.
 fn centred_row<R>(ui: &mut Ui, gap: f32, height: f32, add: impl FnOnce(&mut Ui) -> R) -> R {
-    let id = ui.id().with(("centred-row", ui.cursor().top() as i32));
+    let id = ui
+        .scope_id()
+        .with(("centred-row", ui.cursor().top() as i32));
     let width = remembered_width(ui, id).unwrap_or(0.0);
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
     let mut row = ui.new_child(

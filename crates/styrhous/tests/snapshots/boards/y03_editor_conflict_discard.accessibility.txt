@@ -4,7 +4,7 @@ Window rect=<none>
     GenericContainer rect=<none>
       GenericContainer rect=<none>
         GenericContainer rect=<none>
-          GenericContainer rect=<none>
+          Pane rect=<none>
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Button name="Discard" rect=(x=1315.8 y=11.5 width=74.6 height=32.0 center_x=1353.1 center_y=27.5)
@@ -20,7 +20,7 @@ Window rect=<none>
               GenericContainer rect=<none>
                 GenericContainer rect=<none>
                   TextInput name="Search YAML" value="" rect=(x=16.0 y=63.5 width=219.0 height=32.0 center_x=125.5 center_y=79.5)
-                    TextRun value="" rect=(x=52.0 y=71.5 width=0.0 height=20.0 center_x=52.0 center_y=81.5)
+                    TextRun value="" rect=(x=52.0 y=69.0 width=0.0 height=20.0 center_x=52.0 center_y=79.0)
                 Button name="Previous match" state=[disabled] rect=(x=248.0 y=67.5 width=24.0 height=24.0 center_x=260.0 center_y=79.5)
                 Button name="Next match" state=[disabled] rect=(x=278.0 y=67.5 width=24.0 height=24.0 center_x=290.0 center_y=79.5)
                 CheckBox name="Regular expression" state=[toggled=False] rect=(x=308.0 y=67.5 width=24.0 height=24.0 center_x=320.0 center_y=79.5)
@@ -31,7 +31,7 @@ Window rect=<none>
                 GenericContainer rect=<none>
                   Label value="This ConfigMap changed on the cluster after you opened it (resource version 1834 → 1902). Your edits can’t be applied." rect=(x=42.0 y=112.0 width=689.4 height=20.0 center_x=386.7 center_y=122.0)
                     TextRun value="This ConfigMap changed on the cluster after you opened it (resource version 1834 → 1902). Your edits can’t be applied." rect=(x=42.0 y=112.0 width=689.4 height=20.0 center_x=386.7 center_y=122.0)
-          GenericContainer rect=<none>
+          Pane rect=<none>
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Label value="Valid" rect=<none>
@@ -45,35 +45,35 @@ Window rect=<none>
               GenericContainer rect=<none>
                 Label value="Changes apply directly to the cluster" rect=(x=46.0 y=1002.5 width=197.6 height=16.0 center_x=144.8 center_y=1010.5)
                   TextRun value="Changes apply directly to the cluster" rect=(x=46.0 y=1002.5 width=197.6 height=16.0 center_x=144.8 center_y=1010.5)
-          GenericContainer rect=<none>
+          Pane rect=<none>
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 GenericContainer rect=<none>
                   GenericContainer rect=<none>
                     GenericContainer rect=<none>
-                      Label value="1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19" rect=(x=25.0 y=153.0 width=15.0 height=380.0 center_x=32.5 center_y=343.0)
-                    MultilineTextInput name="Kubernetes resource manifest" value="apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: settings\n  namespace: kube-system\n  labels:\n    app.kubernetes.io/name: settings\n    app.kubernetes.io/part-of: api\n  annotations:\n    styrhous.dev/edited-by: ada\ndata:\n  mode: production\n  log-level: info\n  feature-flags: |\n    widgets.featured=true\n    orders.async=false\n  config-map-ref: map-config\n  replicas: 3\n  enable-metrics: true\n" rect=(x=56.0 y=153.0 width=1480.0 height=400.0 center_x=796.0 center_y=353.0)
-                      TextRun value="apiVersion: v1\n" rect=(x=56.0 y=153.0 width=109.2 height=20.0 center_x=110.6 center_y=163.0)
-                      TextRun value="kind: ConfigMap\n" rect=(x=56.0 y=173.0 width=117.0 height=20.0 center_x=114.5 center_y=183.0)
-                      TextRun value="metadata:\n" rect=(x=56.0 y=193.0 width=70.2 height=20.0 center_x=91.1 center_y=203.0)
-                      TextRun value="  name: settings\n" rect=(x=56.0 y=213.0 width=124.8 height=20.0 center_x=118.4 center_y=223.0)
-                      TextRun value="  namespace: kube-system\n" rect=(x=56.0 y=233.0 width=187.2 height=20.0 center_x=149.6 center_y=243.0)
-                      TextRun value="  labels:\n" rect=(x=56.0 y=253.0 width=70.2 height=20.0 center_x=91.1 center_y=263.0)
-                      TextRun value="    app.kubernetes.io/name: settings\n" rect=(x=56.0 y=273.0 width=280.8 height=20.0 center_x=196.4 center_y=283.0)
-                      TextRun value="    app.kubernetes.io/part-of: api\n" rect=(x=56.0 y=293.0 width=265.2 height=20.0 center_x=188.6 center_y=303.0)
-                      TextRun value="  annotations:\n" rect=(x=56.0 y=313.0 width=109.2 height=20.0 center_x=110.6 center_y=323.0)
-                      TextRun value="    styrhous.dev/edited-by: ada\n" rect=(x=56.0 y=333.0 width=241.8 height=20.0 center_x=176.9 center_y=343.0)
-                      TextRun value="data:\n" rect=(x=56.0 y=353.0 width=39.0 height=20.0 center_x=75.5 center_y=363.0)
-                      TextRun value="  mode: production\n" rect=(x=56.0 y=373.0 width=140.4 height=20.0 center_x=126.2 center_y=383.0)
-                      TextRun value="  log-level: info\n" rect=(x=56.0 y=393.0 width=132.6 height=20.0 center_x=122.3 center_y=403.0)
-                      TextRun value="  feature-flags: |\n" rect=(x=56.0 y=413.0 width=140.4 height=20.0 center_x=126.2 center_y=423.0)
-                      TextRun value="    widgets.featured=true\n" rect=(x=56.0 y=433.0 width=195.0 height=20.0 center_x=153.5 center_y=443.0)
-                      TextRun value="    orders.async=false\n" rect=(x=56.0 y=453.0 width=171.6 height=20.0 center_x=141.8 center_y=463.0)
-                      TextRun value="  config-map-ref: map-config\n" rect=(x=56.0 y=473.0 width=218.4 height=20.0 center_x=165.2 center_y=483.0)
-                      TextRun value="  replicas: 3\n" rect=(x=56.0 y=493.0 width=101.4 height=20.0 center_x=106.7 center_y=503.0)
-                      TextRun value="  enable-metrics: true\n" rect=(x=56.0 y=513.0 width=171.6 height=20.0 center_x=141.8 center_y=523.0)
-                      TextRun value="" rect=(x=56.0 y=533.0 width=0.0 height=20.0 center_x=56.0 center_y=543.0)
-  GenericContainer rect=<none>
+                      Label value="1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19" rect=(x=25.0 y=151.0 width=15.0 height=380.0 center_x=32.5 center_y=341.0)
+                    MultilineTextInput name="Kubernetes resource manifest" value="apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: settings\n  namespace: kube-system\n  labels:\n    app.kubernetes.io/name: settings\n    app.kubernetes.io/part-of: api\n  annotations:\n    styrhous.dev/edited-by: ada\ndata:\n  mode: production\n  log-level: info\n  feature-flags: |\n    widgets.featured=true\n    orders.async=false\n  config-map-ref: map-config\n  replicas: 3\n  enable-metrics: true\n" rect=(x=56.0 y=151.0 width=1480.0 height=400.0 center_x=796.0 center_y=351.0)
+                      TextRun value="apiVersion: v1\n" rect=(x=56.0 y=151.0 width=109.2 height=20.0 center_x=110.6 center_y=161.0)
+                      TextRun value="kind: ConfigMap\n" rect=(x=56.0 y=171.0 width=117.0 height=20.0 center_x=114.5 center_y=181.0)
+                      TextRun value="metadata:\n" rect=(x=56.0 y=191.0 width=70.2 height=20.0 center_x=91.1 center_y=201.0)
+                      TextRun value="  name: settings\n" rect=(x=56.0 y=211.0 width=124.8 height=20.0 center_x=118.4 center_y=221.0)
+                      TextRun value="  namespace: kube-system\n" rect=(x=56.0 y=231.0 width=187.2 height=20.0 center_x=149.6 center_y=241.0)
+                      TextRun value="  labels:\n" rect=(x=56.0 y=251.0 width=70.2 height=20.0 center_x=91.1 center_y=261.0)
+                      TextRun value="    app.kubernetes.io/name: settings\n" rect=(x=56.0 y=271.0 width=280.8 height=20.0 center_x=196.4 center_y=281.0)
+                      TextRun value="    app.kubernetes.io/part-of: api\n" rect=(x=56.0 y=291.0 width=265.2 height=20.0 center_x=188.6 center_y=301.0)
+                      TextRun value="  annotations:\n" rect=(x=56.0 y=311.0 width=109.2 height=20.0 center_x=110.6 center_y=321.0)
+                      TextRun value="    styrhous.dev/edited-by: ada\n" rect=(x=56.0 y=331.0 width=241.8 height=20.0 center_x=176.9 center_y=341.0)
+                      TextRun value="data:\n" rect=(x=56.0 y=351.0 width=39.0 height=20.0 center_x=75.5 center_y=361.0)
+                      TextRun value="  mode: production\n" rect=(x=56.0 y=371.0 width=140.4 height=20.0 center_x=126.2 center_y=381.0)
+                      TextRun value="  log-level: info\n" rect=(x=56.0 y=391.0 width=132.6 height=20.0 center_x=122.3 center_y=401.0)
+                      TextRun value="  feature-flags: |\n" rect=(x=56.0 y=411.0 width=140.4 height=20.0 center_x=126.2 center_y=421.0)
+                      TextRun value="    widgets.featured=true\n" rect=(x=56.0 y=431.0 width=195.0 height=20.0 center_x=153.5 center_y=441.0)
+                      TextRun value="    orders.async=false\n" rect=(x=56.0 y=451.0 width=171.6 height=20.0 center_x=141.8 center_y=461.0)
+                      TextRun value="  config-map-ref: map-config\n" rect=(x=56.0 y=471.0 width=218.4 height=20.0 center_x=165.2 center_y=481.0)
+                      TextRun value="  replicas: 3\n" rect=(x=56.0 y=491.0 width=101.4 height=20.0 center_x=106.7 center_y=501.0)
+                      TextRun value="  enable-metrics: true\n" rect=(x=56.0 y=511.0 width=171.6 height=20.0 center_x=141.8 center_y=521.0)
+                      TextRun value="" rect=(x=56.0 y=531.0 width=0.0 height=20.0 center_x=56.0 center_y=541.0)
+  Dialog rect=<none>
     GenericContainer rect=<none>
     GenericContainer rect=<none>
       GenericContainer rect=<none>

@@ -26,7 +26,7 @@ pub(crate) fn show_node_drain_confirmation(
         .strong(node_name.as_str())
         .plain(" and evicts its Pods, honouring their PodDisruptionBudgets. DaemonSet and static Pods stay on the Node.");
     let action = ConfirmationDialog {
-        id: egui::Id::new("drain-node-confirmation"),
+        id: egui::Id::unique("drain-node-confirmation"),
         icon: components::icons::Icon::ArrowDownTray,
         title: "Drain Node?",
         message,

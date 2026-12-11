@@ -1,7 +1,7 @@
 viewport: width=1536.0 height=1024.0 points, pixels_per_point=1.0
 Window state=[focused] rect=<none>
   GenericContainer rect=<none>
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         Status name="License check failed: the licensing service is unreachable" rect=<none>
           GenericContainer rect=<none>
@@ -10,7 +10,7 @@ Window state=[focused] rect=<none>
             Link name="Manage license" rect=(x=380.9 y=8.0 width=91.2 height=20.0 center_x=426.5 center_y=18.0)
               TextRun value="Manage license" rect=(x=380.9 y=8.0 width=91.2 height=20.0 center_x=426.5 center_y=18.0)
           Button name="Dismiss" rect=(x=1496.0 y=5.5 width=24.0 height=24.0 center_x=1508.0 center_y=17.5)
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         Navigation name="Workspace" rect=(x=12.0 y=48.0 width=268.0 height=964.0 center_x=146.0 center_y=530.0)
           GenericContainer rect=<none>
@@ -18,7 +18,7 @@ Window state=[focused] rect=<none>
               TextRun value="kind-kind" rect=(x=88.0 y=75.0 width=69.3 height=20.0 center_x=122.7 center_y=85.0)
             GenericContainer rect=<none>
               TextInput name="Filter kinds" value="" rect=(x=26.0 y=134.0 width=240.0 height=34.0 center_x=146.0 center_y=151.0)
-                TextRun value="" rect=(x=62.0 y=143.0 width=0.0 height=20.0 center_x=62.0 center_y=153.0)
+                TextRun value="" rect=(x=62.0 y=140.0 width=0.0 height=20.0 center_x=62.0 center_y=150.0)
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 Label value="PINNED" rect=(x=34.0 y=182.0 width=43.9 height=14.0 center_x=55.9 center_y=189.0)
@@ -60,13 +60,13 @@ Window state=[focused] rect=<none>
               TextRun value="Notifications" rect=(x=58.0 y=971.0 width=79.4 height=20.0 center_x=97.7 center_y=981.0)
             Button name="Settings" state=[toggled=True] rect=(x=174.4 y=964.0 width=91.6 height=34.0 center_x=220.2 center_y=981.0)
               TextRun value="Settings" rect=(x=206.4 y=971.0 width=51.6 height=20.0 center_x=232.2 center_y=981.0)
-    GenericContainer rect=<none>
+    Pane rect=<none>
       GenericContainer rect=<none>
         GenericContainer rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               TextInput name="Search resources" value="" rect=(x=304.0 y=56.0 width=260.0 height=38.0 center_x=434.0 center_y=75.0)
-                TextRun value="" rect=(x=340.0 y=67.0 width=0.0 height=20.0 center_x=340.0 center_y=77.0)
+                TextRun value="" rect=(x=340.0 y=64.0 width=0.0 height=20.0 center_x=340.0 center_y=74.0)
           ComboBox name="Namespace scope" value="kube-system" rect=(x=612.0 y=56.0 width=240.0 height=38.0 center_x=732.0 center_y=75.0)
           Button name="Group: namespace" state=[toggled=True] rect=(x=860.0 y=59.0 width=134.5 height=32.0 center_x=927.2 center_y=75.0)
           Button name="Problems only 0" state=[toggled=False] rect=(x=1002.5 y=59.0 width=132.1 height=32.0 center_x=1068.5 center_y=75.0)
@@ -118,7 +118,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 1" state=[toggled=False] rect=(x=316.0 y=194.0 width=16.0 height=16.0 center_x=324.0 center_y=202.0)
                 Unknown name="Name, row 1" rect=(x=344.0 y=184.0 width=364.0 height=36.0 center_x=526.0 center_y=202.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for coredns-66bc5c9577-ffw2s" rect=(x=356.0 y=194.0 width=165.8 height=16.0 center_x=438.9 center_y=202.0)
+                  Button name="Open details for coredns-66bc5c9577-ffw2s" rect=(x=356.0 y=192.0 width=165.8 height=20.0 center_x=438.9 center_y=202.0)
                 Unknown name="Ready, row 1" rect=(x=708.0 y=184.0 width=72.0 height=36.0 center_x=744.0 center_y=202.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=192.0 width=15.8 height=20.0 center_x=760.1 center_y=202.0)
@@ -158,7 +158,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 2" state=[toggled=False] rect=(x=316.0 y=234.0 width=16.0 height=16.0 center_x=324.0 center_y=242.0)
                 Unknown name="Name, row 2" rect=(x=344.0 y=224.0 width=364.0 height=36.0 center_x=526.0 center_y=242.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for coredns-66bc5c9577-z9gt9" rect=(x=356.0 y=234.0 width=165.8 height=16.0 center_x=438.9 center_y=242.0)
+                  Button name="Open details for coredns-66bc5c9577-z9gt9" rect=(x=356.0 y=232.0 width=165.8 height=20.0 center_x=438.9 center_y=242.0)
                 Unknown name="Ready, row 2" rect=(x=708.0 y=224.0 width=72.0 height=36.0 center_x=744.0 center_y=242.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=232.0 width=15.8 height=20.0 center_x=760.1 center_y=242.0)
@@ -198,7 +198,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 3" state=[toggled=False] rect=(x=316.0 y=274.0 width=16.0 height=16.0 center_x=324.0 center_y=282.0)
                 Unknown name="Name, row 3" rect=(x=344.0 y=264.0 width=364.0 height=36.0 center_x=526.0 center_y=282.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for etcd-kind-control-plane" rect=(x=356.0 y=274.0 width=142.5 height=16.0 center_x=427.2 center_y=282.0)
+                  Button name="Open details for etcd-kind-control-plane" rect=(x=356.0 y=272.0 width=142.5 height=20.0 center_x=427.2 center_y=282.0)
                 Unknown name="Ready, row 3" rect=(x=708.0 y=264.0 width=72.0 height=36.0 center_x=744.0 center_y=282.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=272.0 width=15.8 height=20.0 center_x=760.1 center_y=282.0)
@@ -238,7 +238,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 4" state=[toggled=False] rect=(x=316.0 y=314.0 width=16.0 height=16.0 center_x=324.0 center_y=322.0)
                 Unknown name="Name, row 4" rect=(x=344.0 y=304.0 width=364.0 height=36.0 center_x=526.0 center_y=322.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kindnet-9qrlh" rect=(x=356.0 y=314.0 width=80.2 height=16.0 center_x=396.1 center_y=322.0)
+                  Button name="Open details for kindnet-9qrlh" rect=(x=356.0 y=312.0 width=80.2 height=20.0 center_x=396.1 center_y=322.0)
                 Unknown name="Ready, row 4" rect=(x=708.0 y=304.0 width=72.0 height=36.0 center_x=744.0 center_y=322.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=312.0 width=15.8 height=20.0 center_x=760.1 center_y=322.0)
@@ -278,7 +278,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 5" state=[toggled=False] rect=(x=316.0 y=354.0 width=16.0 height=16.0 center_x=324.0 center_y=362.0)
                 Unknown name="Name, row 5" rect=(x=344.0 y=344.0 width=364.0 height=36.0 center_x=526.0 center_y=362.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-apiserver-kind-control-plane" rect=(x=356.0 y=354.0 width=204.3 height=16.0 center_x=458.2 center_y=362.0)
+                  Button name="Open details for kube-apiserver-kind-control-plane" rect=(x=356.0 y=352.0 width=204.3 height=20.0 center_x=458.2 center_y=362.0)
                 Unknown name="Ready, row 5" rect=(x=708.0 y=344.0 width=72.0 height=36.0 center_x=744.0 center_y=362.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=352.0 width=15.8 height=20.0 center_x=760.1 center_y=362.0)
@@ -318,7 +318,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 6" state=[toggled=False] rect=(x=316.0 y=394.0 width=16.0 height=16.0 center_x=324.0 center_y=402.0)
                 Unknown name="Name, row 6" rect=(x=344.0 y=384.0 width=364.0 height=36.0 center_x=526.0 center_y=402.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-controller-manager-kind-control-plane" rect=(x=356.0 y=394.0 width=264.3 height=16.0 center_x=488.2 center_y=402.0)
+                  Button name="Open details for kube-controller-manager-kind-control-plane" rect=(x=356.0 y=392.0 width=264.3 height=20.0 center_x=488.2 center_y=402.0)
                 Unknown name="Ready, row 6" rect=(x=708.0 y=384.0 width=72.0 height=36.0 center_x=744.0 center_y=402.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=392.0 width=15.8 height=20.0 center_x=760.1 center_y=402.0)
@@ -358,7 +358,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 7" state=[toggled=False] rect=(x=316.0 y=434.0 width=16.0 height=16.0 center_x=324.0 center_y=442.0)
                 Unknown name="Name, row 7" rect=(x=344.0 y=424.0 width=364.0 height=36.0 center_x=526.0 center_y=442.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-proxy-v86gd" rect=(x=356.0 y=434.0 width=111.2 height=16.0 center_x=411.6 center_y=442.0)
+                  Button name="Open details for kube-proxy-v86gd" rect=(x=356.0 y=432.0 width=111.2 height=20.0 center_x=411.6 center_y=442.0)
                 Unknown name="Ready, row 7" rect=(x=708.0 y=424.0 width=72.0 height=36.0 center_x=744.0 center_y=442.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=432.0 width=15.8 height=20.0 center_x=760.1 center_y=442.0)
@@ -398,7 +398,7 @@ Window state=[focused] rect=<none>
                   CheckBox name="Select row 8" state=[toggled=False] rect=(x=316.0 y=474.0 width=16.0 height=16.0 center_x=324.0 center_y=482.0)
                 Unknown name="Name, row 8" rect=(x=344.0 y=464.0 width=364.0 height=36.0 center_x=526.0 center_y=482.0)
                 GenericContainer rect=<none>
-                  Button name="Open details for kube-scheduler-kind-control-plane" rect=(x=356.0 y=474.0 width=207.4 height=16.0 center_x=459.7 center_y=482.0)
+                  Button name="Open details for kube-scheduler-kind-control-plane" rect=(x=356.0 y=472.0 width=207.4 height=20.0 center_x=459.7 center_y=482.0)
                 Unknown name="Ready, row 8" rect=(x=708.0 y=464.0 width=72.0 height=36.0 center_x=744.0 center_y=482.0)
                 GenericContainer rect=<none>
                   Label value="1/1" rect=(x=752.2 y=472.0 width=15.8 height=20.0 center_x=760.1 center_y=482.0)
@@ -484,7 +484,7 @@ Window state=[focused] rect=<none>
                         TextRun value="Device name" rect=(x=832.0 y=334.0 width=70.3 height=16.0 center_x=867.1 center_y=342.0)
                       GenericContainer rect=<none>
                         TextInput name="License device display name" value="Styrhous on linux" rect=(x=832.0 y=356.0 width=320.0 height=32.0 center_x=992.0 center_y=372.0)
-                          TextRun value="Styrhous on linux" rect=(x=846.0 y=364.0 width=100.0 height=20.0 center_x=896.0 center_y=374.0)
+                          TextRun value="Styrhous on linux" rect=(x=846.0 y=361.0 width=100.0 height=20.0 center_x=896.0 center_y=371.0)
                       Label value="Shown in your account’s device list." rect=(x=832.0 y=394.0 width=189.7 height=16.0 center_x=926.8 center_y=402.0)
                         TextRun value="Shown in your account’s device list." rect=(x=832.0 y=394.0 width=189.7 height=16.0 center_x=926.8 center_y=402.0)
                   GenericContainer rect=<none>

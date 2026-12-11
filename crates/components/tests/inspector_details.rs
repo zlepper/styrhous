@@ -1,5 +1,5 @@
 use components::design::theme::{ThemeExt, Tone};
-use components::test_support::{UiHarnessSnapshot, setup_egui};
+use components::test_support::{UiHarnessSnapshot, harness_builder};
 use components::{
     Card, DetailCell, DetailColumn, DetailRow, DetailTableCell, DetailTableRow, DetailValue,
     InspectorDetails,
@@ -103,7 +103,7 @@ fn condition_rows() -> Vec<DetailTableRow<'static>> {
 
 #[test]
 fn inspector_details_showcase() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = harness_builder().build_ui(|ui| {
         ui.painter()
             .rect_filled(ui.max_rect(), 0.0, ui.tokens().surface.canvas);
         ui.add_space(24.0);
@@ -138,13 +138,12 @@ fn inspector_details_showcase() {
             );
         });
     });
-    setup_egui(&mut harness);
     harness.run();
     harness.ui_harness("inspector_details/showcase");
 }
 
 fn reflow_harness(width: f32) -> Harness<'static> {
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         ui.painter()
             .rect_filled(ui.max_rect(), 0.0, ui.tokens().surface.canvas);
         ui.add_space(24.0);
@@ -155,7 +154,6 @@ fn reflow_harness(width: f32) -> Harness<'static> {
             |ui| InspectorDetails::show_properties(ui, &properties()),
         );
     });
-    setup_egui(&mut harness);
     harness.run();
     harness
 }
@@ -194,7 +192,7 @@ fn inspector_details_copy_hover_preserves_narrow_value_layout() {
 
 #[test]
 fn inspector_details_copy_button_emits_the_full_uid() {
-    let mut harness = Harness::new_ui_state(
+    let mut harness = harness_builder().build_ui_state(
         |ui, copied| {
             ui.allocate_ui_with_layout(
                 egui::vec2(180.0, 0.0),
@@ -212,7 +210,6 @@ fn inspector_details_copy_button_emits_the_full_uid() {
         },
         Vec::<String>::new(),
     );
-    setup_egui(&mut harness);
     harness.run();
     harness
         .get_by_role_and_label(egui::accesskit::Role::Button, "Copy UID")
@@ -232,7 +229,7 @@ fn inspector_details_copy_button_emits_the_full_uid() {
 
 #[test]
 fn inspector_details_table_copy_button_emits_the_full_value() {
-    let mut harness = Harness::new_ui_state(
+    let mut harness = harness_builder().build_ui_state(
         |ui, copied| {
             copied.extend(
                 InspectorDetails::show_table(
@@ -261,7 +258,7 @@ fn inspector_details_table_copy_button_emits_the_full_value() {
 
 #[test]
 fn inspector_details_tables_wrap_at_narrow_width() {
-    let mut harness = Harness::new_ui(|ui| {
+    let mut harness = harness_builder().build_ui(|ui| {
         ui.painter()
             .rect_filled(ui.max_rect(), 0.0, ui.tokens().surface.canvas);
         ui.add_space(24.0);
@@ -272,7 +269,6 @@ fn inspector_details_tables_wrap_at_narrow_width() {
             |ui| InspectorDetails::show_table(ui, &table_columns(), &table_rows()),
         );
     });
-    setup_egui(&mut harness);
     harness.run();
     harness.ui_harness("inspector_details/narrow_table_layout");
 }
@@ -319,7 +315,7 @@ fn wrapping_event_rows() -> Vec<DetailTableRow<'static>> {
 }
 
 fn assert_event_table_layout(width: f32) {
-    let mut harness = Harness::new_ui_state(
+    let mut harness = harness_builder().build_ui_state(
         move |ui, state| {
             let table = ui.allocate_ui_with_layout(
                 egui::vec2(width, 0.0),
@@ -330,7 +326,6 @@ fn assert_event_table_layout(width: f32) {
         },
         (egui::Rect::NOTHING, Vec::<String>::new()),
     );
-    setup_egui(&mut harness);
     harness.run();
 
     let table = harness.state().0;
@@ -411,16 +406,16 @@ fn event_table_keeps_narrow_columns_aligned_and_width_bounded() {
 
 #[test]
 fn event_table_wraps_messages_without_moving_columns_snapshot() {
-    let mut harness = Harness::new_ui(|ui| {
-        ui.painter()
-            .rect_filled(ui.max_rect(), 0.0, ui.tokens().surface.canvas);
-        Card::new().show(ui, |ui| {
-            ui.heading("Events");
-            InspectorDetails::show_table(ui, &table_columns(), &wrapping_event_rows());
+    let mut harness = harness_builder()
+        .with_size(egui::vec2(710.0, 480.0))
+        .build_ui(|ui| {
+            ui.painter()
+                .rect_filled(ui.max_rect(), 0.0, ui.tokens().surface.canvas);
+            Card::new().show(ui, |ui| {
+                ui.heading("Events");
+                InspectorDetails::show_table(ui, &table_columns(), &wrapping_event_rows());
+            });
         });
-    });
-    setup_egui(&mut harness);
-    harness.set_size(egui::vec2(710.0, 480.0));
     harness.run();
     harness.ui_harness("inspector_details/wrapped_events");
 }

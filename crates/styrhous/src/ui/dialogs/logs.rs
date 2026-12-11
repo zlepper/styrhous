@@ -26,7 +26,7 @@ pub(crate) fn show_log_source_confirmation(
         "This will open {source_count} concurrent log streams across {pod_count} selected Pods."
     );
     match (ConfirmationDialog {
-        id: egui::Id::new("pod-log-source-confirmation"),
+        id: egui::Id::unique("pod-log-source-confirmation"),
         icon: components::icons::Icon::DocumentText,
         title: &title,
         message: (&message).into(),

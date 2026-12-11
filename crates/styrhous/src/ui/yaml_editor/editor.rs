@@ -76,7 +76,7 @@ pub(super) fn show_code_editor(
         .auto_shrink([false, false])
         .show(ui, |ui| {
             ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
-            // egui's glyphs sit at the top of their rows; the shift puts them where CSS does.
+            // egui rounds the baseline differently from CSS; the shift puts it where CSS does.
             let row_shift = type_scale::MONO.row_shift(ui.ctx());
             ui.add_space(size::CODE_PADDING_TOP + row_shift);
             // Painted once the caret's row is known, but behind the text.
@@ -176,7 +176,7 @@ pub(super) fn show_code_editor(
         });
     #[cfg(any(test, feature = "benchmarks"))]
     if let Some(scroll_metrics) = scroll_metrics {
-        scroll_metrics.offset = _scroll_output.state.offset;
+        scroll_metrics.offset = _scroll_output.state.clamped_offset();
         scroll_metrics.inner_rect = _scroll_output.inner_rect;
     }
 
@@ -239,7 +239,7 @@ pub(super) fn show_code_editor(
             Some(CompletionContextKind::Value) => CompletionExpects::Value,
             None => CompletionExpects::Anything,
         };
-        let popup = egui::Area::new(egui::Id::new(("yaml-editor-suggestions", editor.id)))
+        let popup = egui::Area::new(egui::Id::unique(("yaml-editor-suggestions", editor.id)))
             .order(egui::Order::Foreground)
             .fixed_pos(completion_position)
             .constrain_to(surface)

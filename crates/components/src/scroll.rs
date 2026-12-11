@@ -152,12 +152,7 @@ mod tests {
         let mut scroll_input = input(0.1);
         scroll_input.events = vec![
             egui::Event::PointerMoved(initial_output.inner_rect.center()),
-            egui::Event::MouseWheel {
-                unit: egui::MouseWheelUnit::Point,
-                delta: egui::vec2(0.0, -120.0),
-                phase: egui::TouchPhase::Move,
-                modifiers: egui::Modifiers::default(),
-            },
+            crate::test_support::wheel(egui::vec2(0.0, -120.0)),
         ];
         let mut scrolled_output = None;
         let mut second_frame = ctx.run_ui(scroll_input, |ctx| {
@@ -177,7 +172,7 @@ mod tests {
         scrolled_output
             .expect("scroll area was rendered")
             .state
-            .offset
+            .clamped_offset()
             .y
     }
 

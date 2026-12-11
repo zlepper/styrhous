@@ -240,8 +240,9 @@ pub(crate) fn clickable_scope<R>(
         },
     );
     let response = inner.response.with_pointing_hand();
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), name));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), name)
+    });
     egui::InnerResponse::new(inner.inner, response)
 }
 
@@ -290,7 +291,7 @@ mod tests {
 
     fn escape_input(pressed: bool) -> egui::RawInput {
         let events = pressed
-            .then(|| egui::Event::Key {
+            .then_some(egui::Event::Key {
                 key: egui::Key::Escape,
                 physical_key: None,
                 pressed: true,
@@ -354,7 +355,7 @@ struct TextFocusFrame(u64);
 /// Where a viewport's [`TextFocusFrame`] is kept: frame numbers count per
 /// viewport, so each keeps its own.
 fn text_focus_id(ctx: &egui::Context) -> egui::Id {
-    egui::Id::new(("text-focus-frame", ctx.viewport_id()))
+    egui::Id::unique(("text-focus-frame", ctx.viewport_id()))
 }
 
 /// Record that a text field has the focus in this frame, so that

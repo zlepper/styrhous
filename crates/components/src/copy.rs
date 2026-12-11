@@ -23,7 +23,7 @@ pub(crate) const COPIED: &str = "Copied";
 /// Where a copy control remembers when it last copied. Keyed by what it
 /// copies, so the confirmation stays with its value when a list reorders.
 fn copied_id(ui: &Ui, name: &str, text: &str) -> Id {
-    ui.id().with(("copied", name, text))
+    ui.scope_id().with(("copied", name, text))
 }
 
 /// When the control under `id` copied, if its confirmation still shows.

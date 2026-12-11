@@ -494,16 +494,23 @@ fn line_breaks_in_arguments_are_rejected_for_cmd_exe() {
 mod windows_cmd_round_trip {
     use super::*;
 
+    /// Cargo copies the built `print_argv` example to `<profile>/examples`; the
+    /// test executable lies somewhere below the profile directory (how deep
+    /// depends on Cargo's build directory layout).
     fn print_argv_helper() -> String {
-        let deps = std::env::current_exe().expect("test executable path");
-        let examples = deps
-            .parent()
-            .and_then(std::path::Path::parent)
-            .expect("target profile directory")
-            .join("examples")
-            .join("print_argv.exe");
-        assert!(examples.exists(), "missing helper {}", examples.display());
-        examples.to_string_lossy().into_owned()
+        let test_executable = std::env::current_exe().expect("test executable path");
+        test_executable
+            .ancestors()
+            .map(|directory| directory.join("examples").join("print_argv.exe"))
+            .find(|helper| helper.exists())
+            .unwrap_or_else(|| {
+                panic!(
+                    "no examples/print_argv.exe above {}",
+                    test_executable.display()
+                )
+            })
+            .to_string_lossy()
+            .into_owned()
     }
 
     fn run_through_cmd(template: &str, arguments: &[&str]) -> Vec<String> {

@@ -227,13 +227,12 @@ pub fn list_group<R>(ui: &mut Ui, add_rows: impl FnOnce(&mut ListGroup<'_>) -> R
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::setup_egui;
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
 
     #[test]
     fn the_whole_row_is_one_button_named_by_its_words() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, clicks: &mut usize| {
                 list_group(ui, |group| {
                     let row = group.row(
@@ -252,7 +251,6 @@ mod tests {
             },
             0,
         );
-        setup_egui(&mut harness);
         harness.run();
         let row = harness.get_by_label("Contexts Display names 10 contexts");
         assert_eq!(row.rect().height(), size::LIST_ROW);
@@ -273,7 +271,7 @@ mod tests {
 
     #[test]
     fn a_focused_row_activates_with_enter() {
-        let mut harness = Harness::new_ui_state(
+        let mut harness = crate::test_support::harness_builder().build_ui_state(
             |ui, clicks: &mut usize| {
                 list_group(ui, |group| {
                     if group
@@ -286,7 +284,6 @@ mod tests {
             },
             0,
         );
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Contexts").focus();
         harness.run();

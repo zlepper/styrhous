@@ -7,8 +7,8 @@ pub(super) fn display_row_is_visible(
 ) -> bool {
     let row_top = display_row as f32 * row_step;
     let row_bottom = row_top + row_step;
-    row_bottom > output.state.offset.y
-        && row_top < output.state.offset.y + output.inner_rect.height()
+    row_bottom > output.state.clamped_offset().y
+        && row_top < output.state.clamped_offset().y + output.inner_rect.height()
 }
 
 pub(super) fn initial_spool_is_pending(window: &PodLogWindowState) -> bool {

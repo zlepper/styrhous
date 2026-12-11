@@ -235,7 +235,7 @@ impl Table {
     /// Create a new table with the given id source
     pub fn new(id_source: impl std::hash::Hash + std::fmt::Debug) -> Self {
         Self {
-            id: Id::new(id_source),
+            id: Id::unique(id_source),
             columns: Vec::new(),
             is_selectable: false,
             fill_available_height: false,

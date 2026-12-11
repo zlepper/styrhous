@@ -292,7 +292,7 @@ fn show_measured_state_area<R>(
     estimate: f32,
     add_contents: impl FnOnce(&mut egui::Ui) -> R,
 ) -> R {
-    let id = ui.id().with(id_salt);
+    let id = ui.scope_id().with(id_salt);
     components::measured::with_measured_height(
         ui,
         id,

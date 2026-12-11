@@ -1,10 +1,12 @@
 {
   lib,
+  aws-lc,
   copyDesktopItems,
   kubectl,
   librsvg,
   makeDesktopItem,
   makeWrapper,
+  pkg-config,
   runtimeLibraries,
   rustPlatform,
   hostedLicenseOrigin ? null,
@@ -31,8 +33,11 @@ rustPlatform.buildRustPackage {
     copyDesktopItems
     librsvg
     makeWrapper
+    pkg-config
   ];
-  buildInputs = runtimeLibraries;
+  # nixpkgs builds aws-lc-sys against its aws-lc (the cargo setup hook sets
+  # AWS_LC_SYS_USE_SYSTEM), found through pkg-config.
+  buildInputs = runtimeLibraries ++ [ aws-lc ];
 
   env = lib.optionalAttrs (hostedLicenseOrigin != null) {
     STYRHOUS_HOSTED_LICENSE_ORIGIN = hostedLicenseOrigin;

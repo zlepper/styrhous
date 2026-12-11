@@ -2,20 +2,19 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use super::*;
-use crate::test_support::{UiHarnessSnapshot, install_distinct_role_theme, setup_egui};
+use crate::test_support::{UiHarnessSnapshot, harness_builder, install_distinct_role_theme};
 use egui::epaint::{RectShape, Shape};
 use egui_kittest::kittest::Queryable;
 use egui_kittest::{Harness, kittest::NodeT};
 
 fn harness(add: impl FnMut(&mut Ui) + 'static) -> Harness<'static> {
     let mut add = add;
-    let mut harness = Harness::builder().build_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = size::BUTTON_GAP;
             add(ui);
         });
     });
-    setup_egui(&mut harness);
     install_distinct_role_theme(&harness.ctx);
     harness.run();
     harness
@@ -325,7 +324,7 @@ fn hovered_and_pressed_buttons_by_real_interaction() {
         ButtonVariant::Ghost,
         ButtonVariant::DangerQuiet,
     ] {
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| {
                 Button::new("Rest").variant(variant).show(ui);
                 Button::new("Hovered").variant(variant).show(ui);
@@ -333,7 +332,6 @@ fn hovered_and_pressed_buttons_by_real_interaction() {
                 Button::link("Link").show(ui);
             });
         });
-        setup_egui(&mut harness);
         harness.run();
         let pressed = harness.get_by_label("Pressed").rect().center();
         harness.get_by_label("Hovered").hover();
@@ -352,10 +350,9 @@ fn hovered_and_pressed_buttons_by_real_interaction() {
         harness.step();
         harness.ui_harness(format!("buttons/interaction/{variant:?}_pressed").to_lowercase());
     }
-    let mut harness = Harness::builder().build_ui(|ui| {
+    let mut harness = harness_builder().build_ui(|ui| {
         Button::link("Manage license").show(ui);
     });
-    setup_egui(&mut harness);
     harness.run();
     harness.get_by_label("Manage license").hover();
     harness.run();

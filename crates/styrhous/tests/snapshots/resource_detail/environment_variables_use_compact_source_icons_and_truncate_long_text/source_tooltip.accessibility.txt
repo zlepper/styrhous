@@ -39,6 +39,12 @@ Window state=[focused] rect=<none>
                     TextRun value="https://api.example.test/v1" rect=(x=256.0 y=139.5 width=210.6 height=17.0 center_x=361.3 center_y=148.0)
             GenericContainer rect=<none>
               Image name="ConfigMap application-configuration/api-url · resolved" rect=(x=488.0 y=140.0 width=64.0 height=16.0 center_x=520.0 center_y=148.0)
+                Tooltip rect=<none>
+                  GenericContainer rect=<none>
+                    GenericContainer rect=<none>
+                      Label value="ConfigMap application-configuration/api-url · resolved" rect=(x=390.0 y=96.0 width=260.0 height=32.0 center_x=520.0 center_y=112.0)
+                        TextRun value="ConfigMap application-configuration/api-url · " rect=(x=390.0 y=96.0 width=248.9 height=16.0 center_x=514.5 center_y=104.0)
+                        TextRun value="resolved" rect=(x=390.0 y=112.0 width=46.1 height=16.0 center_x=413.0 center_y=120.0)
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               Label value="DATABASE_PASSWORD" rect=(x=24.0 y=183.5 width=132.6 height=17.0 center_x=90.3 center_y=192.0)
@@ -106,9 +112,3 @@ Window state=[focused] rect=<none>
                     TextRun value="Unavailable" rect=(x=256.0 y=403.5 width=85.8 height=17.0 center_x=298.9 center_y=412.0)
             GenericContainer rect=<none>
               Image name="Unspecified source" rect=(x=488.0 y=404.0 width=64.0 height=16.0 center_x=520.0 center_y=412.0)
-  GenericContainer rect=<none>
-    GenericContainer rect=<none>
-      GenericContainer rect=<none>
-        Label value="ConfigMap application-configuration/api-url · resolved" rect=(x=390.0 y=96.0 width=260.0 height=32.0 center_x=520.0 center_y=112.0)
-          TextRun value="ConfigMap application-configuration/api-url · " rect=(x=390.0 y=96.0 width=248.9 height=16.0 center_x=514.5 center_y=104.0)
-          TextRun value="resolved" rect=(x=390.0 y=112.0 width=46.1 height=16.0 center_x=413.0 center_y=120.0)

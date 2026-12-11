@@ -296,7 +296,7 @@ fn deployment_editor_completes_match_labels_in_a_selector() {
     editor.diagnostics.clear();
     editor.retained_diagnostics.clear();
     editor.server_validation = ValidationState::Idle;
-    let mut snapshot_harness = Harness::builder().build_ui_state(
+    let mut snapshot_harness = components::test_support::harness_builder().build_ui_state(
         |ctx, state: &mut YamlEditorSnapshotState| {
             super::super::super::super::yaml_editor::show_editor_window(
                 ctx,
@@ -309,10 +309,9 @@ fn deployment_editor_completes_match_labels_in_a_selector() {
             commands: Vec::new(),
         },
     );
-    components::test_support::setup_egui(&mut snapshot_harness);
     snapshot_harness.run();
 
-    let text_edit_id = egui::Id::new(("yaml-editor-text", editor_id));
+    let text_edit_id = egui::Id::unique(("yaml-editor-text", editor_id));
     let mut text_edit_state =
         egui::widgets::text_edit::TextEditState::load(&snapshot_harness.ctx, text_edit_id)
             .expect("the deployment YAML editor has rendered");

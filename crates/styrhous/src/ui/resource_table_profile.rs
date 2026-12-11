@@ -275,7 +275,7 @@ impl ResourceTableProfile {
                 .iter()
                 .map(|clipped| match &clipped.primitive {
                     egui::epaint::Primitive::Mesh(mesh) => mesh.vertices.len(),
-                    egui::epaint::Primitive::Callback(_) => 0,
+                    egui::epaint::Primitive::Callback(_) | egui::epaint::Primitive::Clear(_) => 0,
                 })
                 .sum()
         } else {
@@ -295,12 +295,7 @@ impl ResourceTableProfile {
     pub fn scroll_frame(&mut self) -> usize {
         self.input.events = vec![
             egui::Event::PointerMoved(egui::pos2(640.0, 500.0)),
-            egui::Event::MouseWheel {
-                unit: egui::MouseWheelUnit::Point,
-                delta: egui::vec2(0.0, self.next_scroll_delta_y),
-                phase: egui::TouchPhase::Move,
-                modifiers: egui::Modifiers::NONE,
-            },
+            components::test_support::wheel(egui::vec2(0.0, self.next_scroll_delta_y)),
         ];
         self.run_frame();
         self.next_scroll_delta_y = -self.next_scroll_delta_y;

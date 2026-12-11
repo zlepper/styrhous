@@ -15,10 +15,14 @@ use std::collections::{BTreeMap, HashMap};
 /// The application under test, driven by a scripted worker.
 pub(super) type AppHarness = Harness<'static, MyEguiApp<crate::worker::MockWorker>>;
 
+/// How many frames [`Harness::run`] may take to settle in the application.
+/// egui styles a widget it has not seen before from defaults and repaints, so
+/// scrolling rows into view takes a frame or two more than egui_kittest's
+/// default of 4.
+const APP_MAX_STEPS: u64 = 8;
+
 pub(super) fn application_harness<W: WorkerTrait + 'static>() -> Harness<'static, MyEguiApp<W>> {
-    let mut harness = Harness::builder().build_eframe(|cc| MyEguiApp::<W>::new_for_test(cc));
-    components::test_support::setup_egui(&mut harness);
-    harness
+    application_harness_with_terminal()
 }
 
 pub(super) fn application_harness_with_state(
@@ -46,9 +50,9 @@ pub(super) fn application_harness_with_terminal<
     W: WorkerTrait + 'static,
     L: TerminalLauncher + 'static,
 >() -> Harness<'static, MyEguiApp<W, L>> {
-    let mut harness = Harness::builder().build_eframe(|cc| MyEguiApp::<W, L>::new_for_test(cc));
-    components::test_support::setup_egui(&mut harness);
-    harness
+    components::test_support::harness_builder()
+        .with_max_steps(APP_MAX_STEPS)
+        .build_eframe(|cc| MyEguiApp::<W, L>::new_for_test(cc))
 }
 
 pub(super) fn fixture_cluster(cluster_key: i32, name: &str) -> ClusterState {

@@ -11,7 +11,7 @@ fn discarded_forward_history_is_never_rendered_again() {
     let stack = BladeStack::new("blade-discarded-forward-history");
     let navigator_for_ui = Rc::clone(&navigator);
     let rendered_for_ui = Rc::clone(&rendered);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -22,7 +22,6 @@ fn discarded_forward_history_is_never_rendered_again() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third")] {
         navigator.borrow_mut().push(TestBlade { id, title });
@@ -73,7 +72,7 @@ fn snapshots_the_most_recently_rendered_stack_above_other_stacks() {
     let second_stack = BladeStack::new("second-concurrent-blade-stack");
     let first_for_ui = Rc::clone(&first_navigator);
     let second_for_ui = Rc::clone(&second_navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         first_stack.show_with_title(
             ui.ctx(),
             &mut first_for_ui.borrow_mut(),
@@ -87,7 +86,6 @@ fn snapshots_the_most_recently_rendered_stack_above_other_stacks() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness(
         "blades/snapshots_the_most_recently_rendered_stack_above_other_stacks/concurrent_stacks",
@@ -103,7 +101,7 @@ fn restored_history_keeps_focus_and_keyboard_navigation_on_the_active_blade() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-restored-history-accessibility");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -111,7 +109,6 @@ fn restored_history_keeps_focus_and_keyboard_navigation_on_the_active_blade() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
         navigator.borrow_mut().push(TestBlade { id, title });
@@ -144,7 +141,7 @@ fn snapshots_opening_and_forward_animation_frames() {
     })));
     let stack = BladeStack::new("blade-animation-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -152,7 +149,6 @@ fn snapshots_opening_and_forward_animation_frames() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -204,7 +200,7 @@ fn snapshots_history_overflow_delayed_removal_and_direct_two_step_back_animation
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-history-overflow-animation");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -212,7 +208,6 @@ fn snapshots_history_overflow_delayed_removal_and_direct_two_step_back_animation
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness
         .ctx
         .global_style_mut(|style| style.animation_time = 1.0);
@@ -259,7 +254,7 @@ fn snapshots_custom_header_content_with_shared_controls() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-custom-header-snapshot");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -269,7 +264,6 @@ fn snapshots_custom_header_content_with_shared_controls() {
             render_test_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     harness.ui_harness("blades/snapshots_custom_header_content_with_shared_controls/custom_header");
 }
@@ -285,7 +279,7 @@ fn only_the_two_most_recent_history_blades_are_rendered() {
     let stack = BladeStack::new("blade-history-cap");
     let navigator_for_ui = Rc::clone(&navigator);
     let rendered_for_ui = Rc::clone(&rendered);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -296,7 +290,6 @@ fn only_the_two_most_recent_history_blades_are_rendered() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
         navigator.borrow_mut().push(TestBlade { id, title });
@@ -308,7 +301,11 @@ fn only_the_two_most_recent_history_blades_are_rendered() {
     let rendered = rendered.borrow();
     assert!(!rendered.contains(&1), "the oldest blade must be hidden");
     assert!(
-        rendered.chunks_exact(3).all(|frame| frame == [2, 3, 4]),
+        rendered
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .all(|frame| frame == &[2, 3, 4]),
         "only the two newest history blades and the active blade should render: {rendered:?}"
     );
 }
@@ -324,7 +321,7 @@ fn stable_content_ids_preserve_child_state_through_history_navigation() {
     let stack = BladeStack::new("blade-child-state");
     let navigator_for_ui = Rc::clone(&navigator);
     let initialized_for_ui = Rc::clone(&initialized);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -342,7 +339,6 @@ fn stable_content_ids_preserve_child_state_through_history_navigation() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     navigator.borrow_mut().push(TestBlade {
         id: 2,
@@ -372,7 +368,7 @@ fn content_ids_are_synthesized_from_stack_positions() {
     let rendered = Rc::new(RefCell::new(Vec::new()));
     let navigator_for_ui = Rc::clone(&navigator);
     let rendered_for_ui = Rc::clone(&rendered);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -385,7 +381,6 @@ fn content_ids_are_synthesized_from_stack_positions() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     navigator.borrow_mut().push(TestBlade {
         id: 2,
@@ -400,9 +395,9 @@ fn content_ids_are_synthesized_from_stack_positions() {
     harness.run();
 
     let expected = [
-        (1, Id::new(stack_source).with(("blade-content", 0))),
-        (2, Id::new(stack_source).with(("blade-content", 1))),
-        (3, Id::new(stack_source).with(("blade-content", 2))),
+        (1, Id::unique(stack_source).with(("blade-content", 0))),
+        (2, Id::unique(stack_source).with(("blade-content", 1))),
+        (3, Id::unique(stack_source).with(("blade-content", 2))),
     ];
     assert!(
         rendered
@@ -424,7 +419,7 @@ fn hidden_history_blades_restore_their_existing_child_state() {
     let stack = BladeStack::new("blade-hidden-child-state");
     let navigator_for_ui = Rc::clone(&navigator);
     let initialized_for_ui = Rc::clone(&initialized);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -442,7 +437,6 @@ fn hidden_history_blades_restore_their_existing_child_state() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     for (id, title) in [(2, "Second"), (3, "Third"), (4, "Fourth")] {
@@ -480,7 +474,7 @@ fn inspector_style_blades_draw_their_own_header_and_navigate_through_it() {
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new("blade-inspector-style");
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = crate::test_support::harness_builder().build_ui(move |ui| {
         stack.show_blades(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -504,7 +498,6 @@ fn inspector_style_blades_draw_their_own_header_and_navigate_through_it() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     harness.get_by_label("Body of Second");

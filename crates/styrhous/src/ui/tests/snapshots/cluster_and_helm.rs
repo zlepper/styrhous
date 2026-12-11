@@ -37,7 +37,7 @@ fn namespace_selector_reconciles_watch_sources_when_selection_changes() {
     harness
         .get_by_role_and_label(egui::accesskit::Role::ComboBox, "Namespace scope")
         .click();
-    harness.run_steps(1);
+    harness.run_steps(3);
     let namespace_position = harness.get_by_label("kube-system").rect().center();
     let modifiers = egui::Modifiers {
         ctrl: true,

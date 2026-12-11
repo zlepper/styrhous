@@ -1,9 +1,10 @@
 //! The floating workspace sidebar (C09 `.side`): the cluster card, the kind
 //! filter, captions and the kind list, and the Notifications/Settings footer.
 
+use egui::accesskit::Role;
 use egui::{
-    Align, Color32, Layout, Mesh, Rect, Response, Sense, Ui, UiBuilder, Vec2, WidgetInfo,
-    WidgetType, pos2, vec2,
+    Align, Color32, Layout, Mesh, Rect, Response, Sense, Ui, UiBuilder, Vec2, WidgetInfo, pos2,
+    vec2,
 };
 
 use crate::design::theme::{self, ThemeExt, ThemeScope, Tone};
@@ -306,12 +307,7 @@ impl<'a> SideItem<'a> {
         let (rect, response) = ui.allocate_exact_size(vec2(width, self.height), Sense::click());
         let response = response.with_pointing_hand();
         response.widget_info(|| {
-            WidgetInfo::selected(
-                WidgetType::Button,
-                ui.is_enabled(),
-                self.selected,
-                self.label,
-            )
+            WidgetInfo::selected(Role::Button, ui.is_enabled(), self.selected, self.label)
         });
         if let Lead::Chevron { expanded } = self.lead {
             ui.ctx()
@@ -437,7 +433,7 @@ pub fn side_caption(ui: &mut Ui, label: &str, detail: Option<&str>) {
             rect.left() + f32::from(CAPTION_PADDING.left)
         };
         let text_rect = Rect::from_min_size(pos2(left, top), galley.rect.size());
-        let id = ui.id().with(("side-caption", text));
+        let id = ui.scope_id().with(("side-caption", text));
         let response = type_scale::interact_text(ui, text_rect, id, galley.text());
         type_scale::paint_text(ui, &response, text_rect.min, galley, color);
     };
@@ -515,9 +511,8 @@ impl<'a> ClusterCard<'a> {
         let (rect, response) =
             ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::click());
         let response = response.with_pointing_hand();
-        response.widget_info(|| {
-            WidgetInfo::labeled(WidgetType::Button, ui.is_enabled(), "Switch cluster")
-        });
+        response
+            .widget_info(|| WidgetInfo::labeled(Role::Button, ui.is_enabled(), "Switch cluster"));
         let description = format!("{}, {}", self.name, self.meta);
         ui.ctx()
             .accesskit_node_builder(response.id, |node| node.set_description(description));

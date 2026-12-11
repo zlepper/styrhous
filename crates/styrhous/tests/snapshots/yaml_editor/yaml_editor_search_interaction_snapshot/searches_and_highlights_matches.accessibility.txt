@@ -3,7 +3,7 @@ Window rect=<none>
   GenericContainer rect=<none>
     GenericContainer rect=<none>
       GenericContainer rect=<none>
-        GenericContainer rect=<none>
+        Pane rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               Button name="Close" rect=(x=1319.2 y=19.5 width=63.2 height=32.0 center_x=1350.8 center_y=35.5)
@@ -17,14 +17,14 @@ Window rect=<none>
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 TextInput name="Search YAML" value="map" state=[focused] rect=(x=24.0 y=71.5 width=150.0 height=32.0 center_x=99.0 center_y=87.5)
-                  TextRun value="map" rect=(x=60.0 y=79.5 width=25.4 height=20.0 center_x=72.7 center_y=89.5)
+                  TextRun value="map" rect=(x=60.0 y=77.0 width=25.4 height=20.0 center_x=72.7 center_y=87.0)
               Label value="1 / 2" rect=(x=180.0 y=77.5 width=33.0 height=20.0 center_x=196.5 center_y=87.5)
                 TextRun value="1 / 2" rect=(x=180.0 y=77.5 width=33.0 height=20.0 center_x=196.5 center_y=87.5)
               Button name="Clear search" rect=(x=219.0 y=75.5 width=24.0 height=24.0 center_x=231.0 center_y=87.5)
               Button name="Previous match" rect=(x=256.0 y=75.5 width=24.0 height=24.0 center_x=268.0 center_y=87.5)
               Button name="Next match" rect=(x=286.0 y=75.5 width=24.0 height=24.0 center_x=298.0 center_y=87.5)
               CheckBox name="Regular expression" state=[toggled=False] rect=(x=316.0 y=75.5 width=24.0 height=24.0 center_x=328.0 center_y=87.5)
-        GenericContainer rect=<none>
+        Pane rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               Label value="YAML" rect=(x=1430.4 y=994.5 width=31.8 height=16.0 center_x=1446.2 center_y=1002.5)
@@ -34,14 +34,14 @@ Window rect=<none>
             GenericContainer rect=<none>
               Label value="Changes apply directly to the cluster" rect=(x=54.0 y=994.5 width=197.6 height=16.0 center_x=152.8 center_y=1002.5)
                 TextRun value="Changes apply directly to the cluster" rect=(x=54.0 y=994.5 width=197.6 height=16.0 center_x=152.8 center_y=1002.5)
-        GenericContainer rect=<none>
+        Pane rect=<none>
           GenericContainer rect=<none>
             GenericContainer rect=<none>
               GenericContainer rect=<none>
                 GenericContainer rect=<none>
                   GenericContainer rect=<none>
-                    Label value="1\n2\n3" rect=(x=40.0 y=125.0 width=8.0 height=60.0 center_x=44.0 center_y=155.0)
-                  MultilineTextInput name="Kubernetes resource manifest" value="kind: ConfigMap\nmetadata:\n  name: map-config" rect=(x=64.0 y=125.0 width=1464.0 height=60.0 center_x=796.0 center_y=155.0)
-                    TextRun value="kind: ConfigMap\n" rect=(x=64.0 y=125.0 width=117.0 height=20.0 center_x=122.5 center_y=135.0)
-                    TextRun value="metadata:\n" rect=(x=64.0 y=145.0 width=70.2 height=20.0 center_x=99.1 center_y=155.0)
-                    TextRun value="  name: map-config" rect=(x=64.0 y=165.0 width=140.4 height=20.0 center_x=134.2 center_y=175.0)
+                    Label value="1\n2\n3" rect=(x=40.0 y=123.0 width=8.0 height=60.0 center_x=44.0 center_y=153.0)
+                  MultilineTextInput name="Kubernetes resource manifest" value="kind: ConfigMap\nmetadata:\n  name: map-config" rect=(x=64.0 y=123.0 width=1464.0 height=60.0 center_x=796.0 center_y=153.0)
+                    TextRun value="kind: ConfigMap\n" rect=(x=64.0 y=123.0 width=117.0 height=20.0 center_x=122.5 center_y=133.0)
+                    TextRun value="metadata:\n" rect=(x=64.0 y=143.0 width=70.2 height=20.0 center_x=99.1 center_y=153.0)
+                    TextRun value="  name: map-config" rect=(x=64.0 y=163.0 width=140.4 height=20.0 center_x=134.2 center_y=173.0)

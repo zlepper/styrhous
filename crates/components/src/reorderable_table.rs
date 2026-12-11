@@ -62,7 +62,7 @@ impl ReorderHandle {
             )
             .on_hover_cursor(egui::CursorIcon::Grab);
         response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label)
+            egui::WidgetInfo::labeled(egui::accesskit::Role::Button, ui.is_enabled(), label)
         });
         self.register(&response);
         let active = response.hovered() || response.dragged();
@@ -446,15 +446,17 @@ mod tests {
     #[test]
     fn dragging_a_grip_lifts_the_row_and_drops_it_at_the_gap() {
         use crate::TableRowBuilder;
-        use crate::test_support::{UiHarnessSnapshot, primary_press, primary_release};
-        use egui_kittest::Harness;
+        use crate::test_support::{
+            UiHarnessSnapshot, harness_builder, primary_press, primary_release,
+        };
+
         use egui_kittest::kittest::Queryable;
         use std::cell::RefCell;
         use std::rc::Rc;
 
         let items = Rc::new(RefCell::new(vec!["Busybox", "Ubuntu", "Netshoot"]));
         let items_in_ui = items.clone();
-        let mut harness = Harness::new_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.set_max_width(392.0);
             ReorderableTable::new("presets")
                 .column("name", "Name", |col| col.fill_remaining())
@@ -467,7 +469,6 @@ mod tests {
                     },
                 );
         });
-        crate::test_support::setup_egui(&mut harness);
         harness.run();
 
         let grip = harness.get_by_label("Reorder Busybox").rect().center();

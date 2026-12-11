@@ -3,7 +3,7 @@ use super::transforms::{
     transformed_rect,
 };
 use super::*;
-use crate::test_support::primary_click;
+use crate::test_support::{harness_builder, primary_click};
 
 const WIDE_ROW_WIDTH: f32 = 600.0;
 const WIDE_ROW_LABEL: &str = "Wide row action with a label long enough to straddle the blade edge";
@@ -38,7 +38,7 @@ fn wide_harness(
     navigator.borrow_mut().clear_transition();
     let stack = BladeStack::new(id);
     let navigator_for_ui = Rc::clone(&navigator);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = harness_builder().with_size(size).build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -46,8 +46,6 @@ fn wide_harness(
             render_wide_blade,
         );
     });
-    crate::test_support::setup_egui(&mut harness);
-    harness.set_size(size);
     harness.run();
     harness.run();
     (navigator, harness)
@@ -242,7 +240,7 @@ fn only_the_visible_part_of_an_overflowing_widget_is_clickable() {
     });
     navigator.clear_transition();
     let stack = BladeStack::new("blade-clipped-click");
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator,
@@ -257,7 +255,6 @@ fn only_the_visible_part_of_an_overflowing_widget_is_clickable() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
     harness.run();
 
@@ -485,7 +482,7 @@ fn the_body_footer_spans_the_bottom_of_the_blade() {
     let navigator = Rc::new(RefCell::new(navigator));
     let navigator_for_ui = Rc::clone(&navigator);
     let stack = BladeStack::new("blade-body-footer");
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = harness_builder().build_ui(move |ui| {
         stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -498,7 +495,6 @@ fn the_body_footer_spans_the_bottom_of_the_blade() {
             },
         );
     });
-    crate::test_support::setup_egui(&mut harness);
     harness.run();
 
     let viewport = harness.ctx.content_rect();
@@ -569,7 +565,7 @@ fn fan_harness(
     stack.set_top_inset(inset);
     let navigator_for_ui = Rc::clone(&navigator);
     let dismissed_for_ui = Rc::clone(&dismissed);
-    let mut harness = Harness::new_ui(move |ui| {
+    let mut harness = harness_builder().with_size(size).build_ui(move |ui| {
         let response = stack.show_with_title(
             ui.ctx(),
             &mut navigator_for_ui.borrow_mut(),
@@ -580,8 +576,6 @@ fn fan_harness(
             dismissed_for_ui.set(true);
         }
     });
-    crate::test_support::setup_egui(&mut harness);
-    harness.set_size(size);
     crate::test_support::install_distinct_role_theme(&harness.ctx);
     harness.run();
     harness.run();

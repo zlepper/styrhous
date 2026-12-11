@@ -22,8 +22,7 @@
 
 use egui::accesskit::Role;
 use egui::{
-    Align, Color32, Layout, Rect, Response, Sense, Ui, UiBuilder, Vec2, WidgetInfo, WidgetType,
-    pos2, vec2,
+    Align, Color32, Layout, Rect, Response, Sense, Ui, UiBuilder, Vec2, WidgetInfo, pos2, vec2,
 };
 
 use crate::badge::well_frame;
@@ -301,10 +300,8 @@ impl ToggleButton {
             let (rect, response) = ui.allocate_exact_size(size, Sense::click());
             let enabled = ui.is_enabled();
             response.widget_info(|| match self.pressed {
-                Some(pressed) => {
-                    WidgetInfo::selected(WidgetType::Button, enabled, pressed, &self.name)
-                }
-                None => WidgetInfo::labeled(WidgetType::Button, enabled, &self.name),
+                Some(pressed) => WidgetInfo::selected(Role::Button, enabled, pressed, &self.name),
+                None => WidgetInfo::labeled(Role::Button, enabled, &self.name),
             });
             let state = Interaction::of(&response, self.forced_state, false);
             let look = self.look(&ui.tokens(), state, placement);
@@ -612,7 +609,7 @@ impl<'a, T: Clone + PartialEq> Segmented<'a, T> {
                 let enabled = ui.is_enabled() && usable(index);
                 let is_selected = selected == Some(index);
                 response.widget_info(|| {
-                    WidgetInfo::selected(WidgetType::Button, enabled, is_selected, &option.label)
+                    WidgetInfo::selected(Role::Button, enabled, is_selected, &option.label)
                 });
                 responses.push(response);
             }
@@ -729,17 +726,16 @@ mod tests {
     use std::rc::Rc;
 
     use super::*;
-    use crate::test_support::{UiHarnessSnapshot, setup_egui};
+    use crate::test_support::{UiHarnessSnapshot, harness_builder};
     use egui::accesskit::Toggled;
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
 
     fn harness(add: impl FnMut(&mut Ui) + 'static) -> Harness<'static> {
         let mut add = add;
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| add(ui));
         });
-        setup_egui(&mut harness);
         harness.run();
         harness
     }
@@ -984,7 +980,7 @@ mod tests {
     fn neighbouring_segmented_thumbs_settle_on_their_own_options() {
         let picks = Rc::new(RefCell::new((0, 0)));
         let state = picks.clone();
-        let mut harness = Harness::builder().build_ui(move |ui| {
+        let mut harness = harness_builder().build_ui(move |ui| {
             ui.horizontal(|ui| {
                 let (mut first, mut second) = *state.borrow();
                 Segmented::new(&mut first)
@@ -998,7 +994,6 @@ mod tests {
                 *state.borrow_mut() = (first, second);
             });
         });
-        setup_egui(&mut harness);
         // Keep egui's animations on so the thumbs slide.
         harness
             .ctx
@@ -1027,7 +1022,7 @@ mod tests {
 
     #[test]
     fn hovered_toggles_and_segments_by_real_interaction() {
-        let mut harness = Harness::builder().build_ui(|ui| {
+        let mut harness = harness_builder().build_ui(|ui| {
             ui.horizontal(|ui| {
                 ButtonGroup::new("View options")
                     .toggle(ToggleButton::icon(Icon::NumberedList, "Line numbers", true))
@@ -1042,7 +1037,6 @@ mod tests {
                     .show(ui);
             });
         });
-        setup_egui(&mut harness);
         harness.run();
         harness.get_by_label("Timestamps").hover();
         harness.run();

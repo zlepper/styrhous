@@ -213,7 +213,7 @@ struct GlowTextures {
 const GLOW_TEXTURE_IDLE_PASSES: u64 = 600;
 
 fn glow_textures_id() -> egui::Id {
-    egui::Id::new("components::design::elevation::glow_textures")
+    egui::Id::unique("components::design::elevation::glow_textures")
 }
 
 /// The texture of the glow of `geometry` and the rect it covers relative to
@@ -833,7 +833,7 @@ mod tests {
                 let [column, row] = [texel.x.round() as usize, texel.y.round() as usize];
                 assert!((texel - egui::vec2(column as f32, row as f32)).length() < 1e-3);
                 assert_eq!(
-                    image.pixels[row * image.size[0] + column],
+                    image.pixels()[row * image.resolution()[0] + column],
                     vertex.color,
                     "texel {column},{row} @{pixels_per_point}× (anchor {anchor:?})"
                 );

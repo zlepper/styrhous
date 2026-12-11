@@ -119,7 +119,7 @@ fn promoted_history_blade_stays_above_its_back_history() {
     assert_eq!(navigator.back_stack().len(), 1);
     let active_layer = egui::LayerId::new(
         egui::Order::Foreground,
-        egui::Id::new("global-blade-stack").with(("blade", navigator.back_stack().len())),
+        egui::Id::unique("global-blade-stack").with(("blade", navigator.back_stack().len())),
     );
     let active_header = harness.get_by_label("Back").rect().center();
     assert_eq!(harness.ctx.layer_id_at(active_header), Some(active_layer));

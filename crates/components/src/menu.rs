@@ -16,12 +16,14 @@
 //! });
 //! ```
 
-use egui::containers::menu::{MenuState, SubMenu};
-use egui::{
-    Id, InnerResponse, Popup, Rect, Response, Sense, Ui, Vec2, WidgetInfo, WidgetType, pos2, vec2,
-};
+use std::sync::Arc;
+
+use egui::accesskit::Role;
+use egui::containers::menu::{MenuConfig, MenuState, SubMenu};
+use egui::{Id, InnerResponse, Popup, Rect, Response, Sense, Ui, Vec2, WidgetInfo, pos2, vec2};
 
 use crate::PointingHand;
+use crate::a11y::{describe_menu, popup_node};
 use crate::design::theme::{self, Theme, ThemeExt, ThemeScope};
 use crate::design::type_scale::{self, TextRole};
 use crate::design::{radius, size, space, stroke};
@@ -247,8 +249,16 @@ impl<'a> Menu<'a> {
         });
         let response = paint_item(self.ui, &item, Trailing::Chevron, open, Some(true));
         let theme = self.ui.tokens();
-        // `SubMenu` frames its popup from this ui's style: the popover.
+        // `SubMenu` places its popup by this ui's frame style and frames it
+        // with the style of its config: both are the popover.
         crate::frames::submenu_frame_style(self.ui.style_mut(), &theme);
+        let popover_theme = Arc::clone(&theme);
+        // Keep the parent menu's config (its close behaviour) and only frame
+        // the submenu as a popover.
+        let config = MenuConfig::find(self.ui).style(move |style: &mut egui::Style| {
+            egui::containers::menu::menu_style(style);
+            crate::frames::submenu_frame_style(style, &popover_theme);
+        });
         // egui opens a submenu to the right whenever it fits on screen. Under a
         // menu that already opened leftwards that would cover the parent, so
         // anchor it as if it reached the screen's edge: it flips left (S07).
@@ -258,7 +268,9 @@ impl<'a> Menu<'a> {
         }
         let item_left = response.rect.left();
         let min_width = self.min_width;
-        let inner = SubMenu::new().show(self.ui, &anchor, |ui| {
+        let mut node = None;
+        let inner = SubMenu::new().config(config).show(self.ui, &anchor, |ui| {
+            node = popup_node(ui);
             let opens_left = ui.max_rect().right() <= item_left;
             theme::scope(ui, ThemeScope::Popover, |ui| {
                 constrain_width(ui, min_width);
@@ -269,7 +281,7 @@ impl<'a> Menu<'a> {
         });
         if let Some(inner) = &inner {
             paint_popover_ring(self.ui.ctx(), &theme, &inner.response);
-            label_menu(&inner.response, item.label);
+            label_menu(&inner.response, node, item.label);
         }
         InnerResponse::new(inner.map(|inner| inner.inner), response)
     }
@@ -291,8 +303,12 @@ impl<'a> Menu<'a> {
         );
         let pos = pos2(rect.left() + size::OPTION_PADDING_X, rect.top() + space::S8);
         let label = Rect::from_min_size(pos, galley.rect.size());
-        let response =
-            type_scale::interact_text(self.ui, label, self.ui.id().with(("heading", text)), text);
+        let response = type_scale::interact_text(
+            self.ui,
+            label,
+            self.ui.scope_id().with(("heading", text)),
+            text,
+        );
         type_scale::paint_text(self.ui, &response, pos, galley, theme.text.muted);
     }
 
@@ -346,11 +362,9 @@ fn constrain_width(ui: &mut Ui, min_width: f32) {
     }
 }
 
-fn label_menu(response: &Response, label: &str) {
-    response.ctx.accesskit_node_builder(response.id, |node| {
-        node.set_role(egui::accesskit::Role::Menu);
-        node.set_label(format!("{label} menu"));
-    });
+/// Name the menu shown in `response` "`label` menu" (see [`describe_menu`]).
+fn label_menu(response: &Response, node: Option<Id>, label: &str) {
+    describe_menu(response, node, &format!("{label} menu"));
 }
 
 /// Show a menu `width` points wide in place, as the design boards draw an
@@ -371,7 +385,7 @@ pub fn preview<R>(
         })
         .inner
     });
-    label_menu(&inner.response, label);
+    label_menu(&inner.response, None, label);
     inner
 }
 
@@ -385,11 +399,13 @@ pub(crate) fn show_popup<R>(
     add_contents: impl FnOnce(&mut Menu<'_>) -> R,
 ) -> Option<InnerResponse<R>> {
     let popup_id = popup.get_id();
+    let mut node = None;
     let inner = popup
         .width(look.min_width)
         .gap(look.gap)
         .frame(egui::Frame::NONE)
         .show(|ui| {
+            node = popup_node(ui);
             show_anchored_popover(ui, theme, |ui| {
                 theme::scope(ui, ThemeScope::Popover, |ui| {
                     constrain_width(ui, look.min_width);
@@ -399,7 +415,7 @@ pub(crate) fn show_popup<R>(
             .inner
         });
     if let Some(inner) = &inner {
-        label_menu(&inner.response, label);
+        label_menu(&inner.response, node, label);
     }
     inner
 }
@@ -556,7 +572,7 @@ fn paint_item(
     };
     match item.check {
         Some(state) => state.describe(&response, enabled, &name),
-        None => response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, enabled, &name)),
+        None => response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, &name)),
     }
     ui.ctx().accesskit_node_builder(response.id, |node| {
         if item.check.is_none() {

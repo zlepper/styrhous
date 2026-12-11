@@ -6,7 +6,7 @@
 //! the string and char literals of every crate's `src/` tree (outside test
 //! code, whose sample text deliberately includes scripts no bundled font
 //! covers) and lays each non-ASCII character out in every registered family,
-//! so a symbol that would render as a replacement box fails here with its
+//! so a symbol that would render as a missing-glyph box fails here with its
 //! `file:line`.
 
 mod source_scan;
@@ -14,11 +14,8 @@ mod source_scan;
 use std::collections::BTreeMap;
 
 use components::design::fonts;
-use egui::{Color32, Context, FontFamily, FontId};
+use egui::{Context, FontFamily, FontId};
 use source_scan::{Lexed, lex, test_files, test_module_lines, workspace_sources};
-
-/// egui's replacement glyph, drawn for characters no face in the chain has.
-const REPLACEMENT: char = '◻';
 
 /// Every family text can be laid out in.
 fn families() -> Vec<FontFamily> {
@@ -96,24 +93,12 @@ fn every_literal_character_has_a_glyph_in_every_family() {
     let families = families();
     let mut missing = Vec::new();
     ctx.fonts_mut(|fonts| {
-        // `Fonts::has_glyph` reports every character of the face that holds
-        // the replacement glyph as missing, and DejaVu holds it. A missing
-        // character renders that glyph instead, so compare atlas regions.
-        let mut atlas_region = |family: &FontFamily, c: char| {
-            let galley = fonts.layout_no_wrap(
-                c.to_string(),
-                FontId::new(13.0, family.clone()),
-                Color32::PLACEHOLDER,
-            );
-            galley.rows[0].glyphs[0].uv_rect
-        };
+        let mut has_glyph =
+            |family: &FontFamily, c: char| fonts.has_glyph(&FontId::new(13.0, family.clone()), c);
         for (c, places) in &characters {
             let without: Vec<String> = families
                 .iter()
-                .filter(|family| {
-                    *c != REPLACEMENT
-                        && atlas_region(family, *c) == atlas_region(family, REPLACEMENT)
-                })
+                .filter(|family| !has_glyph(family, *c))
                 .map(ToString::to_string)
                 .collect();
             if !without.is_empty() {
@@ -125,20 +110,14 @@ fn every_literal_character_has_a_glyph_in_every_family() {
                 ));
             }
         }
-        // The check itself: a character no bundled font covers is caught.
-        let uncovered = '\u{10FFFD}';
-        assert_eq!(
-            atlas_region(&FontFamily::Proportional, uncovered),
-            atlas_region(&FontFamily::Proportional, REPLACEMENT)
-        );
-        assert_ne!(
-            atlas_region(&FontFamily::Proportional, '●'),
-            atlas_region(&FontFamily::Proportional, REPLACEMENT)
-        );
+        // The check itself: a character no bundled font covers is caught,
+        // and a symbol only a fallback face has is not.
+        assert!(!has_glyph(&FontFamily::Proportional, '\u{10FFFD}'));
+        assert!(has_glyph(&FontFamily::Proportional, '●'));
     });
     assert!(
         missing.is_empty(),
-        "characters that would render as a replacement box:\n{}\n\nUse a character the fonts \
+        "characters that would render as a missing-glyph box:\n{}\n\nUse a character the fonts \
          cover, or draw the symbol as an icon.",
         missing.join("\n")
     );
